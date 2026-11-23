@@ -1,0 +1,20 @@
+[project]
+name = "theory-of-mind-run"
+version = "0.1.0"
+description = "Runs the teaching experiment: an LLM teacher explains a transformer to a learner who knows only a set of concepts."
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.75",
+    "markdown>=3.11.3",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "D", "UP", "B"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+"view.py" = ["E501"]
+"prompts.py" = ["E501"]

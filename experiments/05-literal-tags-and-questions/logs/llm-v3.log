@@ -1,0 +1,50 @@
+turn 1: 31 sentences, gap Vectors at sentence 2, over 4, under 0, order 4, K 11
+turn 2: 36 sentences, gap Next-token prediction at sentence 9, over 2, under 0, order 0, K 11
+turn 3: 33 sentences, gap Probability distribution at sentence 12, over 1, under 1, order 0, K 11
+turn 4: 33 sentences, gap Probability distribution at sentence 4, over 2, under 0, order 0, K 11
+turn 5: 38 sentences, gap Token embedding at sentence 4, over 6, under 0, order 3, K 11
+turn 6: 31 sentences, gap Token embedding at sentence 10, over 1, under 0, order 1, K 12
+turn 7: 26 sentences, gap Tokenisation at sentence 11, over 1, under 0, order 1, K 12
+turn 8: 23 sentences, gap Token embedding at sentence 11, over 1, under 0, order 1, K 12
+turn 9: 37 sentences, gap none, over 0, under 0, order 0, K 14
+turn 10: 30 sentences, gap none, over 0, under 0, order 0, K 15
+turn 11: 29 sentences, gap Dot product as similarity at sentence 4, over 1, under 0, order 2, K 15
+turn 12: 33 sentences, gap Dot product as similarity at sentence 16, over 0, under 0, order 1, K 15
+turn 13: 35 sentences, gap Dot product as similarity at sentence 24, over 0, under 1, order 1, K 15
+turn 14: 18 sentences, gap Dot product as similarity at sentence 16, over 1, under 0, order 0, K 15
+turn 15: 22 sentences, gap Dot product as similarity at sentence 13, over 0, under 0, order 1, K 15
+turn 16: 29 sentences, gap Dot product as similarity at sentence 24, over 1, under 1, order 0, K 15
+turn 17: 24 sentences, gap Dot product as similarity at sentence 9, over 0, under 0, order 1, K 15
+turn 18: 29 sentences, gap Dot product as similarity at sentence 18, over 1, under 0, order 1, K 15
+turn 19: 23 sentences, gap Dot product as similarity at sentence 18, over 1, under 0, order 0, K 15
+turn 20: 19 sentences, gap Dot product as similarity at sentence 11, over 1, under 0, order 0, K 15
+turn 21: 13 sentences, gap Dot product as similarity at sentence 5, over 1, under 0, order 0, K 15
+turn 22: 17 sentences, gap Dot product as similarity at sentence 5, over 1, under 0, order 0, K 15
+turn 23: 16 sentences, gap Dot product as similarity at sentence 10, over 1, under 0, order 0, K 15
+turn 24: 16 sentences, gap Dot product as similarity at sentence 13, over 1, under 0, order 0, K 15
+turn 25: 14 sentences, gap Dot product as similarity at sentence 10, over 1, under 0, order 0, K 15
+turn 26: 8 sentences, gap Dot product as similarity at sentence 5, over 1, under 0, order 0, K 15
+turn 27: 21 sentences, gap none, over 0, under 0, order 0, K 15
+turn 28: 30 sentences, gap Next-token prediction at sentence 9, over 3, under 0, order 0, K 15
+turn 29: 22 sentences, gap Dot product as similarity at sentence 21, over 2, under 0, order 0, K 15
+turn 30: 10 sentences, gap Attention scores at sentence 2, over 1, under 0, order 0, K 15
+turn 31: 9 sentences, gap Attention scores at sentence 7, over 1, under 0, order 0, K 15
+turn 32: 14 sentences, gap Dot product as similarity at sentence 3, over 2, under 0, order 0, K 15
+turn 33: 19 sentences, gap Attention scores at sentence 2, over 7, under 0, order 0, K 15
+turn 34: 20 sentences, gap Attention scores at sentence 5, over 3, under 0, order 0, K 15
+turn 35: 22 sentences, gap Dot product as similarity at sentence 1, over 5, under 0, order 0, K 15
+turn 36: 16 sentences, gap Attention scores at sentence 5, over 2, under 0, order 0, K 15
+turn 37: 17 sentences, gap Attention scores at sentence 10, over 3, under 0, order 0, K 15
+turn 38: 19 sentences, gap Attention scores at sentence 3, over 1, under 0, order 0, K 15
+turn 39: 14 sentences, gap Attention scores at sentence 7, over 1, under 0, order 0, K 15
+turn 40: 8 sentences, gap Attention scores at sentence 5, over 1, under 0, order 0, K 15
+turn 41: 7 sentences, gap Attention scores at sentence 3, over 1, under 0, order 0, K 15
+turn 42: 9 sentences, gap Attention scores at sentence 3, over 1, under 0, order 0, K 15
+turn 43: 16 sentences, gap Attention scores at sentence 5, over 1, under 0, order 0, K 15
+turn 44: 17 sentences, gap Attention scores at sentence 9, over 3, under 0, order 0, K 15
+turn 45: 15 sentences, gap Attention scores at sentence 13, over 1, under 0, order 0, K 15
+turn 46: 16 sentences, gap Attention scores at sentence 6, over 2, under 0, order 0, K 15
+turn 47: 9 sentences, gap none, over 0, under 0, order 0, K 16
+turn 48: 20 sentences, gap Features in a vector at sentence 5, over 4, under 0, order 0, K 16
+turn 49: 11 sentences, gap none, over 0, under 0, order 0, K 16
+turn 50: 18 sentences, gap Unembedding and logits at sentence 1, over 1, under 0, order 0, K 16

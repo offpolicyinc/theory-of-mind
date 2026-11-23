@@ -1,0 +1,5 @@
+turn 1: 54 sentences, gap Next-token prediction at sentence 4, over 2, under 1, order 4, K 11
+turn 2: 40 sentences, gap Next-token prediction at sentence 8, over 0, under 0, order 2, K 11
+turn 3: 33 sentences, gap Training a transformer at sentence 8, over 1, under 1, order 1, K 11
+turn 4: 24 sentences, gap Next-token prediction at sentence 4, over 1, under 0, order 1, K 11
+turn 5: 23 sentences, gap Greedy decoding at sentence 10, over 1, under 0, order 1, K 11

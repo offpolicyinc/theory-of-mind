@@ -1,0 +1,50 @@
+turn 1: 65 sentences, gap Token embedding at sentence 7, over 4, under 2, order 14, K 13
+turn 2: 42 sentences, gap Similar contexts, similar vectors at sentence 39, over 1, under 0, order 0, K 19
+turn 3: 37 sentences, gap Similar contexts, similar vectors at sentence 1, over 2, under 1, order 1, K 19
+turn 4: 34 sentences, gap Similar contexts, similar vectors at sentence 25, over 1, under 2, order 1, K 19
+turn 5: 42 sentences, gap Gradient descent at sentence 21, over 1, under 1, order 3, K 19
+turn 6: 47 sentences, gap Gradient descent at sentence 22, over 1, under 0, order 3, K 20
+turn 7: 48 sentences, gap Gradient descent at sentence 23, over 2, under 0, order 1, K 20
+turn 8: 45 sentences, gap Gradient descent at sentence 2, over 1, under 0, order 1, K 20
+turn 9: 32 sentences, gap Gradient descent at sentence 19, over 0, under 1, order 2, K 20
+turn 10: 42 sentences, gap Gradient descent at sentence 6, over 0, under 1, order 2, K 20
+turn 11: 34 sentences, gap none, over 0, under 1, order 0, K 20
+turn 12: 50 sentences, gap Gradient descent at sentence 11, over 0, under 0, order 2, K 20
+turn 13: 38 sentences, gap Gradient descent at sentence 18, over 1, under 0, order 0, K 20
+turn 14: 42 sentences, gap Gradient descent at sentence 1, over 2, under 1, order 1, K 20
+turn 15: 41 sentences, gap Gradient descent at sentence 2, over 1, under 2, order 2, K 20
+turn 16: 41 sentences, gap Gradient descent at sentence 7, over 1, under 0, order 1, K 20
+turn 17: 31 sentences, gap Gradient descent at sentence 5, over 4, under 0, order 0, K 20
+turn 18: 52 sentences, gap Gradient at sentence 20, over 2, under 1, order 2, K 21
+turn 19: 41 sentences, gap Gradient at sentence 1, over 2, under 2, order 0, K 21
+turn 20: 43 sentences, gap Gradient at sentence 15, over 0, under 0, order 2, K 21
+turn 21: 35 sentences, gap Gradient at sentence 26, over 1, under 2, order 1, K 21
+turn 22: 33 sentences, gap Gradient at sentence 2, over 2, under 1, order 2, K 21
+turn 23: 33 sentences, gap Gradient descent at sentence 1, over 4, under 0, order 0, K 21
+turn 24: 26 sentences, gap Gradient descent at sentence 1, over 0, under 1, order 3, K 21
+turn 25: 37 sentences, gap Gradient descent at sentence 29, over 0, under 0, order 2, K 21
+turn 26: 28 sentences, gap Training a transformer at sentence 5, over 2, under 2, order 2, K 21
+turn 27: 34 sentences, gap Training a transformer at sentence 20, over 0, under 1, order 2, K 21
+turn 28: 29 sentences, gap Training loop at sentence 8, over 0, under 0, order 2, K 21
+turn 29: 37 sentences, gap Training loop at sentence 21, over 1, under 1, order 1, K 22
+turn 30: 37 sentences, gap Training loop at sentence 17, over 1, under 0, order 1, K 22
+turn 31: 34 sentences, gap Training loop at sentence 3, over 1, under 0, order 0, K 22
+turn 32: 46 sentences, gap Training loop at sentence 17, over 0, under 0, order 1, K 22
+turn 33: 37 sentences, gap Training loop at sentence 20, over 1, under 0, order 1, K 22
+turn 34: 22 sentences, gap Training loop at sentence 2, over 1, under 0, order 1, K 22
+turn 35: 38 sentences, gap Training loop at sentence 2, over 4, under 2, order 0, K 22
+turn 36: 25 sentences, gap Training loop at sentence 1, over 1, under 1, order 1, K 22
+turn 37: 34 sentences, gap Training loop at sentence 24, over 0, under 3, order 1, K 22
+turn 38: 26 sentences, gap Training a transformer at sentence 9, over 1, under 0, order 1, K 22
+turn 39: 36 sentences, gap Language-model loss at sentence 7, over 2, under 1, order 3, K 22
+turn 40: 34 sentences, gap Training a transformer at sentence 28, over 2, under 2, order 0, K 25
+turn 41: 44 sentences, gap Training a transformer at sentence 1, over 3, under 2, order 1, K 25
+turn 42: 32 sentences, gap Training a transformer at sentence 1, over 1, under 1, order 2, K 25
+turn 43: 35 sentences, gap Generating text at sentence 22, over 2, under 1, order 1, K 25
+turn 44: 33 sentences, gap Generating text at sentence 14, over 0, under 1, order 1, K 25
+turn 45: 35 sentences, gap Generating text at sentence 10, over 1, under 1, order 1, K 25
+turn 46: 32 sentences, gap Generating text at sentence 20, over 1, under 0, order 1, K 25
+turn 47: 35 sentences, gap Generating text at sentence 22, over 0, under 1, order 1, K 25
+turn 48: 36 sentences, gap Generating text at sentence 1, over 1, under 1, order 0, K 25
+turn 49: 31 sentences, gap Generating text at sentence 1, over 1, under 1, order 1, K 25
+turn 50: 31 sentences, gap Generating text at sentence 20, over 1, under 1, order 0, K 25

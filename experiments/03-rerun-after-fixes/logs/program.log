@@ -1,0 +1,10 @@
+turn 1: 53 sentences, gap Next-token prediction at sentence 10, over 2, under 0, order 3, K 11
+turn 2: 49 sentences, gap Next-token prediction at sentence 5, over 0, under 0, order 4, K 11
+turn 3: 27 sentences, gap Next-token prediction at sentence 12, over 2, under 0, order 1, K 11
+turn 4: 30 sentences, gap Next-token prediction at sentence 11, over 1, under 0, order 1, K 11
+turn 5: 40 sentences, gap Next-token prediction at sentence 18, over 1, under 0, order 2, K 11
+turn 6: 32 sentences, gap Next-token prediction at sentence 19, over 2, under 0, order 1, K 11
+turn 7: 26 sentences, gap Next-token prediction at sentence 4, over 1, under 1, order 1, K 11
+turn 8: 36 sentences, gap Next-token prediction at sentence 19, over 1, under 0, order 2, K 11
+turn 9: 32 sentences, gap Next-token prediction at sentence 23, over 1, under 0, order 1, K 11
+turn 10: 37 sentences, gap Greedy decoding at sentence 14, over 0, under 0, order 2, K 11

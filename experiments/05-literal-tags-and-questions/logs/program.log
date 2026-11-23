@@ -1,0 +1,50 @@
+turn 1: 33 sentences, gap Next-token prediction at sentence 4, over 12, under 0, order 2, K 11
+turn 2: 33 sentences, gap Probability distribution at sentence 11, over 2, under 0, order 1, K 12
+turn 3: 36 sentences, gap Generating text at sentence 31, over 1, under 2, order 0, K 13
+turn 4: 43 sentences, gap Generating text at sentence 13, over 0, under 0, order 1, K 14
+turn 5: 41 sentences, gap Generating text at sentence 28, over 1, under 1, order 0, K 14
+turn 6: 49 sentences, gap Generating text at sentence 21, over 0, under 0, order 1, K 14
+turn 7: 55 sentences, gap Generating text at sentence 38, over 0, under 0, order 1, K 14
+turn 8: 41 sentences, gap Generating text at sentence 17, over 1, under 0, order 0, K 14
+turn 9: 37 sentences, gap Generating text at sentence 1, over 1, under 0, order 1, K 14
+turn 10: 58 sentences, gap Generating text at sentence 2, over 3, under 1, order 1, K 14
+turn 11: 32 sentences, gap Generating text at sentence 4, over 1, under 0, order 1, K 14
+turn 12: 32 sentences, gap Generating text at sentence 15, over 1, under 0, order 1, K 14
+turn 13: 42 sentences, gap Generating text at sentence 39, over 1, under 0, order 0, K 14
+turn 14: 57 sentences, gap Generating text at sentence 1, over 2, under 0, order 1, K 14
+turn 15: 47 sentences, gap Generating text at sentence 17, over 1, under 0, order 1, K 14
+turn 16: 39 sentences, gap Generating text at sentence 20, over 1, under 0, order 0, K 14
+turn 17: 30 sentences, gap Generating text at sentence 14, over 1, under 0, order 1, K 15
+turn 18: 41 sentences, gap Generating text at sentence 2, over 1, under 0, order 0, K 15
+turn 19: 22 sentences, gap Generating text at sentence 3, over 1, under 1, order 1, K 15
+turn 20: 40 sentences, gap Generating text at sentence 32, over 2, under 1, order 0, K 15
+turn 21: 28 sentences, gap Generating text at sentence 4, over 1, under 0, order 0, K 15
+turn 22: 36 sentences, gap Generating text at sentence 3, over 5, under 0, order 3, K 15
+turn 23: 27 sentences, gap Generating text at sentence 1, over 2, under 0, order 1, K 15
+turn 24: 32 sentences, gap Generating text at sentence 16, over 2, under 0, order 0, K 15
+turn 25: 34 sentences, gap Vectors at sentence 6, over 5, under 1, order 4, K 15
+turn 26: 39 sentences, gap Dot product at sentence 33, over 2, under 0, order 0, K 19
+turn 27: 34 sentences, gap Dot product as similarity at sentence 29, over 1, under 0, order 1, K 20
+turn 28: 37 sentences, gap Dot product as similarity at sentence 1, over 1, under 0, order 1, K 20
+turn 29: 37 sentences, gap Dot product as similarity at sentence 23, over 0, under 0, order 1, K 20
+turn 30: 34 sentences, gap Dot product as similarity at sentence 1, over 1, under 0, order 0, K 20
+turn 31: 34 sentences, gap Dot product as similarity at sentence 20, over 1, under 0, order 1, K 20
+turn 32: 38 sentences, gap Random starting values at sentence 6, over 4, under 0, order 2, K 20
+turn 33: 31 sentences, gap Training loop at sentence 14, over 2, under 0, order 0, K 21
+turn 34: 38 sentences, gap Random starting values at sentence 4, over 7, under 0, order 0, K 21
+turn 35: 32 sentences, gap Training loop at sentence 3, over 1, under 0, order 0, K 22
+turn 36: 40 sentences, gap Training loop at sentence 14, over 1, under 0, order 1, K 22
+turn 37: 28 sentences, gap Training loop at sentence 3, over 2, under 0, order 0, K 22
+turn 38: 34 sentences, gap Training loop at sentence 2, over 3, under 0, order 1, K 22
+turn 39: 31 sentences, gap Training loop at sentence 4, over 4, under 0, order 1, K 22
+turn 40: 31 sentences, gap Gradient descent at sentence 14, over 1, under 2, order 2, K 23
+turn 41: 38 sentences, gap Training loop at sentence 28, over 2, under 0, order 0, K 23
+turn 42: 37 sentences, gap Training loop at sentence 7, over 2, under 0, order 0, K 23
+turn 43: 33 sentences, gap Training loop at sentence 4, over 3, under 0, order 0, K 23
+turn 44: 34 sentences, gap Training loop at sentence 25, over 3, under 0, order 0, K 23
+turn 45: 30 sentences, gap Gradient descent at sentence 15, over 3, under 0, order 0, K 23
+turn 46: 41 sentences, gap Partial derivatives at sentence 13, over 3, under 0, order 3, K 23
+turn 47: 34 sentences, gap Partial derivatives at sentence 25, over 0, under 1, order 1, K 23
+turn 48: 29 sentences, gap Partial derivatives at sentence 22, over 0, under 1, order 1, K 23
+turn 49: 40 sentences, gap Partial derivatives at sentence 7, over 2, under 0, order 1, K 23
+turn 50: 31 sentences, gap Partial derivatives at sentence 16, over 2, under 0, order 1, K 23

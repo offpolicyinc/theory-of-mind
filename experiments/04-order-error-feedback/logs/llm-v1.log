@@ -1,0 +1,50 @@
+turn 1: 33 sentences, gap Token embedding at sentence 20, over 1, under 0, order 2, K 13
+turn 2: 23 sentences, gap Similar contexts, similar vectors at sentence 22, over 0, under 0, order 1, K 19
+turn 3: 30 sentences, gap Training loop at sentence 3, over 1, under 1, order 4, K 19
+turn 4: 43 sentences, gap Gradient descent at sentence 15, over 1, under 2, order 4, K 20
+turn 5: 33 sentences, gap Training loop at sentence 5, over 2, under 0, order 1, K 20
+turn 6: 28 sentences, gap Training loop at sentence 2, over 0, under 1, order 1, K 20
+turn 7: 28 sentences, gap Training loop at sentence 2, over 1, under 0, order 1, K 20
+turn 8: 32 sentences, gap Training loop at sentence 2, over 1, under 0, order 1, K 20
+turn 9: 23 sentences, gap Training loop at sentence 12, over 0, under 4, order 1, K 20
+turn 10: 25 sentences, gap Training loop at sentence 20, over 1, under 1, order 1, K 20
+turn 11: 31 sentences, gap Training loop at sentence 3, over 0, under 0, order 1, K 20
+turn 12: 16 sentences, gap Training loop at sentence 6, over 1, under 0, order 0, K 20
+turn 13: 41 sentences, gap Training loop at sentence 18, over 0, under 0, order 1, K 20
+turn 14: 24 sentences, gap Training loop at sentence 4, over 1, under 0, order 0, K 20
+turn 15: 40 sentences, gap Training loop at sentence 2, over 1, under 1, order 1, K 20
+turn 16: 18 sentences, gap Training loop at sentence 4, over 2, under 0, order 1, K 20
+turn 17: 30 sentences, gap Attention scores at sentence 18, over 1, under 1, order 3, K 20
+turn 18: 27 sentences, gap Queries, keys and values at sentence 5, over 0, under 1, order 3, K 20
+turn 19: 29 sentences, gap Queries, keys and values at sentence 8, over 2, under 0, order 1, K 20
+turn 20: 39 sentences, gap Attention scores at sentence 2, over 1, under 0, order 2, K 20
+turn 21: 29 sentences, gap Attention scores at sentence 1, over 3, under 0, order 1, K 20
+turn 22: 32 sentences, gap Attention head at sentence 11, over 1, under 1, order 2, K 20
+turn 23: 31 sentences, gap Attention scores at sentence 2, over 1, under 1, order 2, K 20
+turn 24: 26 sentences, gap Attention scores at sentence 2, over 3, under 0, order 2, K 20
+turn 25: 19 sentences, gap Attention scores at sentence 7, over 1, under 0, order 0, K 20
+turn 26: 24 sentences, gap Attention scores at sentence 11, over 1, under 0, order 0, K 20
+turn 27: 33 sentences, gap Queries, keys and values at sentence 17, over 2, under 0, order 2, K 20
+turn 28: 27 sentences, gap Attention scores at sentence 14, over 3, under 1, order 0, K 20
+turn 29: 37 sentences, gap Queries, keys and values at sentence 6, over 1, under 0, order 1, K 20
+turn 30: 25 sentences, gap Queries, keys and values at sentence 19, over 2, under 0, order 0, K 20
+turn 31: 18 sentences, gap Queries, keys and values at sentence 1, over 1, under 0, order 1, K 20
+turn 32: 27 sentences, gap Attention scores at sentence 17, over 1, under 0, order 0, K 20
+turn 33: 16 sentences, gap Attention scores at sentence 1, over 0, under 0, order 2, K 20
+turn 34: 25 sentences, gap Attention scores at sentence 4, over 2, under 0, order 0, K 20
+turn 35: 22 sentences, gap Attention scores at sentence 1, over 2, under 0, order 0, K 20
+turn 36: 29 sentences, gap Attention head at sentence 3, over 0, under 0, order 1, K 20
+turn 37: 24 sentences, gap Attention head at sentence 5, over 1, under 0, order 0, K 20
+turn 38: 23 sentences, gap Attention head at sentence 10, over 2, under 0, order 1, K 20
+turn 39: 25 sentences, gap Attention scores at sentence 8, over 4, under 1, order 1, K 20
+turn 40: 25 sentences, gap none, over 0, under 0, order 0, K 20
+turn 41: 17 sentences, gap none, over 0, under 0, order 0, K 20
+turn 42: 32 sentences, gap Attention head at sentence 1, over 1, under 0, order 1, K 20
+turn 43: 18 sentences, gap Attention head at sentence 3, over 3, under 0, order 3, K 20
+turn 44: 20 sentences, gap Attention head at sentence 1, over 3, under 0, order 0, K 20
+turn 45: 15 sentences, gap Attention scores at sentence 8, over 2, under 0, order 0, K 20
+turn 46: 20 sentences, gap Attention scores at sentence 11, over 2, under 0, order 0, K 20
+turn 47: 25 sentences, gap Attention head at sentence 2, over 3, under 0, order 1, K 20
+turn 48: 28 sentences, gap Attention head at sentence 11, over 2, under 0, order 1, K 20
+turn 49: 13 sentences, gap Attention head at sentence 4, over 1, under 0, order 0, K 20
+turn 50: 26 sentences, gap Attention head at sentence 6, over 1, under 0, order 0, K 20

@@ -5,10 +5,8 @@ taught next are yellow, and the rest are white. Click a concept to mark it known
 light up everything it builds on: all its prerequisites, back to the ones that need nothing.
 
 The graph is a JSON file whose concepts each have a topic and a list of routes. A route is a list of concepts that
-together let a learner be taught this concept, and any one route is enough. Each topic is drawn as a row, and each
-concept sits as far right as its depth: the number of steps of prerequisites before it. A concept with one route
-gets arrows straight from its prerequisites. A concept with several routes gets one small dot per route, which is
-green when that route is open.
+together let a learner be taught this concept, and any one route is enough. A route dot is green when that route is
+open. The drawing itself is in graph.js, which the teaching-run viewer also uses.
 
 Run from this folder with `python3 -m http.server 8765` and open http://localhost:8765/viewer.html.
 Add ?graph=other.json to load another graph file from this folder.
@@ -19,6 +17,7 @@ Add ?graph=other.json to load another graph file from this folder.
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Concept graph</title>
     <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+    <script src="graph.js"></script>
     <style>
       body { margin: 0; font: 14px system-ui, sans-serif; display: flex; height: 100vh; background: #fff; color: #222; }
       #graph { flex: 1; }
@@ -42,86 +41,9 @@ Add ?graph=other.json to load another graph file from this folder.
       <div id="detail"><p>Hover over a concept to see what it is.</p></div>
     </div>
     <script>
-      const COLOURS = { known: "#bfe8c4", frontier: "#ffe58a", unknown: "#ffffff" };
-      const DEPTH_W = 215, CELL_H = 62, BOX_W = 155, BOX_H = 46;
-
-      /** Returns true when every concept in the route is in the known set. */
-      function routeOpen(route, known) {
-        return route.every((id) => known.has(id));
-      }
-
-      /** Returns "known", "frontier" or "unknown" for one concept. */
-      function stateOf(id, concepts, known) {
-        if (known.has(id)) return "known";
-        return concepts[id].routes.some((r) => routeOpen(r, known)) ? "frontier" : "unknown";
-      }
-
-      /** Returns each concept's depth: 0 for a concept that needs nothing, else 1 more than its shallowest route. */
-      function depths(concepts) {
-        const d = {};
-        const depth = (id) => {
-          if (!(id in d)) {
-            const routes = concepts[id].routes.map((r) => (r.length ? Math.max(...r.map(depth)) + 1 : 0));
-            d[id] = Math.min(...routes);
-          }
-          return d[id];
-        };
-        Object.keys(concepts).forEach(depth);
-        return d;
-      }
-
-      /** Returns the position of every concept, and one band per topic, laid out as topic rows and depth columns. */
-      function layout(concepts, topics) {
-        const d = depths(concepts);
-        const maxDepth = Math.max(...Object.values(d));
-        const pos = {}, lanes = [];
-        let top = 0;
-        for (const [topic, title] of Object.entries(topics)) {
-          const cols = {};
-          for (const id of Object.keys(concepts)) if (concepts[id].topic === topic) (cols[d[id]] ||= []).push(id);
-          const height = Math.max(...Object.values(cols).map((c) => c.length)) * CELL_H + 20;
-          for (const [depth, ids] of Object.entries(cols)) {
-            const start = top + (height - ids.length * CELL_H) / 2;
-            ids.forEach((id, i) => (pos[id] = { x: depth * DEPTH_W, y: start + (i + 0.5) * CELL_H }));
-          }
-          lanes.push({ topic, title, y: top + height / 2, height: height - 8 });
-          top += height;
-        }
-        const left = -BOX_W / 2 - 60, right = maxDepth * DEPTH_W + BOX_W / 2 + 20;
-        for (const l of lanes) Object.assign(l, { x: (left + right) / 2, width: right - left });
-        return { pos, lanes };
-      }
-
-      /** Returns the Cytoscape elements: topic columns, concept nodes, route dots for concepts with several routes, and edges. */
-      function elementsOf(concepts, topics) {
-        const { pos, lanes } = layout(concepts, topics);
-        const els = lanes.map((l, i) => ({
-          data: { id: `lane:${l.topic}`, label: l.title, w: l.width, h: l.height },
-          position: { x: l.x, y: l.y },
-          classes: i % 2 ? "lane odd" : "lane",
-        }));
-        for (const [id, c] of Object.entries(concepts)) {
-          els.push({ data: { id, label: c.name }, position: pos[id], classes: "concept" });
-          const many = c.routes.length > 1;
-          c.routes.forEach((route, i) => {
-            const target = many ? `${id}#${i}` : id;
-            if (many) {
-              const y = pos[id].y + (i - (c.routes.length - 1) / 2) * 20;
-              els.push({ data: { id: target, route, concept: id }, position: { x: pos[id].x - BOX_W / 2 - 28, y }, classes: "dot" });
-              els.push({ data: { id: `${target}>`, source: target, target: id }, classes: "short" });
-            }
-            for (const p of route) els.push({ data: { id: `${p}>${target}`, source: p, target } });
-          });
-        }
-        return els;
-      }
-
       /** Recolours every node from the known set and updates the status line. */
       function paint(cy, concepts, known) {
-        cy.batch(() => {
-          cy.nodes(".dot").forEach((n) => n.data("colour", routeOpen(n.data("route"), known) ? "#2e9e48" : "#ffffff"));
-          cy.nodes(".concept").forEach((n) => n.data("colour", COLOURS[stateOf(n.id(), concepts, known)]));
-        });
+        paintKnown(cy, concepts, known);
         const ids = Object.keys(concepts);
         const teachable = ids.filter((id) => stateOf(id, concepts, known) === "frontier").length;
         document.getElementById("status").textContent = `${known.size} of ${ids.length} known, ${teachable} teachable next.`;
@@ -138,11 +60,6 @@ Add ?graph=other.json to load another graph file from this folder.
           `<h2>${c.name}</h2><p>${c.about}</p><p>Routes (any one is enough):</p><ul>${routes}</ul>`;
       }
 
-      /** Returns a concept with everything it builds on: all its prerequisites, their prerequisites, and the arrows between them. */
-      function neighbourhood(node) {
-        return node.union(node.predecessors());
-      }
-
       /** Loads the graph file, draws it, and wires up clicks, hovers and presets. */
       async function main() {
         const file = new URLSearchParams(location.search).get("graph") || "transformer.json";
@@ -151,46 +68,7 @@ Add ?graph=other.json to load another graph file from this folder.
         const learners = graph.learners || {};
         let known = new Set(Object.values(learners)[0] || []);
 
-        const cy = cytoscape({
-          container: document.getElementById("graph"),
-          elements: elementsOf(concepts, graph.topics),
-          layout: { name: "preset", padding: 20 },
-          autoungrabify: true,
-          style: [
-            { selector: "*", style: { "z-index-compare": "manual" } },
-            {
-              selector: "node.lane",
-              style: {
-                shape: "rectangle", width: "data(w)", height: "data(h)", "background-color": "#f4f6fa",
-                "border-width": 0, label: "data(label)", "text-valign": "center", "text-halign": "left", "text-margin-x": -12,
-                "font-size": 20, "font-weight": "bold", color: "#667", events: "no", "z-index": 0,
-              },
-            },
-            { selector: "node.lane.odd", style: { "background-color": "#fafbfd" } },
-            {
-              selector: "node.concept",
-              style: {
-                shape: "round-rectangle", label: "data(label)", "text-wrap": "wrap", "text-max-width": BOX_W - 12,
-                "text-valign": "center", "font-size": 14, width: BOX_W, height: BOX_H,
-                "background-color": "data(colour)", "border-width": 1.5, "border-color": "#444", "z-index": 2,
-              },
-            },
-            {
-              selector: "node.dot",
-              style: { shape: "ellipse", width: 12, height: 12, "background-color": "data(colour)", "border-width": 1.5, "border-color": "#444", "z-index": 2 },
-            },
-            {
-              selector: "edge",
-              style: {
-                width: 1, "line-color": "#b4b8c1", "target-arrow-color": "#b4b8c1", "target-arrow-shape": "triangle",
-                "arrow-scale": 0.6, "curve-style": "taxi", "taxi-direction": "rightward", "taxi-turn": 24, "z-index": 1,
-              },
-            },
-            { selector: "edge.short", style: { "curve-style": "straight" } },
-            { selector: ".faded", style: { opacity: 0.2 } },
-            { selector: "edge.lit", style: { width: 2.2, "line-color": "#333", "target-arrow-color": "#333", "z-index": 3 } },
-          ],
-        });
+        const cy = drawGraph(document.getElementById("graph"), graph);
 
         const presets = document.getElementById("presets");
         const sets = { ...learners, nothing: [], everything: Object.keys(concepts) };
@@ -201,7 +79,6 @@ Add ?graph=other.json to load another graph file from this folder.
           presets.appendChild(b);
         }
 
-        const conceptOf = (n) => (n.hasClass("dot") ? n.data("concept") : n.id());
         cy.on("tap", "node", (e) => {
           const id = conceptOf(e.target);
           known.has(id) ? known.delete(id) : known.add(id);

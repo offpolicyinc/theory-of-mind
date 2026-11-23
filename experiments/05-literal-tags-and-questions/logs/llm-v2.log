@@ -1,0 +1,50 @@
+turn 1: 44 sentences, gap Next-token prediction at sentence 4, over 4, under 0, order 1, K 11
+turn 2: 51 sentences, gap Tokenisation at sentence 9, over 4, under 0, order 1, K 12
+turn 3: 38 sentences, gap Tokenisation at sentence 2, over 2, under 1, order 0, K 12
+turn 4: 34 sentences, gap Generating text at sentence 32, over 1, under 0, order 0, K 13
+turn 5: 26 sentences, gap Generating text at sentence 6, over 1, under 0, order 1, K 14
+turn 6: 45 sentences, gap Unembedding and logits at sentence 4, over 2, under 1, order 2, K 14
+turn 7: 39 sentences, gap Token embedding at sentence 5, over 6, under 0, order 2, K 14
+turn 8: 32 sentences, gap Token embedding at sentence 10, over 5, under 0, order 4, K 14
+turn 9: 33 sentences, gap Token embedding at sentence 3, over 7, under 0, order 0, K 14
+turn 10: 36 sentences, gap Vectors at sentence 7, over 4, under 0, order 1, K 14
+turn 11: 35 sentences, gap Token embedding at sentence 4, over 7, under 0, order 2, K 14
+turn 12: 35 sentences, gap Dot product at sentence 5, over 7, under 0, order 1, K 14
+turn 13: 31 sentences, gap Token embedding at sentence 3, over 3, under 0, order 2, K 14
+turn 14: 31 sentences, gap Token embedding at sentence 10, over 6, under 0, order 2, K 14
+turn 15: 32 sentences, gap Vectors at sentence 21, over 3, under 0, order 0, K 14
+turn 16: 23 sentences, gap Dot product at sentence 19, over 1, under 0, order 0, K 15
+turn 17: 32 sentences, gap none, over 0, under 0, order 0, K 16
+turn 18: 44 sentences, gap Softmax at sentence 37, over 1, under 1, order 0, K 17
+turn 19: 41 sentences, gap Attention scores at sentence 4, over 3, under 2, order 0, K 17
+turn 20: 52 sentences, gap Queries, keys and values at sentence 4, over 4, under 0, order 3, K 17
+turn 21: 48 sentences, gap Token embedding at sentence 7, over 9, under 0, order 0, K 17
+turn 22: 44 sentences, gap Queries, keys and values at sentence 6, over 7, under 0, order 0, K 17
+turn 23: 34 sentences, gap Queries, keys and values at sentence 1, over 5, under 0, order 0, K 17
+turn 24: 30 sentences, gap Queries, keys and values at sentence 11, over 7, under 0, order 0, K 17
+turn 25: 35 sentences, gap Random starting values at sentence 1, over 7, under 0, order 0, K 17
+turn 26: 29 sentences, gap Random starting values at sentence 4, over 9, under 0, order 1, K 17
+turn 27: 49 sentences, gap Parameters at sentence 3, over 9, under 0, order 0, K 17
+turn 28: 38 sentences, gap Parameters at sentence 1, over 6, under 0, order 1, K 17
+turn 29: 45 sentences, gap Parameters at sentence 1, over 10, under 0, order 0, K 17
+turn 30: 32 sentences, gap Probability distribution at sentence 9, over 5, under 0, order 0, K 17
+turn 31: 42 sentences, gap Queries, keys and values at sentence 10, over 10, under 0, order 0, K 17
+turn 32: 49 sentences, gap Queries, keys and values at sentence 7, over 4, under 0, order 1, K 17
+turn 33: 28 sentences, gap Random starting values at sentence 1, over 6, under 0, order 1, K 17
+turn 34: 45 sentences, gap Random starting values at sentence 3, over 9, under 0, order 0, K 17
+turn 35: 41 sentences, gap Random starting values at sentence 1, over 8, under 0, order 0, K 17
+turn 36: 36 sentences, gap Parameters at sentence 7, over 7, under 0, order 0, K 17
+turn 37: 41 sentences, gap Loss function at sentence 1, over 7, under 0, order 1, K 17
+turn 38: 41 sentences, gap Probability distribution at sentence 6, over 2, under 0, order 0, K 18
+turn 39: 46 sentences, gap Token embedding at sentence 8, over 5, under 1, order 0, K 18
+turn 40: 39 sentences, gap Random starting values at sentence 1, over 4, under 0, order 0, K 18
+turn 41: 37 sentences, gap Random starting values at sentence 9, over 2, under 0, order 0, K 18
+turn 42: 34 sentences, gap Random starting values at sentence 2, over 8, under 0, order 0, K 18
+turn 43: 39 sentences, gap Gradient descent at sentence 14, over 7, under 0, order 0, K 18
+turn 44: 48 sentences, gap Parameters at sentence 5, over 7, under 0, order 1, K 18
+turn 45: 29 sentences, gap Unembedding and logits at sentence 1, over 4, under 0, order 0, K 18
+turn 46: 33 sentences, gap Parameters at sentence 8, over 4, under 0, order 0, K 18
+turn 47: 32 sentences, gap Token embedding at sentence 3, over 6, under 0, order 0, K 19
+turn 48: 45 sentences, gap Matrices at sentence 14, over 2, under 0, order 0, K 19
+turn 49: 34 sentences, gap Token embedding at sentence 22, over 2, under 0, order 0, K 20
+turn 50: 24 sentences, gap Token embedding at sentence 3, over 3, under 0, order 0, K 20

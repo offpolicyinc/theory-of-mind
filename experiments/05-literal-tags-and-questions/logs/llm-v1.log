@@ -1,0 +1,50 @@
+turn 1: 51 sentences, gap Next-token prediction at sentence 5, over 4, under 1, order 1, K 11
+turn 2: 52 sentences, gap Tokenisation at sentence 5, over 3, under 0, order 1, K 12
+turn 3: 43 sentences, gap Generating text at sentence 20, over 2, under 0, order 1, K 13
+turn 4: 65 sentences, gap Token embedding at sentence 7, over 4, under 2, order 5, K 13
+turn 5: 55 sentences, gap Token embedding at sentence 5, over 6, under 0, order 4, K 13
+turn 6: 55 sentences, gap Distance between vectors at sentence 18, over 3, under 0, order 0, K 14
+turn 7: 60 sentences, gap Token embedding at sentence 52, over 1, under 0, order 0, K 15
+turn 8: 49 sentences, gap Unembedding and logits at sentence 13, over 6, under 0, order 1, K 17
+turn 9: 58 sentences, gap Unembedding and logits at sentence 4, over 2, under 1, order 3, K 17
+turn 10: 49 sentences, gap Unembedding and logits at sentence 5, over 3, under 0, order 0, K 17
+turn 11: 42 sentences, gap Unembedding and logits at sentence 2, over 5, under 0, order 0, K 17
+turn 12: 59 sentences, gap Unembedding and logits at sentence 17, over 3, under 0, order 2, K 18
+turn 13: 31 sentences, gap Unembedding and logits at sentence 4, over 4, under 0, order 0, K 18
+turn 14: 59 sentences, gap Softmax at sentence 4, over 7, under 0, order 4, K 18
+turn 15: 39 sentences, gap Probability distribution at sentence 1, over 4, under 2, order 0, K 18
+turn 16: 35 sentences, gap Softmax at sentence 9, over 2, under 1, order 0, K 19
+turn 17: 37 sentences, gap Unembedding and logits at sentence 33, over 1, under 2, order 0, K 20
+turn 18: 47 sentences, gap Unembedding and logits at sentence 1, over 7, under 0, order 2, K 20
+turn 19: 36 sentences, gap Attention head at sentence 4, over 8, under 0, order 1, K 20
+turn 20: 65 sentences, gap Weighted average of vectors at sentence 2, over 6, under 0, order 5, K 20
+turn 21: 42 sentences, gap Weighted average of vectors at sentence 1, over 4, under 0, order 1, K 20
+turn 22: 47 sentences, gap Weighted average of vectors at sentence 15, over 3, under 0, order 1, K 20
+turn 23: 44 sentences, gap Queries, keys and values at sentence 38, over 2, under 0, order 0, K 22
+turn 24: 63 sentences, gap Queries, keys and values at sentence 1, over 3, under 0, order 4, K 22
+turn 25: 52 sentences, gap Matrices at sentence 3, over 3, under 0, order 2, K 22
+turn 26: 38 sentences, gap Queries, keys and values at sentence 1, over 4, under 0, order 1, K 22
+turn 27: 51 sentences, gap Attention head at sentence 1, over 6, under 0, order 1, K 22
+turn 28: 59 sentences, gap Attention head at sentence 5, over 8, under 0, order 0, K 22
+turn 29: 56 sentences, gap Residual connections at sentence 1, over 5, under 0, order 1, K 22
+turn 30: 63 sentences, gap MLP at sentence 1, over 7, under 0, order 5, K 22
+turn 31: 52 sentences, gap Matrix times vector at sentence 1, over 4, under 0, order 2, K 22
+turn 32: 35 sentences, gap Matrix times vector at sentence 1, over 6, under 0, order 1, K 22
+turn 33: 48 sentences, gap Matrix times vector at sentence 2, over 5, under 0, order 0, K 23
+turn 34: 72 sentences, gap MLP at sentence 3, over 5, under 0, order 0, K 23
+turn 35: 43 sentences, gap Nonlinearity at sentence 1, over 5, under 0, order 0, K 23
+turn 36: 52 sentences, gap Nonlinearity at sentence 1, over 2, under 0, order 1, K 23
+turn 37: 49 sentences, gap Linear layer at sentence 2, over 4, under 0, order 1, K 23
+turn 38: 35 sentences, gap MLP at sentence 29, over 2, under 0, order 0, K 25
+turn 39: 54 sentences, gap Nonlinearity at sentence 1, over 3, under 0, order 1, K 25
+turn 40: 51 sentences, gap MLP at sentence 43, over 3, under 0, order 0, K 26
+turn 41: 42 sentences, gap Dot product as similarity at sentence 3, over 6, under 0, order 2, K 26
+turn 42: 63 sentences, gap Features in a vector at sentence 6, over 6, under 0, order 1, K 26
+turn 43: 59 sentences, gap Features in a vector at sentence 3, over 4, under 0, order 1, K 26
+turn 44: 41 sentences, gap Features as directions at sentence 1, over 1, under 0, order 1, K 26
+turn 45: 42 sentences, gap Features in a vector at sentence 6, over 3, under 0, order 1, K 26
+turn 46: 49 sentences, gap none, over 0, under 0, order 0, K 28
+turn 47: 31 sentences, gap Transformer block at sentence 11, over 13, under 0, order 0, K 29
+turn 48: 57 sentences, gap Transformer block at sentence 2, over 9, under 0, order 3, K 29
+turn 49: 57 sentences, gap Layer norm at sentence 8, over 9, under 0, order 2, K 29
+turn 50: 55 sentences, gap Residual connections at sentence 3, over 2, under 0, order 0, K 29

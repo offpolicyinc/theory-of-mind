@@ -1,0 +1,50 @@
+turn 1: 57 sentences, gap Generating text at sentence 2, over 2, under 2, order 17, K 12
+turn 2: 36 sentences, gap Features in a vector at sentence 14, over 3, under 0, order 1, K 13
+turn 3: 30 sentences, gap Features in a vector at sentence 5, over 5, under 0, order 3, K 13
+turn 4: 34 sentences, gap Features in a vector at sentence 4, over 0, under 0, order 1, K 13
+turn 5: 27 sentences, gap Features in a vector at sentence 4, over 2, under 0, order 1, K 13
+turn 6: 23 sentences, gap Features in a vector at sentence 8, over 2, under 0, order 1, K 13
+turn 7: 10 sentences, gap none, over 0, under 0, order 0, K 13
+turn 8: 7 sentences, gap none, over 0, under 0, order 0, K 13
+turn 9: 7 sentences, gap Features in a vector at sentence 3, over 1, under 0, order 0, K 13
+turn 10: 9 sentences, gap none, over 0, under 0, order 0, K 13
+turn 11: 13 sentences, gap Features in a vector at sentence 6, over 0, under 0, order 1, K 13
+turn 12: 20 sentences, gap Vectors at sentence 7, over 2, under 0, order 1, K 13
+turn 13: 17 sentences, gap Features in a vector at sentence 8, over 1, under 0, order 0, K 13
+turn 14: 18 sentences, gap Features in a vector at sentence 11, over 3, under 0, order 0, K 13
+turn 15: 32 sentences, gap Features in a vector at sentence 10, over 0, under 0, order 1, K 13
+turn 16: 12 sentences, gap Features in a vector at sentence 9, over 1, under 0, order 0, K 13
+turn 17: 25 sentences, gap Features in a vector at sentence 11, over 1, under 2, order 0, K 13
+turn 18: 17 sentences, gap Causal mask at sentence 13, over 0, under 1, order 1, K 13
+turn 19: 18 sentences, gap Features in a vector at sentence 5, over 1, under 0, order 0, K 13
+turn 20: 14 sentences, gap Causal mask at sentence 5, over 3, under 0, order 0, K 13
+turn 21: 9 sentences, gap Features in a vector at sentence 5, over 2, under 0, order 0, K 13
+turn 22: 12 sentences, gap Features in a vector at sentence 3, over 1, under 0, order 0, K 13
+turn 23: 16 sentences, gap Features in a vector at sentence 2, over 1, under 0, order 0, K 13
+turn 24: 8 sentences, gap Features in a vector at sentence 5, over 1, under 0, order 0, K 13
+turn 25: 16 sentences, gap Features in a vector at sentence 4, over 2, under 0, order 0, K 13
+turn 26: 18 sentences, gap Attention head at sentence 3, over 3, under 0, order 1, K 13
+turn 27: 16 sentences, gap Features in a vector at sentence 9, over 1, under 0, order 0, K 13
+turn 28: 8 sentences, gap Features in a vector at sentence 5, over 1, under 0, order 0, K 13
+turn 29: 12 sentences, gap Features in a vector at sentence 4, over 1, under 0, order 0, K 13
+turn 30: 20 sentences, gap Features in a vector at sentence 1, over 2, under 0, order 0, K 13
+turn 31: 11 sentences, gap Features in a vector at sentence 7, over 1, under 0, order 0, K 13
+turn 32: 22 sentences, gap Vectors at sentence 5, over 7, under 0, order 0, K 13
+turn 33: 15 sentences, gap Features in a vector at sentence 8, over 3, under 0, order 0, K 13
+turn 34: 20 sentences, gap Unembedding and logits at sentence 7, over 1, under 1, order 2, K 13
+turn 35: 31 sentences, gap Generating text at sentence 1, over 4, under 0, order 1, K 13
+turn 36: 15 sentences, gap Generating text at sentence 5, over 0, under 0, order 1, K 13
+turn 37: 20 sentences, gap Features in a vector at sentence 11, over 4, under 0, order 0, K 13
+turn 38: 20 sentences, gap Features in a vector at sentence 6, over 3, under 0, order 2, K 13
+turn 39: 15 sentences, gap Features in a vector at sentence 8, over 6, under 0, order 0, K 13
+turn 40: 8 sentences, gap Generating text at sentence 1, over 1, under 0, order 1, K 13
+turn 41: 21 sentences, gap Generating text at sentence 4, over 1, under 0, order 1, K 13
+turn 42: 15 sentences, gap Generating text at sentence 4, over 4, under 0, order 0, K 13
+turn 43: 12 sentences, gap Features in a vector at sentence 6, over 3, under 0, order 0, K 13
+turn 44: 9 sentences, gap Token embedding at sentence 2, over 3, under 0, order 0, K 13
+turn 45: 6 sentences, gap Token embedding at sentence 4, over 3, under 0, order 0, K 13
+turn 46: 11 sentences, gap Features in a vector at sentence 2, over 4, under 0, order 0, K 13
+turn 47: 12 sentences, gap Attention scores at sentence 1, over 1, under 0, order 0, K 13
+turn 48: 5 sentences, gap none, over 0, under 0, order 0, K 13
+turn 49: 3 sentences, gap none, over 0, under 0, order 0, K 13
+turn 50: 2 sentences, gap none, over 0, under 0, order 0, K 13

@@ -1,0 +1,3 @@
+turn 1: 59 sentences, gap Next-token prediction at sentence 4, over 6, under 0, order 8, K 11
+turn 2: 40 sentences, gap Next-token prediction at sentence 5, over 3, under 1, order 1, K 11
+turn 3: 41 sentences, gap Next-token prediction at sentence 5, over 1, under 0, order 1, K 11
