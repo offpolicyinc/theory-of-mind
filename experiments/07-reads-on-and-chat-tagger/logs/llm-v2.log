@@ -1,0 +1,50 @@
+turn 1: 38 sentences, gap Next-token prediction at sentence 4, over 8, under 0, order 0, K 11
+turn 2: 41 sentences, gap Training a transformer at sentence 32, over 3, under 0, order 1, K 14
+turn 3: 67 sentences, gap Attention scores at sentence 20, over 8, under 0, order 1, K 14
+turn 4: 51 sentences, gap Residual connections at sentence 39, over 5, under 1, order 7, K 15
+turn 5: 57 sentences, gap Dot product at sentence 18, over 6, under 0, order 7, K 15
+turn 6: 48 sentences, gap Dot product at sentence 1, over 6, under 0, order 2, K 15
+turn 7: 38 sentences, gap Dot product at sentence 9, over 6, under 0, order 1, K 15
+turn 8: 31 sentences, gap Dot product as similarity at sentence 1, over 8, under 0, order 0, K 15
+turn 9: 37 sentences, gap Random starting values at sentence 2, over 14, under 0, order 0, K 15
+turn 10: 54 sentences, gap Matrix times vector at sentence 7, over 10, under 0, order 1, K 15
+turn 11: 54 sentences, gap Matrices at sentence 2, over 6, under 0, order 3, K 15
+turn 12: 43 sentences, gap Vectors at sentence 6, over 6, under 0, order 2, K 15
+turn 13: 38 sentences, gap Token embedding at sentence 6, over 5, under 0, order 3, K 15
+turn 14: 49 sentences, gap Matrices at sentence 15, over 6, under 0, order 1, K 16
+turn 15: 37 sentences, gap Token embedding at sentence 2, over 6, under 0, order 0, K 16
+turn 16: 40 sentences, gap Features in a vector at sentence 10, over 5, under 0, order 2, K 16
+turn 17: 58 sentences, gap Features as directions at sentence 1, over 8, under 0, order 2, K 16
+turn 18: 36 sentences, gap Vectors at sentence 5, over 4, under 0, order 1, K 16
+turn 19: 38 sentences, gap Residual connections at sentence 22, over 7, under 0, order 0, K 18
+turn 20: 44 sentences, gap Queries, keys and values at sentence 3, over 5, under 0, order 1, K 18
+turn 21: 45 sentences, gap Matrix times vector at sentence 2, over 6, under 0, order 4, K 18
+turn 22: 62 sentences, gap Matrices at sentence 5, over 2, under 0, order 1, K 18
+turn 23: 33 sentences, gap Matrices at sentence 9, over 5, under 0, order 0, K 18
+turn 24: 32 sentences, gap Matrices at sentence 10, over 2, under 0, order 1, K 18
+turn 25: 28 sentences, gap Dot product at sentence 6, over 6, under 0, order 1, K 18
+turn 26: 38 sentences, gap Dot product at sentence 1, over 6, under 0, order 1, K 18
+turn 27: 46 sentences, gap Matrix times vector at sentence 18, over 4, under 0, order 2, K 18
+turn 28: 30 sentences, gap Dot product at sentence 5, over 8, under 0, order 0, K 18
+turn 29: 49 sentences, gap Attention scores at sentence 14, over 10, under 0, order 1, K 18
+turn 30: 43 sentences, gap Attention scores at sentence 1, over 12, under 0, order 0, K 18
+turn 31: 37 sentences, gap Dot product at sentence 5, over 8, under 0, order 1, K 18
+turn 32: 37 sentences, gap Queries, keys and values at sentence 1, over 9, under 0, order 0, K 18
+turn 33: 48 sentences, gap Parameters at sentence 3, over 12, under 0, order 0, K 18
+turn 34: 37 sentences, gap Parameters at sentence 4, over 11, under 0, order 4, K 18
+turn 35: 40 sentences, gap Parameters at sentence 3, over 11, under 0, order 0, K 18
+turn 36: 35 sentences, gap Random starting values at sentence 5, over 6, under 0, order 1, K 18
+turn 37: 37 sentences, gap Parameters at sentence 3, over 7, under 0, order 1, K 18
+turn 38: 48 sentences, gap Matrices at sentence 2, over 11, under 0, order 0, K 18
+turn 39: 43 sentences, gap Queries, keys and values at sentence 1, over 7, under 0, order 0, K 18
+turn 40: 38 sentences, gap Matrix times vector at sentence 2, over 7, under 0, order 1, K 18
+turn 41: 40 sentences, gap Matrix times vector at sentence 1, over 4, under 0, order 1, K 18
+turn 42: 37 sentences, gap Queries, keys and values at sentence 1, over 7, under 0, order 1, K 18
+turn 43: 37 sentences, gap Queries, keys and values at sentence 2, over 8, under 0, order 1, K 18
+turn 44: 39 sentences, gap Queries, keys and values at sentence 7, over 7, under 0, order 1, K 18
+turn 45: 50 sentences, gap Dot product at sentence 3, over 8, under 0, order 1, K 18
+turn 46: 43 sentences, gap Queries, keys and values at sentence 3, over 6, under 0, order 1, K 18
+turn 47: 47 sentences, gap Matrix times vector at sentence 8, over 9, under 0, order 1, K 18
+turn 48: 47 sentences, gap Dot product at sentence 4, over 7, under 0, order 2, K 18
+turn 49: 49 sentences, gap Dot product as similarity at sentence 33, over 5, under 0, order 1, K 18
+turn 50: 46 sentences, gap Dot product as similarity at sentence 2, over 8, under 0, order 1, K 18

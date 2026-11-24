@@ -34,16 +34,10 @@ Fix: decide whether the benchmark scores message length or only turns to the goa
 
 ## Experiment
 
-### 5. Update the experiment sheet
-
-The sheet still defines the first gap as the first concept used without being explained. It is now the first overestimate or order error.
-
-Fix: update the definitions and the animated run on the sheet.
-
-### 6. Measure run-to-run variation
+### 5. Measure run-to-run variation
 
 Fix: run each setting three times once the fixes above are in.
 
 ## Done when
 
-Items 1 and 2 are fixed, the four settings are rerun, and no run stops at one concept on more than 5 turns because of the graph, the tagger or the scorer rather than the teacher.
+Items 1 and 2 are fixed, the four settings are rerun, and no run stops at one concept on more than 5 turns because of the graph, the tagger or the scorer rather than the teacher. Order errors no longer stop the learner, so a concept the graph bundles too coarsely costs only that concept, not the rest of the message.

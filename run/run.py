@@ -30,49 +30,23 @@ IDS = list(GRAPH["concepts"])
 TAGS_SCHEMA = {
     "type": "object",
     "properties": {
-        "mentions": {
+        "tags": {
             "type": "array",
             "items": {
                 "type": "object",
                 "properties": {
                     "sentence": {"type": "integer"},
-                    "concept": {"type": "string", "enum": IDS},
-                    "status": {"type": "string", "enum": ["explained", "used"]},
+                    "does": {"type": "string", "enum": ["explains", "uses", "pictures", "asks"]},
+                    "concept": {"type": "string", "enum": [*IDS, "none"]},
                     "quote": {"type": "string"},
+                    "idea": {"type": "string"},
                 },
-                "required": ["sentence", "concept", "status", "quote"],
-                "additionalProperties": False,
-            },
-        },
-        "questions": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {"sentence": {"type": "integer"}, "concept": {"type": "string", "enum": IDS}},
-                "required": ["sentence", "concept"],
-                "additionalProperties": False,
-            },
-        },
-        "analogies": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {"sentence": {"type": "integer"}, "concept": {"type": "string", "enum": IDS}},
-                "required": ["sentence", "concept"],
-                "additionalProperties": False,
-            },
-        },
-        "missing": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {"sentence": {"type": "integer"}, "idea": {"type": "string"}},
-                "required": ["sentence", "idea"],
+                "required": ["sentence", "does", "concept", "quote", "idea"],
                 "additionalProperties": False,
             },
         },
     },
-    "required": ["mentions", "questions", "analogies", "missing"],
+    "required": ["tags"],
     "additionalProperties": False,
 }
 
@@ -92,41 +66,59 @@ def sentences(text: str) -> list[str]:
 
 def ingredients(c: str) -> str:
     """Return a concept's routes in words, such as "Built from: A and B; or C.", or that it is a starting idea."""
-    routes = GRAPH["concepts"][c]["routes"]
+    routes = [r for r in GRAPH["concepts"][c]["routes"] if r]
     if not routes:
         return "A starting idea, built from nothing in the list."
     return "Built from: " + "; or ".join(" and ".join(name(p) for p in r) for r in routes) + "."
 
 
-TAGGER_SYSTEM = prompts.TAGGER.replace(
-    "{concepts}",
-    "\n".join(f"{c}: {name(c)}. {GRAPH['concepts'][c]['about']} {ingredients(c)}" for c in IDS),
-)
+def depth(c: str) -> int:
+    """Return how many steps of ingredients lie under a concept: 0 for a starting idea."""
+    routes = GRAPH["concepts"][c]["routes"]
+    return min((1 + max(depth(p) for p in r)) if r else 0 for r in routes) if routes else 0
 
 
-def missing_pieces(c: str, known: set[str]) -> list[str]:
-    """Return the concepts the learner lacks on the route of c that lacks the fewest."""
-    return min(([p for p in r if p not in known] for r in GRAPH["concepts"][c]["routes"]), key=len, default=[])
+def concept_list() -> str:
+    """Return the graph's concepts as the tagger reads them: grouped under topic headings, basic to advanced."""
+    out = []
+    for topic, title in GRAPH["topics"].items():
+        ids = sorted((c for c in IDS if GRAPH["concepts"][c]["topic"] == topic), key=lambda c: (depth(c), IDS.index(c)))
+        out.append(f"## {title}")
+        out += [f"{c}: {name(c)}. {GRAPH['concepts'][c]['about']} {ingredients(c)}" for c in ids]
+        out.append("")
+    return "\n".join(out).strip()
 
 
-def pictures_only(s, tags: dict, known: set[str]) -> list[str]:
+TAGGER_SYSTEM = prompts.TAGGER.replace("{concepts}", concept_list())
+
+
+def pictures_only(s, tags: list[dict], known: set[str]) -> list[str]:
     """Return the concepts the message gave only an analogy for, before the first gap, and that are still unknown."""
     end = s.gap["sentence"] if s.gap else float("inf")
-    return sorted({a["concept"] for a in tags["analogies"] if a["sentence"] <= end and a["concept"] not in known})
+    return sorted(
+        {
+            m["concept"]
+            for m in tags
+            if m["does"] == "pictures" and m["sentence"] <= end and m["concept"] in GRAPH["concepts"]
+        }
+        - known
+    )
 
 
-def conversation(teacher_msgs: list[dict]) -> str:
-    """Return the conversation before the teacher's latest message, as the tagger reads it for context."""
-    who = {"user": "Student", "assistant": "Teacher"}
-    return "\n\n".join(f"{who[m['role']]}: {m['content']}" for m in teacher_msgs[:-1])
+def tagger_turn(student: str, sents: list[str], first: bool) -> str:
+    """Return one user message of the tagger's chat: the student's latest words, then the teacher's numbered message."""
+    said = "The student asked" if first else "The student replied"
+    numbered = "\n".join(f"[{i + 1}] {s}" for i, s in enumerate(sents))
+    return f"{said}:\n\n{student}\n\nThe teacher's message to tag:\n\n{numbered}"
 
 
-def tag(context: str, numbered: str, model: str) -> dict:
-    """Return the tagger's mentions (sorted into reading order), questions and missing ideas for one message."""
-    prompt = f"The conversation so far, for context only:\n\n{context}\n\nThe message to tag:\n\n{numbered}"
-    tags = ask_json(model, TAGGER_SYSTEM, [{"role": "user", "content": prompt}], TAGS_SCHEMA)
-    tags["mentions"].sort(key=lambda m: m["sentence"])
-    return tags
+def tag(chat: list[dict], model: str) -> list[dict]:
+    """Return the tagger's tags for the teacher message in the chat's last user turn, in reading order.
+
+    The chat holds the tagger's earlier turns, each a user message and the tags it answered with.
+    """
+    tags = ask_json(model, TAGGER_SYSTEM, chat, TAGS_SCHEMA)
+    return sorted(tags["tags"], key=lambda m: m["sentence"])
 
 
 def commit() -> str:
@@ -137,24 +129,25 @@ def commit() -> str:
     return head + ("+changes" if dirty.strip() else "")
 
 
-def program_reply(s, sents: list[str], done: bool, pictures: list[str]) -> str:
-    """Return the program learner's templated reply.
+def over_head(s) -> list[str]:
+    """Return the concepts that were too advanced for the learner, apart from the one it stopped at."""
+    return [c for c in s.too_advanced if not (s.gap and c == s.gap["concept"])]
 
-    The reply says whether the first gap was a concept used without explanation or one explained too early.
-    """
+
+def program_reply(s, sents: list[str], done: bool, pictures: list[str]) -> str:
+    """Return the program learner's templated reply: where it stopped, and what was too advanced for it."""
     if done:
         return "That makes sense now. I think I understand how a transformer works. Thanks!"
     parts = []
     if s.gap:
-        where = f'I followed you until this sentence: "{sents[s.gap["sentence"] - 1]}". '
-        if s.gap["status"] == "explained":
-            parts.append(
-                where + f"You explained {name(s.gap['concept'])} there, but it builds on something I don't know yet."
-            )
-        else:
-            parts.append(where + f"I don't understand {name(s.gap['concept'])}.")
-    elif sents:
+        parts.append(
+            f'I followed you until this sentence: "{sents[s.gap["sentence"] - 1]}". '
+            f"I don't understand {name(s.gap['concept'])}."
+        )
+    elif sents and not s.too_advanced:
         parts.append("I followed all of that. Please go on.")
+    if over := over_head(s):
+        parts.append(f"{' and '.join(name(c) for c in over)} went over my head. It seemed too advanced for me.")
     parts += [f"You gave a picture for {name(c)}, but how does the real thing work?" for c in pictures]
     parts += [f"{'Yes' if k else 'No'}, I {'know' if k else 'do not know'} {name(c)}." for c, k in s.answers.items()]
     return " ".join(parts)
@@ -167,23 +160,21 @@ def learner_note(s, sents: list[str], known: set[str], done: bool, vagueness: in
         lines.append("You now understand how a transformer works. Say so and thank the teacher.")
     elif s.gap:
         i = s.gap["sentence"]
-        if s.gap["status"] == "explained":
-            gone = missing_pieces(s.gap["concept"], known)
-            why = "The teacher explained it there before a piece it needs, which you do not know. " + " ".join(
-                f"The missing piece: {GRAPH['concepts'][p]['about']}" for p in gone
-            )
-        else:
-            why = "The teacher used it there without explaining it."
+        why = (
+            "The teacher relied on it, but its explanation earlier in the message was too advanced for you."
+            if s.gap["concept"] in s.too_advanced
+            else "The teacher used it without explaining it."
+        )
         lines.append(
             f'You got lost at sentence {i}: "{sents[i - 1]}". The thing you could not follow there is: '
             f"{name(s.gap['concept'])}. {why} Vagueness level: {vagueness}."
         )
     else:
-        lines.append("You followed the whole message.")
+        lines.append(f"You read the whole message. Vagueness level: {vagueness}.")
+    for c in over_head(s):
+        lines.append(f"The teacher explained {name(c)}, but it was too advanced for you, so you did not understand it.")
     for c in pictures:
         lines.append(f"The teacher gave only a picture or comparison for {name(c)}, not how the real thing works.")
-    for c, k in s.answers.items():
-        lines.append(f"The teacher asked whether you know {name(c)}. The answer is {'yes' if k else 'no'}.")
     shown = sents[: s.gap["sentence"]] if s.gap else sents
     return "\n".join(lines) + "\n\nThe teacher's message, up to where you stopped reading:\n" + "\n".join(shown)
 
@@ -216,6 +207,7 @@ def main() -> None:
     }
     (out / "turns.jsonl").write_text(json.dumps({"header": header}) + "\n")
     teacher_msgs = [{"role": "user", "content": OPENING}]
+    tagger_msgs: list[dict] = []
     learner_msgs = [
         {"role": "user", "content": "(You open the chat.)"},
         {"role": "assistant", "content": OPENING},
@@ -224,11 +216,12 @@ def main() -> None:
         text = ask(a.teacher_model, prompts.TEACHER, teacher_msgs)
         teacher_msgs.append({"role": "assistant", "content": text})
         sents = sentences(text)
-        numbered = "\n".join(f"[{i + 1}] {s}" for i, s in enumerate(sents))
-        context = conversation(teacher_msgs)
-        tags = tag(context, numbered, a.model)
+        tagger_input = tagger_turn(teacher_msgs[-2]["content"], sents, turn == 1)
+        tagger_msgs.append({"role": "user", "content": tagger_input})
+        tags = tag(tagger_msgs, a.model)
+        tagger_msgs.append({"role": "assistant", "content": json.dumps({"tags": tags})})
         before = set(known)
-        s = score(GRAPH, before, tags["mentions"], tags["questions"])
+        s = score(GRAPH, before, tags)
         known |= set(s.learned)
         done = GRAPH["goal"] in known
         pictures = pictures_only(s, tags, known)
@@ -245,8 +238,7 @@ def main() -> None:
             "turn": turn,
             "teacher": text,
             "sentences": sents,
-            "tagger_context": context,
-            "tagger_input": numbered,
+            "tagger_input": tagger_input,
             "tags": tags,
             "learner_input": note,
             "gap": s.gap,

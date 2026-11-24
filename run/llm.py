@@ -3,7 +3,8 @@
 The token is the `sk-ant-oat` token that `claude setup-token` prints. It is read from ANTHROPIC_AUTH_TOKEN in the
 environment, or from a `.env` file beside this script. OAuth requests need the `oauth-2025-04-20` beta header, and
 the subscription serves only requests whose system prompt starts with Claude Code's identity line, so every call
-puts that line first and the role's own prompt after it.
+puts that line first and the role's own prompt after it. Every call asks for prompt caching, so a chat that grows
+turn by turn pays fully only for its newest turn.
 Not run on its own; the experiment loop imports it.
 """
 
@@ -42,6 +43,7 @@ def ask(model: str, system: str, messages: list[dict], effort: str = "medium", s
         system=[{"type": "text", "text": IDENTITY}, {"type": "text", "text": system}],
         messages=messages,
         output_config=params,
+        cache_control={"type": "ephemeral"},
     ) as stream:
         reply = stream.get_final_message()
     if reply.stop_reason not in ("end_turn", "stop_sequence"):

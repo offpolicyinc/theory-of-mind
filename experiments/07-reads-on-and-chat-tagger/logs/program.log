@@ -1,0 +1,50 @@
+turn 1: 46 sentences, gap none, over 0, under 0, order 0, K 12
+turn 2: 60 sentences, gap Token embedding at sentence 13, over 2, under 0, order 9, K 12
+turn 3: 49 sentences, gap Vectors at sentence 3, over 2, under 0, order 6, K 12
+turn 4: 45 sentences, gap Parameters at sentence 38, over 2, under 0, order 1, K 15
+turn 5: 51 sentences, gap none, over 0, under 0, order 2, K 17
+turn 6: 66 sentences, gap Backpropagation at sentence 51, over 1, under 0, order 4, K 20
+turn 7: 59 sentences, gap Chain rule at sentence 11, over 1, under 2, order 3, K 20
+turn 8: 48 sentences, gap none, over 0, under 0, order 0, K 21
+turn 9: 56 sentences, gap none, over 0, under 1, order 4, K 22
+turn 10: 43 sentences, gap none, over 0, under 1, order 0, K 23
+turn 11: 52 sentences, gap Backpropagation at sentence 32, over 1, under 5, order 2, K 23
+turn 12: 49 sentences, gap none, over 0, under 1, order 1, K 23
+turn 13: 48 sentences, gap Backpropagation at sentence 6, over 2, under 0, order 1, K 23
+turn 14: 67 sentences, gap none, over 0, under 0, order 1, K 23
+turn 15: 41 sentences, gap Backpropagation at sentence 7, over 2, under 0, order 1, K 23
+turn 16: 44 sentences, gap Backpropagation at sentence 18, over 1, under 0, order 1, K 23
+turn 17: 41 sentences, gap none, over 0, under 0, order 1, K 23
+turn 18: 53 sentences, gap none, over 0, under 0, order 1, K 23
+turn 19: 36 sentences, gap Backpropagation at sentence 6, over 1, under 0, order 1, K 23
+turn 20: 46 sentences, gap none, over 0, under 1, order 1, K 23
+turn 21: 26 sentences, gap Token embedding at sentence 26, over 1, under 0, order 1, K 23
+turn 22: 48 sentences, gap none, over 0, under 1, order 2, K 23
+turn 23: 42 sentences, gap Tokenisation at sentence 15, over 2, under 0, order 1, K 23
+turn 24: 61 sentences, gap Matrices at sentence 42, over 1, under 0, order 0, K 24
+turn 25: 44 sentences, gap none, over 0, under 0, order 0, K 26
+turn 26: 48 sentences, gap Weighted average of vectors at sentence 28, over 2, under 1, order 0, K 27
+turn 27: 52 sentences, gap Attention scores at sentence 40, over 2, under 1, order 1, K 28
+turn 28: 55 sentences, gap Dot product as similarity at sentence 5, over 2, under 1, order 3, K 28
+turn 29: 50 sentences, gap none, over 0, under 0, order 2, K 29
+turn 30: 44 sentences, gap none, over 0, under 0, order 2, K 29
+turn 31: 42 sentences, gap none, over 0, under 0, order 2, K 29
+turn 32: 40 sentences, gap none, over 0, under 0, order 2, K 29
+turn 33: 39 sentences, gap none, over 0, under 0, order 2, K 29
+turn 34: 48 sentences, gap Softmax at sentence 39, over 1, under 0, order 4, K 29
+turn 35: 42 sentences, gap Attention scores at sentence 6, over 2, under 0, order 0, K 29
+turn 36: 35 sentences, gap Probability distribution at sentence 26, over 2, under 0, order 1, K 29
+turn 37: 46 sentences, gap none, over 0, under 0, order 2, K 31
+turn 38: 44 sentences, gap Dot product as similarity at sentence 34, over 1, under 0, order 2, K 31
+turn 39: 36 sentences, gap none, over 0, under 0, order 2, K 32
+turn 40: 43 sentences, gap Dot product as similarity at sentence 1, over 1, under 0, order 3, K 32
+turn 41: 34 sentences, gap Vector length at sentence 6, over 1, under 0, order 1, K 32
+turn 42: 44 sentences, gap none, over 0, under 0, order 0, K 34
+turn 43: 35 sentences, gap none, over 0, under 1, order 1, K 34
+turn 44: 29 sentences, gap none, over 0, under 0, order 1, K 34
+turn 45: 32 sentences, gap none, over 0, under 0, order 1, K 34
+turn 46: 56 sentences, gap Multi-head attention at sentence 48, over 1, under 0, order 5, K 34
+turn 47: 34 sentences, gap Queries, keys and values at sentence 6, over 5, under 0, order 1, K 34
+turn 48: 50 sentences, gap Attention scores at sentence 15, over 1, under 0, order 2, K 34
+turn 49: 39 sentences, gap Queries, keys and values at sentence 31, over 1, under 0, order 1, K 34
+turn 50: 48 sentences, gap none, over 0, under 0, order 2, K 34

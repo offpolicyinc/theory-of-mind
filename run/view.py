@@ -150,7 +150,7 @@ const sys = (text) => `<section><details><summary>System prompt</summary><div cl
 
 function chip(m, t) {
   const c = m.concept, nm = N[c], at = `data-c="${c}" data-t="${t.turn}"`;
-  if (m.status === "used") return t.overestimates.includes(c) ? `<span class="chip c-over" ${at}>overestimate: ${nm}</span>` : `<span class="chip c-used" ${at}>used, known: ${nm}</span>`;
+  if (m.does === "uses") return t.overestimates.includes(c) ? `<span class="chip c-over" ${at}>overestimate: ${nm}</span>` : `<span class="chip c-used" ${at}>used, known: ${nm}</span>`;
   if (t.underestimates.includes(c)) return `<span class="chip c-under" ${at}>underestimate: ${nm}</span>`;
   if (t.order_errors.includes(c)) return `<span class="chip c-order" ${at}>order error: ${nm}</span>`;
   return `<span class="chip c-ok" ${at}>explained: ${nm}</span>`;
@@ -174,8 +174,8 @@ function dashboard() {
       {name: "sentence where the learner stopped", color: SERIES[1], values: T.map((t) => t.gap ? t.gap.sentence : null)}]});
   });
   return `<section><h2>Concepts the learner knows</h2><div class="sub">Turn 0 is the learner's opening question. Click a turn to read it.</div><div id="k" class="chart"></div></section>
-    <section><h2>Errors in each teacher message</h2><div class="sub">An overestimate uses a concept the learner does not know without explaining it. An order error explains a concept before the learner knows its ingredients. An underestimate explains a concept the learner already knows.</div><div id="err" class="chart"></div></section>
-    <div class="grid2"><section><h2>Length of each teacher message</h2><div class="sub">The learner stops reading at the first sentence it cannot follow.</div><div id="len" class="chart"></div></section>
+    <section><h2>Errors in each teacher message</h2><div class="sub">An overestimate uses a concept the learner does not know without explaining it. An order error explains a concept before the learner knows its ingredients; the learner reads on but does not learn it. An underestimate explains a concept the learner already knows.</div><div id="err" class="chart"></div></section>
+    <div class="grid2"><section><h2>Length of each teacher message</h2><div class="sub">The learner stops reading at the first sentence that uses a concept it does not know.</div><div id="len" class="chart"></div></section>
     <section><h2>Where the learner stopped</h2><div class="sub">Each bar counts the turns on which the learner stopped at that concept. The learner read the whole message on ${none === 1 ? "1 turn" : none + " turns"}.</div>
     <div class="bars">${ranked.map(([c, k]) => `<span>${esc(N[c])}</span><div class="bar" style="width:${100 * k / most}%"></div><span class="k">${k}</span>`).join("")}</div></section></div>`;
 }
@@ -185,10 +185,11 @@ function turns() {
   return start + T.map((t) => {
     const g = t.gap ? t.gap.sentence : Infinity;
     const sents = t.sentences.map((s, i) => {
-      const n = i + 1, chips = t.tags.mentions.filter((m) => m.sentence === n).map((m) => chip(m, t)).join("")
-        + t.tags.questions.filter((q) => q.sentence === n).map((q) => `<span class="chip c-q" data-c="${q.concept}" data-t="${t.turn}">asks if known: ${N[q.concept]}</span>`).join("")
-        + (t.tags.analogies || []).filter((q) => q.sentence === n).map((q) => `<span class="chip c-ana" data-c="${q.concept}" data-t="${t.turn}">analogy for ${N[q.concept]}</span>`).join("")
-        + t.tags.missing.filter((q) => q.sentence === n).map((q) => `<span class="chip c-miss">not in the graph: ${esc(q.idea)}</span>`).join("");
+      const n = i + 1, chips = t.tags.filter((m) => m.sentence === n).map((m) => m.concept === "none"
+        ? `<span class="chip c-miss">not in the graph: ${esc(m.idea)}</span>`
+        : m.does === "asks" ? `<span class="chip c-q" data-c="${m.concept}" data-t="${t.turn}">asks if known: ${N[m.concept]}</span>`
+        : m.does === "pictures" ? `<span class="chip c-ana" data-c="${m.concept}" data-t="${t.turn}">analogy for ${N[m.concept]}</span>`
+        : chip(m, t)).join("");
       return `<div class="s ${n === g ? "gap" : n > g ? "after" : ""}"><span class="n">${n}</span><div>${esc(s)}<div>${chips}</div></div></div>`;
     }).join("");
     const gap = t.gap ? `The learner stopped at sentence ${t.gap.sentence}, at ${N[t.gap.concept]}.` : "The learner read the whole message.";
@@ -197,7 +198,7 @@ function turns() {
       <div class="who" style="margin-top:10px">Teacher, with the tagger's tags</div>${sents}
       <div class="scorer">${gap}
 Overestimates: ${L(t.overestimates)}.
-Order errors: ${L(t.order_errors)}.
+Order errors: ${L(t.order_errors)}.${(t.too_advanced || []).length ? " The learner read past " + L(t.too_advanced) + " and found it too advanced." : ""}
 Underestimates: ${L(t.underestimates)}.
 Learned: ${L(t.learned)}. The learner now knows ${t.known.length} concepts.${Object.keys(t.answers).length ? "\nAnswers to the teacher's questions: " + Object.entries(t.answers).map(([c, k]) => N[c] + (k ? " known" : " not known")).join(", ") + "." : ""}</div>
       ${msg("learner", "user", "Learner", t.learner)}</section>`;
@@ -218,8 +219,8 @@ function learner() {
 }
 
 function tagger() {
-  let h = sys(H.system.tagger) + `<div class="sub">Each turn is a separate call. The tagger gets the conversation so far as context, then the message to tag.</div>`;
-  for (const t of T) h += `<section><h2>Turn ${t.turn}</h2>${t.tagger_context ? `<details><summary>user: the conversation so far, for context only</summary>${msg("sys", "user", "", t.tagger_context)}</details>` : ""}${msg("sys", "user", "user: the message to tag", t.tagger_input)}${msg("tagger", "assistant", "assistant: the tagger", JSON.stringify(t.tags, null, 2))}</section>`;
+  let h = sys(H.system.tagger) + `<div class="sub">The tagger is one chat: each turn adds the student's words and the teacher's message, and the tagger answers with its tags. Runs before experiment 07 sent the whole conversation as one message every turn instead.</div>`;
+  for (const t of T) h += `<section><h2>Turn ${t.turn}</h2>${t.tagger_context ? `<details><summary>user: the conversation so far, for context only</summary>${msg("sys", "user", "", t.tagger_context)}</details>` : ""}${msg("sys", "user", "user", t.tagger_input)}${msg("tagger", "assistant", "assistant: the tagger", JSON.stringify(t.tags, null, 2))}</section>`;
   return h;
 }
 
@@ -264,10 +265,10 @@ function pick(turn, concept) {
 function explain(c, t, known, learned) {
   const mark = (p) => known.has(p) ? `<span class="yes">✓ ${esc(N[p])}</span>` : learned.has(p) ? `<span class="new">✓ ${esc(N[p])} (this turn)</span>` : `<span class="no">✗ ${esc(N[p])}</span>`;
   const routes = C[c].routes.length ? C[c].routes.map((r) => `<div class="route">${r.map(mark).join(" &nbsp; ")}</div>`).join("") : `<div class="route">None: it is a starting concept.</div>`;
-  const outcome = (m) => m.status === "used"
+  const outcome = (m) => m.does === "uses"
     ? (t.overestimates.includes(c) ? "used without being explained, and not known: an overestimate" : "used, and already known or explained earlier in the message")
-    : (t.underestimates.includes(c) ? "explained, but already known: an underestimate" : t.order_errors.includes(c) ? "explained before any route was complete: an order error" : "explained with a complete route, so learnable");
-  const tags = t ? t.tags.mentions.filter((m) => m.concept === c).map((m) => `<li>Sentence ${m.sentence}: ${outcome(m)}.</li>`).join("") : "";
+    : (t.underestimates.includes(c) ? "explained, but already known: an underestimate" : t.order_errors.includes(c) ? "explained before any route was complete: an order error, so the learner did not learn it" : "explained with a complete route, so learnable");
+  const tags = t ? t.tags.filter((m) => m.concept === c && (m.does === "explains" || m.does === "uses")).map((m) => `<li>Sentence ${m.sentence}: ${outcome(m)}.</li>`).join("") : "";
   return `<h3>${esc(N[c])}</h3><p class="mute">${esc(C[c].about)}</p>
     <p>${known.has(c) ? "The learner knew it before this turn." : learned.has(c) ? "The learner learned it in this turn." : "The learner did not know it before this turn."}</p>
     <p>Its ingredients, before this turn. Any one row is enough:</p>${routes}

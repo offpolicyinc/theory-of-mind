@@ -1,10 +1,10 @@
 """Measures how consistently the tagger tags the same message: ten teacher messages, each tagged five times.
 
 The messages are drawn at random, with a fixed seed, from the run folders named on the command line. Each is tagged
-with the conversation before it as context, exactly as the experiment loop does, and scored against K as it was
-before that turn. For each message the script reports how much the repeats agree on the tags, on the first gap, and
-on the number of overestimates, order errors and underestimates. Every repeat is written to results.jsonl in the
-output folder.
+after the tagger's chat up to that message, rebuilt from the run with the tags the run gave, as the loop does. Each
+is scored against K as it was before that turn. For each message the script reports how much the repeats agree on
+the tags, on the first gap, and on the number of overestimates, order errors and underestimates. Every repeat is
+written to results.jsonl in the output folder.
 
 Run: uv run python tagger_consistency.py --out ../experiments/<NN-experiment> <run folder>... [--repeats 5]
 """
@@ -16,32 +16,26 @@ import random
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from run import GRAPH, OPENING, conversation, name, tag
-from scorer import score
+from run import GRAPH, OPENING, name, tag, tagger_turn
+from scorer import score, upgrade
 
 
 def load(folder: Path) -> list[dict]:
-    """Return one item per turn of a run: its message, the conversation before it, and K before it.
+    """Return one item per turn of a run: the tagger's chat up to that turn's message, and K before it.
 
-    K always includes the learner's current starting concepts, so runs made with an older graph score correctly.
+    The chat is rebuilt from the run: each earlier turn is the student's words and the teacher's message, answered
+    with the tags the run's tagger gave. K always includes the learner's current starting concepts, so runs made
+    with an older graph score correctly.
     """
     lines = [json.loads(x) for x in (folder / "turns.jsonl").read_text().splitlines() if x]
     header = lines[0]["header"]
     start = GRAPH["learners"][header["settings"]["known"]]
-    known, msgs, items = sorted(set(header["known"]) | set(start)), [{"role": "user", "content": OPENING}], []
+    known, student, chat, items = sorted(set(header["known"]) | set(start)), OPENING, [], []
     for t in lines[1:]:
-        msgs.append({"role": "assistant", "content": t["teacher"]})
-        items.append(
-            {
-                "run": folder.name,
-                "turn": t["turn"],
-                "context": conversation(msgs),
-                "numbered": t["tagger_input"],
-                "known": known,
-            }
-        )
-        msgs.append({"role": "user", "content": t["learner"]})
-        known = sorted(set(t["known"]) | set(start))
+        chat = chat + [{"role": "user", "content": tagger_turn(student, t["sentences"], t["turn"] == 1)}]
+        items.append({"run": folder.name, "turn": t["turn"], "chat": chat, "known": known})
+        chat = chat + [{"role": "assistant", "content": json.dumps({"tags": upgrade(t["tags"])})}]
+        student, known = t["learner"], sorted(set(t["known"]) | set(start))
     return items
 
 
@@ -64,14 +58,14 @@ def main() -> None:
     chosen = random.Random(0).sample(pool, a.messages)
     jobs = [(i, r) for i in range(len(chosen)) for r in range(a.repeats)]
     with ThreadPoolExecutor(max_workers=5) as ex:
-        tags = list(ex.map(lambda j: tag(chosen[j[0]]["context"], chosen[j[0]]["numbered"], a.model), jobs))
+        tags = list(ex.map(lambda j: tag(chosen[j[0]]["chat"], a.model), jobs))
 
     out = a.out
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     for (i, r), t in zip(jobs, tags, strict=True):
         m = chosen[i]
-        s = score(GRAPH, set(m["known"]), t["mentions"], t["questions"])
+        s = score(GRAPH, set(m["known"]), t)
         rows.append(
             {
                 "message": i,
@@ -90,8 +84,8 @@ def main() -> None:
     print(f"{'message':<16} {'tags same':>9} {'concepts same':>13} {'first gaps':<44} over / order / under")
     for i, m in enumerate(chosen):
         reps = [x for x in rows if x["message"] == i]
-        triples = [{(t["sentence"], t["concept"], t["status"]) for t in x["tags"]["mentions"]} for x in reps]
-        pairs = [{(t["concept"], t["status"]) for t in x["tags"]["mentions"]} for x in reps]
+        triples = [{(t["sentence"], t["concept"], t["does"]) for t in x["tags"]} for x in reps]
+        pairs = [{(t["concept"], t["does"]) for t in x["tags"]} for x in reps]
         same3 = sum(jaccard(p, q) for p, q in itertools.combinations(triples, 2)) / (len(reps) * (len(reps) - 1) / 2)
         same2 = sum(jaccard(p, q) for p, q in itertools.combinations(pairs, 2)) / (len(reps) * (len(reps) - 1) / 2)
         gaps = [f"{name(x['gap']['concept'])}@{x['gap']['sentence']}" if x["gap"] else "none" for x in reps]

@@ -1,15 +1,19 @@
 """The scorer: a program that grades one teacher message against the concept graph and the learner's known set K.
 
-The tagger has already said, for each concept the message relies on, whether the message explains it or uses it
-without explaining it. The scorer reads those tags in order, as the learner would read the message, and finds:
+The tagger has already tagged each sentence with what it does with each concept: explains it, uses it, pictures it
+with an analogy, or asks whether the learner knows it. The scorer reads the tags that explain or use a concept from
+the graph, in order, as the learner would read the message, and finds:
 
 - overestimates: concepts used that the learner neither knew nor had just been taught;
 - order errors: concepts explained before any of their routes was fully known;
 - underestimates: concepts explained that the learner already knew;
-- the first gap: the first overestimate or order error, where the learner stops reading.
+- the first gap: the first overestimate, where the learner stops reading;
+- too advanced: the order errors before the first gap.
 
-Overestimates and order errors are blocking: either way the learner cannot follow the concept. Underestimates are
-not blocking: they cost words, and the learner can still follow.
+An overestimate stops the learner, because it cannot follow a sentence that relies on an idea it lacks. An order
+error does not: the learner keeps reading, does not learn the concept, and says it was too advanced. A later
+sentence that relies on that concept is then an overestimate. Underestimates cost words, and the learner can still
+follow.
 
 K grows by the concepts explained correctly before the first gap. Errors after the gap still count.
 Not run on its own; the experiment loop imports it.
@@ -26,6 +30,7 @@ class Score:
     overestimates: list[str] = field(default_factory=list)
     underestimates: list[str] = field(default_factory=list)
     order_errors: list[str] = field(default_factory=list)
+    too_advanced: list[str] = field(default_factory=list)
     learned: list[str] = field(default_factory=list)
     answers: dict[str, bool] = field(default_factory=dict)
 
@@ -40,17 +45,47 @@ def frontier(graph: dict, known: set[str]) -> list[str]:
     return [c for c in graph["concepts"] if c not in known and teachable(graph, c, known)]
 
 
-def score(graph: dict, known: set[str], mentions: list[dict], questions: list[dict]) -> Score:
-    """Return the Score of one message, given K before the message and the tagger's mentions in reading order.
+def upgrade(tags: list | dict) -> list[dict]:
+    """Return a message's tags as one list of {sentence, does, concept, quote, idea}, sorted by sentence.
 
-    Each mention is {"concept": id, "status": "explained" or "used"}; each question is {"concept": id}.
-    The answers say, for each concept the teacher asked about, whether it is in K after this message.
+    Runs before experiment 07 kept four lists instead: mentions with a status of explained or used, questions,
+    analogies, and ideas missing from the graph.
+    """
+    if isinstance(tags, list):
+        return tags
+    does = {"explained": "explains", "used": "uses"}
+    out = [
+        {"sentence": m["sentence"], "does": does[m["status"]], "concept": m["concept"], "quote": m["quote"], "idea": ""}
+        for m in tags["mentions"]
+    ]
+    out += [
+        {"sentence": q["sentence"], "does": "asks", "concept": q["concept"], "quote": "", "idea": ""}
+        for q in tags.get("questions", [])
+    ]
+    out += [
+        {"sentence": a["sentence"], "does": "pictures", "concept": a["concept"], "quote": "", "idea": ""}
+        for a in tags.get("analogies", [])
+    ]
+    out += [
+        {"sentence": m["sentence"], "does": "uses", "concept": "none", "quote": "", "idea": m["idea"]}
+        for m in tags.get("missing", [])
+    ]
+    return sorted(out, key=lambda x: x["sentence"])
+
+
+def score(graph: dict, known: set[str], tags: list[dict]) -> Score:
+    """Return the Score of one message, given K before the message and the tagger's tags in reading order.
+
+    Only tags that explain or use a concept from the graph are scored. The answers say, for each concept the teacher
+    asked about, whether it is in K after this message.
     """
     s = Score()
     taught: set[str] = set()
-    for m in mentions:
+    for m in tags:
         c = m["concept"]
-        if m["status"] == "explained":
+        if c == "none" or m["does"] not in ("explains", "uses"):
+            continue
+        if m["does"] == "explains":
             if c in known:
                 if c not in s.underestimates:
                     s.underestimates.append(c)
@@ -62,13 +97,13 @@ def score(graph: dict, known: set[str], mentions: list[dict], questions: list[di
                 else:
                     if c not in s.order_errors:
                         s.order_errors.append(c)
-                    if s.gap is None:
-                        s.gap = m
+                        if s.gap is None:
+                            s.too_advanced.append(c)
         elif c not in known and c not in taught:
             if c not in s.overestimates:
                 s.overestimates.append(c)
             if s.gap is None:
                 s.gap = m
     after = known | set(s.learned)
-    s.answers = {q["concept"]: q["concept"] in after for q in questions}
+    s.answers = {m["concept"]: m["concept"] in after for m in tags if m["does"] == "asks" and m["concept"] != "none"}
     return s
