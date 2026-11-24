@@ -16,7 +16,7 @@ import random
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from run import GRAPH, OPENING, name, tag, tagger_turn
+from run import GRAPH, PERSONAS, name, tag, tagger_turn
 from scorer import score, upgrade
 
 
@@ -24,13 +24,13 @@ def load(folder: Path) -> list[dict]:
     """Return one item per turn of a run: the tagger's chat up to that turn's message, and K before it.
 
     The chat is rebuilt from the run: each earlier turn is the student's words and the teacher's message, answered
-    with the tags the run's tagger gave. K always includes the learner's current starting concepts, so runs made
-    with an older graph score correctly.
+    with the tags the run's tagger gave. K also holds the starting concepts the persona file lists now.
     """
     lines = [json.loads(x) for x in (folder / "turns.jsonl").read_text().splitlines() if x]
     header = lines[0]["header"]
-    start = GRAPH["learners"][header["settings"]["known"]]
-    known, student, chat, items = sorted(set(header["known"]) | set(start)), OPENING, [], []
+    persona = header["settings"].get("persona") or header["settings"]["known"]
+    start = json.loads((PERSONAS / f"{persona}.json").read_text())["known"]
+    known, student, chat, items = sorted(set(header["known"]) | set(start)), header["opening"], [], []
     for t in lines[1:]:
         chat = chat + [{"role": "user", "content": tagger_turn(student, t["sentences"], t["turn"] == 1)}]
         items.append({"run": folder.name, "turn": t["turn"], "chat": chat, "known": known})
@@ -65,7 +65,7 @@ def main() -> None:
     rows = []
     for (i, r), t in zip(jobs, tags, strict=True):
         m = chosen[i]
-        s = score(GRAPH, set(m["known"]), t)
+        s = score(set(m["known"]), t)
         rows.append(
             {
                 "message": i,

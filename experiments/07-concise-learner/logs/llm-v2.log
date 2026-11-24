@@ -1,0 +1,50 @@
+turn 1: 41 sentences, gap Vector addition and scaling at sentence 30, over 1, under 0, order 2, K 17
+turn 2: 54 sentences, gap none, over 0, under 0, order 0, K 22
+turn 3: 65 sentences, gap none, over 0, under 1, order 0, K 30
+turn 4: 59 sentences, gap Probability distribution at sentence 41, over 1, under 0, order 5, K 32
+turn 5: 67 sentences, gap none, over 0, under 3, order 2, K 35
+turn 6: 64 sentences, gap none, over 0, under 0, order 1, K 35
+turn 7: 60 sentences, gap none, over 0, under 0, order 0, K 35
+turn 8: 28 sentences, gap none, over 0, under 0, order 0, K 35
+turn 9: 71 sentences, gap none, over 0, under 2, order 1, K 40
+turn 10: 67 sentences, gap Language-model loss at sentence 37, over 2, under 1, order 1, K 40
+turn 11: 69 sentences, gap Cross-entropy loss at sentence 65, over 1, under 1, order 1, K 40
+turn 12: 46 sentences, gap Cross-entropy loss at sentence 2, over 1, under 0, order 1, K 40
+turn 13: 44 sentences, gap Probability distribution at sentence 1, over 4, under 0, order 1, K 40
+turn 14: 51 sentences, gap Probability distribution at sentence 2, over 3, under 1, order 1, K 40
+turn 15: 28 sentences, gap Probability distribution at sentence 15, over 1, under 2, order 0, K 40
+turn 16: 46 sentences, gap Generating text at sentence 14, over 3, under 1, order 0, K 40
+turn 17: 38 sentences, gap Generating text at sentence 11, over 1, under 0, order 1, K 40
+turn 18: 51 sentences, gap Generating text at sentence 2, over 2, under 0, order 1, K 40
+turn 19: 46 sentences, gap Generating text at sentence 2, over 1, under 0, order 1, K 40
+turn 20: 34 sentences, gap Generating text at sentence 3, over 1, under 0, order 0, K 40
+turn 21: 46 sentences, gap Generating text at sentence 1, over 1, under 0, order 1, K 40
+turn 22: 31 sentences, gap Generating text at sentence 1, over 2, under 0, order 1, K 40
+turn 23: 40 sentences, gap Generating text at sentence 22, over 1, under 1, order 1, K 40
+turn 24: 38 sentences, gap Generating text at sentence 33, over 1, under 0, order 1, K 40
+turn 25: 48 sentences, gap Generating text at sentence 2, over 3, under 0, order 1, K 40
+turn 26: 59 sentences, gap Generating text at sentence 23, over 2, under 0, order 0, K 40
+turn 27: 52 sentences, gap Generating text at sentence 3, over 2, under 0, order 0, K 40
+turn 28: 59 sentences, gap Generating text at sentence 2, over 2, under 0, order 0, K 40
+turn 29: 42 sentences, gap Training a transformer at sentence 12, over 3, under 0, order 0, K 40
+turn 30: 46 sentences, gap Language-model loss at sentence 11, over 2, under 0, order 0, K 40
+turn 31: 47 sentences, gap Cross-entropy loss at sentence 18, over 3, under 0, order 0, K 40
+turn 32: 47 sentences, gap Cross-entropy loss at sentence 1, over 3, under 0, order 0, K 40
+turn 33: 43 sentences, gap Cross-entropy loss at sentence 1, over 2, under 0, order 1, K 40
+turn 34: 26 sentences, gap Partial derivatives at sentence 2, over 2, under 1, order 0, K 40
+turn 35: 45 sentences, gap none, over 0, under 0, order 0, K 43
+turn 36: 42 sentences, gap Cross-entropy loss at sentence 13, over 1, under 0, order 0, K 43
+turn 37: 36 sentences, gap Cross-entropy loss at sentence 11, over 1, under 1, order 0, K 43
+turn 38: 46 sentences, gap Cross-entropy loss at sentence 43, over 1, under 0, order 1, K 43
+turn 39: 42 sentences, gap Cross-entropy loss at sentence 5, over 1, under 1, order 0, K 43
+turn 40: 52 sentences, gap none, over 0, under 0, order 0, K 44
+turn 41: 27 sentences, gap Language-model loss at sentence 3, over 1, under 0, order 0, K 44
+turn 42: 39 sentences, gap Language-model loss at sentence 1, over 1, under 2, order 0, K 44
+turn 43: 49 sentences, gap Language-model loss at sentence 10, over 1, under 1, order 0, K 44
+turn 44: 51 sentences, gap Language-model loss at sentence 2, over 2, under 1, order 0, K 44
+turn 45: 44 sentences, gap Language-model loss at sentence 9, over 1, under 1, order 0, K 44
+turn 46: 46 sentences, gap Language-model loss at sentence 3, over 1, under 1, order 0, K 44
+turn 47: 56 sentences, gap Language-model loss at sentence 20, over 1, under 0, order 0, K 44
+turn 48: 57 sentences, gap Language-model loss at sentence 5, over 1, under 0, order 0, K 44
+turn 49: 36 sentences, gap Generating text at sentence 3, over 2, under 1, order 0, K 44
+turn 50: 33 sentences, gap Generating text at sentence 2, over 1, under 0, order 0, K 44

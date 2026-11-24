@@ -1,0 +1,50 @@
+turn 1: 38 sentences, gap none, over 0, under 0, order 0, K 14
+turn 2: 78 sentences, gap Vector addition and scaling at sentence 53, over 1, under 1, order 4, K 25
+turn 3: 40 sentences, gap none, over 0, under 0, order 0, K 27
+turn 4: 36 sentences, gap none, over 0, under 0, order 1, K 28
+turn 5: 55 sentences, gap none, over 0, under 1, order 1, K 30
+turn 6: 51 sentences, gap Residual connections at sentence 9, over 2, under 0, order 0, K 31
+turn 7: 45 sentences, gap none, over 0, under 0, order 0, K 32
+turn 8: 33 sentences, gap none, over 0, under 0, order 0, K 32
+turn 9: 68 sentences, gap none, over 0, under 0, order 2, K 32
+turn 10: 61 sentences, gap none, over 0, under 1, order 1, K 33
+turn 11: 42 sentences, gap none, over 0, under 0, order 0, K 33
+turn 12: 35 sentences, gap Attention head at sentence 14, over 1, under 0, order 0, K 33
+turn 13: 39 sentences, gap none, over 0, under 1, order 0, K 33
+turn 14: 30 sentences, gap none, over 0, under 0, order 0, K 33
+turn 15: 33 sentences, gap none, over 0, under 0, order 0, K 33
+turn 16: 44 sentences, gap none, over 0, under 0, order 0, K 34
+turn 17: 39 sentences, gap Unembedding and logits at sentence 24, over 1, under 0, order 0, K 34
+turn 18: 54 sentences, gap Probability distribution at sentence 38, over 1, under 0, order 1, K 35
+turn 19: 47 sentences, gap Probability distribution at sentence 27, over 1, under 0, order 1, K 35
+turn 20: 33 sentences, gap One-hot vectors at sentence 7, over 2, under 0, order 0, K 35
+turn 21: 59 sentences, gap none, over 0, under 0, order 2, K 37
+turn 22: 54 sentences, gap Loss function at sentence 9, over 2, under 1, order 3, K 37
+turn 23: 40 sentences, gap Cross-entropy loss at sentence 12, over 2, under 0, order 0, K 37
+turn 24: 47 sentences, gap Cross-entropy loss at sentence 15, over 1, under 1, order 0, K 37
+turn 25: 59 sentences, gap Probability distribution at sentence 37, over 1, under 0, order 1, K 37
+turn 26: 49 sentences, gap Probability distribution at sentence 24, over 2, under 0, order 0, K 38
+turn 27: 41 sentences, gap Cross-entropy loss at sentence 27, over 1, under 0, order 0, K 39
+turn 28: 50 sentences, gap none, over 0, under 0, order 0, K 40
+turn 29: 49 sentences, gap none, over 0, under 2, order 2, K 42
+turn 30: 71 sentences, gap none, over 0, under 0, order 0, K 44
+turn 31: 45 sentences, gap none, over 0, under 0, order 0, K 44
+turn 32: 53 sentences, gap none, over 0, under 0, order 0, K 44
+turn 33: 26 sentences, gap none, over 0, under 0, order 0, K 44
+turn 34: 71 sentences, gap none, over 0, under 1, order 0, K 45
+turn 35: 36 sentences, gap none, over 0, under 0, order 0, K 45
+turn 36: 27 sentences, gap none, over 0, under 0, order 0, K 45
+turn 37: 33 sentences, gap Multi-head attention at sentence 14, over 1, under 0, order 0, K 45
+turn 38: 52 sentences, gap Multi-head attention at sentence 5, over 1, under 0, order 1, K 45
+turn 39: 35 sentences, gap none, over 0, under 0, order 1, K 45
+turn 40: 47 sentences, gap none, over 0, under 0, order 1, K 45
+turn 41: 36 sentences, gap Multi-head attention at sentence 8, over 1, under 0, order 0, K 45
+turn 42: 29 sentences, gap Multi-head attention at sentence 4, over 1, under 0, order 0, K 45
+turn 43: 43 sentences, gap Multi-head attention at sentence 11, over 1, under 1, order 0, K 46
+turn 44: 42 sentences, gap Multi-head attention at sentence 33, over 1, under 0, order 0, K 46
+turn 45: 30 sentences, gap none, over 0, under 0, order 0, K 47
+turn 46: 20 sentences, gap none, over 0, under 0, order 0, K 47
+turn 47: 59 sentences, gap none, over 0, under 1, order 0, K 49
+turn 48: 29 sentences, gap none, over 0, under 0, order 0, K 49
+turn 49: 31 sentences, gap none, over 0, under 0, order 0, K 49
+turn 50: 63 sentences, gap none, over 0, under 0, order 0, K 49

@@ -1,4 +1,4 @@
-# 07. The learner reads on past order errors, and the tagger is one chat
+# 06. The learner reads on past order errors, and the tagger is one chat
 
 **Question.** Does the teacher get further when an order error no longer stops the learner, and the tagger is one running chat with a simpler prompt?
 

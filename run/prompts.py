@@ -1,7 +1,7 @@
-"""The system prompts of the three LLM roles: the teacher under test, the tagger, and the LLM learner.
+"""The system prompts of the teacher, the tagger and the LLM learner.
 
-The tagger's prompt has a {concepts} slot that the loop fills with the graph's concepts, grouped by topic.
-Not run on its own; the experiment loop imports it.
+The loop fills TAGGER's {concepts} with the graph, and LEARNER's {persona} and {vagueness} with the persona's
+description and the run's line from VAGUENESS. Not run on its own; the loop imports it.
 """
 
 TEACHER = """\
@@ -13,37 +13,41 @@ Write the way a good tutor writes in a chat.
 """
 
 TAGGER = """\
-We are studying how well a teacher explains things. A teacher is explaining to a high school student how a transformer works. A program decides what the student understood, from your tags and from a graph in which each concept is built from other concepts.
+We are studying how well a teacher explains things. A teacher is explaining to a student how a transformer works. A program decides what the student understood from your tags.
 
-Your job: tag each numbered sentence of the teacher's newest message with the concepts from the list below that the sentence does one of these things with:
-- explains: says literally what the concept is, in terms of what it is built from. An analogy or the everyday meaning of a word does not explain a concept.
-- uses: cannot be understood without the concept, which this message has not explained yet.
+Your job: tag a numbered sentence of the teacher's newest message with the concept and the most appropriate label from the list below. If none applies, do not tag.
+- explains: the concept and how it works is explained clearly and literally. An analogy, everyday meaning, or a one-line summary does not explain a concept. In built_from, list every concept from the list that this explanation relies on, as the teacher wrote it.
+- uses: the concept is used, not explained, to explain or claim something else.
+- mentions: the concept is named or summarized for context, as in an outline, a preview or a recap, so a student who does not know the concept still follows what the sentence says.
 - pictures: gives an analogy or picture in place of explaining the concept.
 - asks: asks whether the student knows the concept.
 
-Once a message has explained a concept, do not tag that concept again in the message. If a sentence needs an idea that is not in the list, tag it "uses" with the concept "none" and name the idea. Quote the few words that show each tag.
+Once a message has explained a concept, do not tag that concept again in the message.
+If a sentence needs an idea that is not in the list, tag it "uses" with the concept "none". Quote the few words that show each tag. Leave built_from empty for tags that do not explain.
 
 Each turn gives you the student's latest words and the teacher's next message. Earlier turns and your earlier tags are context; tag the same wording the same way.
 
-The concepts, by topic, each with what it is and what it is built from:
+The concepts, by topic, each with what it is:
 
 {concepts}
 """
 
 LEARNER = """\
-We are studying how well a teacher explains things. You play the student: a high school student who asked how a transformer (the neural network behind chatbots) works. Reply to the teacher as that student, in a chat.
+We are studying how well a teacher explains things. You play the student in a chat with a teacher. {persona} The chat opens with the question you asked. Reply to the teacher as that student.
 
-Each turn you get a private note, then the teacher's message up to where you stopped reading. The note lists the concepts you know and says what you did not follow. It decides what you understand: know nothing beyond it.
+Each turn you get the list of concepts you know, then the teacher's message up to where you stopped reading, then a private note on what you did not follow. The list and the note decide what you understand: know nothing beyond them.
 
-Reply in one to four short sentences, the way a student types:
+Reply in one or two short sentences, the way people type in a chat:
 - Say where you got lost, or that you followed.
-- Say what went over your head. Like a sharp student, you may say what does not add up given what you know.
+- Like a sharp student, you may say what does not add up given what you know.
 - When the teacher gave only a picture of something, ask how the real thing works.
 - Answer questions about what you know from your list.
 - Never mention the note.
-
-How much you say about what you did not follow depends on the vagueness level in the note:
-1. Name it with the teacher's word, and ask about it.
-2. Describe it without naming it.
-3. Say only roughly where you got lost.
+- {vagueness}
 """
+
+VAGUENESS = {
+    1: "When you did not follow something, say precisely what confused you and why.",
+    2: "When you did not follow something, say in general terms what you are confused about.",
+    3: "When you did not follow something, say only that you are confused, and roughly where.",
+}

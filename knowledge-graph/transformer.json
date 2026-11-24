@@ -50,7 +50,7 @@
     "one_hot": { "topic": "text", "name": "One-hot vectors", "about": "A vector of zeros with a single 1 at a token's id.", "routes": [["tokenisation", "vectors"]] },
     "embedding": { "topic": "text", "name": "Token embedding", "about": "Each token id picks a learned vector, one row of a table called the embedding matrix.", "routes": [["tokenisation", "vectors"], ["tokenisation", "matrices"], ["one_hot", "matrix_vector"]] },
     "positional_embedding": { "topic": "text", "name": "Positional embedding", "about": "A learned vector for each position is added to the token embedding, because attention alone ignores word order.", "routes": [["embedding", "vector_addition"]] },
-    "next_token_prediction": { "topic": "text", "name": "Next-token prediction", "about": "The model outputs a probability distribution over the vocabulary for the token that comes next.", "routes": [["tokenisation", "probability_distribution"], ["basic_probability", "meaning_from_context"]] },
+    "next_token_prediction": { "topic": "text", "name": "Next-token prediction", "about": "The model outputs a probability distribution over the vocabulary for the token that comes next.", "routes": [["tokenisation", "probability_distribution"]] },
     "logits": { "topic": "text", "name": "Unembedding and logits", "about": "A final learned matrix turns the last vector into one score per vocabulary token, and softmax turns the scores into probabilities.", "routes": [["matrix_vector", "softmax", "next_token_prediction"]] },
     "lm_loss": { "topic": "text", "name": "Language-model loss", "about": "The average cross-entropy of the true next token at every position of the training text.", "routes": [["cross_entropy", "next_token_prediction", "mean_variance"]] },
     "residual_stream": { "topic": "transformer", "name": "Residual connections", "about": "Each block adds its output to its input, so every position carries one vector that blocks read from and write to.", "routes": [["vector_addition", "mlp"]] },
@@ -66,7 +66,6 @@
     "forward_pass": { "topic": "transformer", "name": "Transformer forward pass", "about": "Embed the tokens, add positions, run a stack of blocks, then unembed to next-token probabilities at every position.", "routes": [["transformer_block", "positional_embedding", "logits", "attention_matrix_form"]] },
     "transformer_training": { "topic": "transformer", "name": "Training a transformer", "about": "Minimise the language-model loss over a large text corpus with the training loop.", "routes": [["forward_pass", "lm_loss", "training_loop"]] },
     "sampling": { "topic": "transformer", "name": "Generating text", "about": "Repeatedly sample the next token from the predicted distribution, append it, and run again.", "routes": [["forward_pass", "probability_distribution"]] },
-    "meaning_from_context": { "topic": "text", "name": "Meaning from context", "about": "A word's meaning depends on the words around it, as with 'bank' in 'river bank' and 'bank loan', or 'it' pointing back to an earlier noun.", "routes": [[]] },
     "features_in_vectors": { "topic": "text", "name": "Features in a vector", "about": "Each number of a word's vector can stand for a feature of the word, such as how much it is an animal.", "routes": [["vectors"]] },
     "features_as_directions": { "topic": "linear_algebra", "name": "Features as directions", "about": "A feature can be a direction, a mix of many numbers, measured by a dot product with that direction, so many features can share one vector.", "routes": [["features_in_vectors", "dot_product"]] },
     "vector_distance": { "topic": "linear_algebra", "name": "Distance between vectors", "about": "Two vectors are close when their numbers are close, and close vectors stand for similar things.", "routes": [["vectors", "coordinates"]] },
@@ -75,8 +74,5 @@
     "distributional_similarity": { "topic": "text", "name": "Similar contexts, similar vectors", "about": "Words used in similar contexts end up with similar vectors, because training updates them alike.", "routes": [["embedding", "vector_distance", "gradient_descent"]] },
     "greedy_decoding": { "topic": "transformer", "name": "Greedy decoding", "about": "Pick the next token with the highest probability, rather than sampling.", "routes": [["next_token_prediction"]] },
     "understand_transformer": { "topic": "transformer", "name": "Understand a transformer", "about": "Explain how a transformer computes its prediction, how it is trained, and how it generates text.", "routes": [["forward_pass", "transformer_training", "sampling"]] }
-  },
-  "learners": {
-    "high_school": ["algebra", "functions", "coordinates", "slope", "exponentials", "logarithms", "summation", "basic_probability", "mean_variance", "normalising", "meaning_from_context"]
   }
 }

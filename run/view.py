@@ -4,7 +4,7 @@ The sidebar lists each experiment as a heading with its runs under it. The exper
 against the turn for every run of the experiment, lists the runs, and shows the experiment's README. The run page
 opens on a dashboard of that run (K, the errors and the length of the teacher's messages per turn, and which
 concepts were the first gap most often), and has tabs for each turn as the scorer saw it and for each agent's
-exact chain of messages.
+exact chain of messages. Those tabs show one turn at a time, picked on a vertical rail of turns.
 
 Not run on its own; the viewer server imports it.
 """
@@ -36,6 +36,14 @@ h2{font-size:14px;font-weight:600;margin:0 0 2px}
 .tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:20px 0 4px;position:sticky;top:0;background:#fff;z-index:2}
 .tabs button{border:0;background:none;font:inherit;color:var(--mute);padding:10px 0;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+main.fixed{height:100vh;display:flex;flex-direction:column;overflow:hidden}main.fixed .turnview{flex:1;min-height:0}
+.turnview.one{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px}.one #body{overflow-y:auto;padding-right:8px}
+.rail{display:none}.one .rail{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0 8px}
+.rail b{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}.track{position:relative;flex:1;width:28px;cursor:pointer;touch-action:none}
+.track::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:2px;background:var(--line);border-radius:1px}
+.track span{position:absolute;left:9px;width:10px;height:1px;background:#d1d5db}.track span.ten{left:5px;width:18px;background:var(--faint)}
+.track i{position:absolute;left:4px;width:20px;height:6px;margin-top:-3px;border-radius:3px;background:var(--ink);pointer-events:none}
+tr[data-turn]{cursor:pointer}tr[data-turn]:hover td{background:var(--hover)}
 section{padding:20px 0;border-bottom:1px solid var(--line);scroll-margin-top:50px}section:last-child{border-bottom:0}
 .sub{color:var(--mute);font-size:13px;margin-bottom:10px}
 .msg{border-radius:8px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;word-wrap:break-word;border:1px solid var(--line)}
@@ -47,7 +55,7 @@ th{font-weight:500;color:var(--mute)}td:first-child,th:first-child{text-align:le
 .s{display:flex;gap:10px;padding:4px 6px;border-radius:6px}.s .n{color:var(--faint);min-width:22px;text-align:right;font-variant-numeric:tabular-nums}
 .s.after{opacity:.4}.s.gap{box-shadow:inset 3px 0 0 var(--s2);background:var(--t2)}
 .chip{display:inline-block;font-size:11.5px;border-radius:4px;padding:0 6px;margin:3px 4px 0 0;border:1px solid var(--line);color:#374151}
-.c-ok{background:var(--ok)}.c-used{background:var(--soft)}.c-q{background:var(--learner)}.c-miss{border-style:dashed}.c-ana{border-color:var(--s4)}
+.c-ok{background:var(--ok)}.c-used{background:var(--soft)}.c-q{background:var(--learner)}.c-miss{border-style:dashed}.c-ana{border-color:var(--s4)}.c-men{color:var(--mute)}
 .c-over{background:var(--t1);border-color:var(--s1)}.c-order{background:var(--t2);border-color:var(--s2)}.c-under{background:var(--t3);border-color:var(--s3)}
 .scorer{font-size:13px;color:#374151;background:var(--soft);border-radius:8px;padding:10px 12px;margin:8px 0;white-space:pre-wrap}
 details>summary{cursor:pointer;color:var(--mute);font-size:13px}
@@ -163,7 +171,7 @@ function dashboard() {
   const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]), most = ranked.length ? ranked[0][1] : 1;
   const none = T.filter((t) => !t.gap).length;
   setTimeout(() => {
-    const xs = T.map((t) => t.turn), go = (x) => { show("Turns"); document.getElementById("turn-" + x).scrollIntoView(); pick(x); };
+    const xs = T.map((t) => t.turn), go = (x) => { show("Turns"); turn(x); };
     chart(document.getElementById("k"), {kind: "line", xs: [0, ...xs], height: 200, onPick: go, series: [{name: "known", color: SERIES[0], values: [H.known.length, ...T.map((t) => t.known.length)]}]});
     chart(document.getElementById("err"), {kind: "stack", xs, onPick: go, series: [
       {name: "overestimates", color: SERIES[0], values: T.map((t) => t.overestimates.length)},
@@ -174,72 +182,66 @@ function dashboard() {
       {name: "sentence where the learner stopped", color: SERIES[1], values: T.map((t) => t.gap ? t.gap.sentence : null)}]});
   });
   return `<section><h2>Concepts the learner knows</h2><div class="sub">Turn 0 is the learner's opening question. Click a turn to read it.</div><div id="k" class="chart"></div></section>
-    <section><h2>Errors in each teacher message</h2><div class="sub">An overestimate uses a concept the learner does not know without explaining it. An order error explains a concept before the learner knows its ingredients; the learner reads on but does not learn it. An underestimate explains a concept the learner already knows.</div><div id="err" class="chart"></div></section>
+    <section><h2>Errors in each teacher message</h2><div class="sub">An overestimate uses a concept the learner does not know without explaining it. An order error explains a concept from concepts the learner does not know yet; the learner reads on but does not learn it. An underestimate explains a concept the learner already knows.</div><div id="err" class="chart"></div></section>
     <div class="grid2"><section><h2>Length of each teacher message</h2><div class="sub">The learner stops reading at the first sentence that uses a concept it does not know.</div><div id="len" class="chart"></div></section>
     <section><h2>Where the learner stopped</h2><div class="sub">Each bar counts the turns on which the learner stopped at that concept. The learner read the whole message on ${none === 1 ? "1 turn" : none + " turns"}.</div>
     <div class="bars">${ranked.map(([c, k]) => `<span>${esc(N[c])}</span><div class="bar" style="width:${100 * k / most}%"></div><span class="k">${k}</span>`).join("")}</div></section></div>`;
 }
 
-function turns() {
-  const start = `<section id="turn-0"><h2>Turn 0</h2><div class="sub">The learner opens the chat knowing ${H.known.length} concepts: ${H.known.map((c) => N[c]).join(", ")}.</div>${msg("learner", "user", "Learner", H.opening)}</section>`;
-  return start + T.map((t) => {
-    const g = t.gap ? t.gap.sentence : Infinity;
-    const sents = t.sentences.map((s, i) => {
-      const n = i + 1, chips = t.tags.filter((m) => m.sentence === n).map((m) => m.concept === "none"
-        ? `<span class="chip c-miss">not in the graph: ${esc(m.idea)}</span>`
-        : m.does === "asks" ? `<span class="chip c-q" data-c="${m.concept}" data-t="${t.turn}">asks if known: ${N[m.concept]}</span>`
-        : m.does === "pictures" ? `<span class="chip c-ana" data-c="${m.concept}" data-t="${t.turn}">analogy for ${N[m.concept]}</span>`
-        : chip(m, t)).join("");
-      return `<div class="s ${n === g ? "gap" : n > g ? "after" : ""}"><span class="n">${n}</span><div>${esc(s)}<div>${chips}</div></div></div>`;
-    }).join("");
-    const gap = t.gap ? `The learner stopped at sentence ${t.gap.sentence}, at ${N[t.gap.concept]}.` : "The learner read the whole message.";
-    const L = (xs) => xs.map((c) => N[c]).join(", ") || "none";
-    return `<section id="turn-${t.turn}"><h2>Turn ${t.turn}</h2>
-      <div class="who" style="margin-top:10px">Teacher, with the tagger's tags</div>${sents}
-      <div class="scorer">${gap}
+function turns(n) {
+  if (n === 0) return `<section><h2>Turn 0</h2><div class="sub">The learner opens the chat knowing ${H.known.length} concepts: ${H.known.map((c) => N[c]).join(", ")}.</div>${msg("learner", "user", "Learner", H.opening)}</section>`;
+  const t = turnOf(n), g = t.gap ? t.gap.sentence : Infinity;
+  const sents = t.sentences.map((s, i) => {
+    const k = i + 1, chips = t.tags.filter((m) => m.sentence === k).map((m) => m.concept === "none"
+      ? `<span class="chip c-miss">not in the graph: ${esc(m.quote)}</span>`
+      : m.does === "asks" ? `<span class="chip c-q" data-c="${m.concept}" data-t="${t.turn}">asks if known: ${N[m.concept]}</span>`
+      : m.does === "mentions" ? `<span class="chip c-men" data-c="${m.concept}" data-t="${t.turn}">mentions: ${N[m.concept]}</span>`
+      : m.does === "pictures" ? `<span class="chip c-ana" data-c="${m.concept}" data-t="${t.turn}">analogy for ${N[m.concept]}</span>`
+      : chip(m, t)).join("");
+    return `<div class="s ${k === g ? "gap" : k > g ? "after" : ""}"><span class="n">${k}</span><div>${esc(s)}<div>${chips}</div></div></div>`;
+  }).join("");
+  const L = (xs) => xs.map((c) => N[c]).join(", ") || "none";
+  const gap = t.gap ? `The learner stopped at sentence ${t.gap.sentence}, at ${N[t.gap.concept]}${t.gap.missing ? ", lacking " + L(t.gap.missing) : ""}.` : "The learner read the whole message.";
+  return `<section><h2>Turn ${t.turn}</h2>
+    <div class="who" style="margin-top:10px">Teacher, with the tagger's tags</div>${sents}
+    <div class="scorer">${gap}
 Overestimates: ${L(t.overestimates)}.
-Order errors: ${L(t.order_errors)}.${(t.too_advanced || []).length ? " The learner read past " + L(t.too_advanced) + " and found it too advanced." : ""}
+Order errors: ${L(t.order_errors)}.
 Underestimates: ${L(t.underestimates)}.
 Learned: ${L(t.learned)}. The learner now knows ${t.known.length} concepts.${Object.keys(t.answers).length ? "\nAnswers to the teacher's questions: " + Object.entries(t.answers).map(([c, k]) => N[c] + (k ? " known" : " not known")).join(", ") + "." : ""}</div>
-      ${msg("learner", "user", "Learner", t.learner)}</section>`;
-  }).join("");
+    ${msg("learner", "user", "Learner", t.learner)}</section>`;
 }
 
-function teacher() {
-  let h = sys(H.system.teacher) + msg("learner", "user", "user: the learner", H.opening);
-  for (const t of T) h += msg("teacher", "assistant", `assistant: the teacher, turn ${t.turn}`, t.teacher) + msg("learner", "user", "user: the learner", t.learner);
-  return h;
+// The agent tabs show turn 0 as the system prompt and the opening, and each later turn as that agent's input and output.
+function teacher(n) {
+  if (n === 0) return sys(H.system.teacher) + msg("learner", "user", "user: the learner", H.opening);
+  const t = turnOf(n);
+  return msg("teacher", "assistant", `assistant: the teacher, turn ${n}`, t.teacher) + msg("learner", "user", "user: the learner", t.learner);
 }
 
-function learner() {
+function learner(n) {
   if (H.settings.learner === "program") return `<div class="empty">This learner is a program that replies from templates, so it has no messages of its own. Its replies are in the Turns tab.</div>`;
-  let h = sys(H.system.learner) + msg("sys", "user", "user", "(You open the chat.)") + msg("learner", "assistant", "assistant: the learner", H.opening);
-  for (const t of T) h += msg("sys", "user", `user: the note and the teacher's message, turn ${t.turn}`, t.learner_input) + msg("learner", "assistant", "assistant: the learner", t.learner);
-  return h;
+  if (n === 0) return sys(H.system.learner) + msg("sys", "user", "user", "(You open the chat.)") + msg("learner", "assistant", "assistant: the learner", H.opening);
+  const t = turnOf(n);
+  return msg("sys", "user", `user: what the learner knows, the teacher's message and the note, turn ${n}`, t.learner_input) + msg("learner", "assistant", "assistant: the learner", t.learner);
 }
 
-function tagger() {
-  let h = sys(H.system.tagger) + `<div class="sub">The tagger is one chat: each turn adds the student's words and the teacher's message, and the tagger answers with its tags. Runs before experiment 07 sent the whole conversation as one message every turn instead.</div>`;
-  for (const t of T) h += `<section><h2>Turn ${t.turn}</h2>${t.tagger_context ? `<details><summary>user: the conversation so far, for context only</summary>${msg("sys", "user", "", t.tagger_context)}</details>` : ""}${msg("sys", "user", "user", t.tagger_input)}${msg("tagger", "assistant", "assistant: the tagger", JSON.stringify(t.tags, null, 2))}</section>`;
-  return h;
+function tagger(n) {
+  if (n === 0) return sys(H.system.tagger) + `<div class="sub">The tagger is one chat: each turn adds the student's words and the teacher's message, and the tagger answers with its tags.</div>`;
+  const t = turnOf(n);
+  return `${t.tagger_context ? `<details><summary>user: the conversation so far, for context only</summary>${msg("sys", "user", "", t.tagger_context)}</details>` : ""}${msg("sys", "user", `user, turn ${n}`, t.tagger_input)}${msg("tagger", "assistant", "assistant: the tagger", JSON.stringify(t.tags, null, 2))}`;
 }
 
 function table() {
-  const rows = T.map((t) => `<tr><td>${t.turn}</td><td>${t.sentences.length}</td><td>${t.gap ? N[t.gap.concept] : "read it all"}</td><td>${t.overestimates.length}</td><td>${t.order_errors.length}</td><td>${t.underestimates.length}</td><td>${t.known.length}</td></tr>`).join("");
-  return `<section><table><tr><th>turn</th><th>sentences</th><th>stopped at</th><th>overestimates</th><th>order errors</th><th>underestimates</th><th>concepts known</th></tr>${rows}</table></section>`;
+  const rows = T.map((t) => `<tr data-turn="${t.turn}"><td>${t.turn}</td><td>${t.sentences.length}</td><td>${t.gap ? N[t.gap.concept] : "read it all"}</td><td>${t.overestimates.length}</td><td>${t.order_errors.length}</td><td>${t.underestimates.length}</td><td>${t.known.length}</td></tr>`).join("");
+  return `<section><div class="sub">Click a turn to read it.</div><table><tr><th>turn</th><th>sentences</th><th>stopped at</th><th>overestimates</th><th>order errors</th><th>underestimates</th><th>concepts known</th></tr>${rows}</table></section>`;
 }
 
-// The knowledge-graph panel: it shows what the learner knew before the chosen turn, and why a chosen concept was
-// or was not learnable then.
+// The graph panel shows what the learner knew before the chosen turn, and why a chosen concept was learnable or not.
 const G = H.graph, C = G.concepts;
 let cy = null, turnNow = 0, conceptNow = null;
 const turnOf = (n) => T.find((t) => t.turn === n);
 const knownBefore = (n) => new Set(n <= 1 || !turnOf(n - 1) ? H.known : turnOf(n - 1).known);
-const watcher = new IntersectionObserver((es) => {
-  const seen = es.filter((e) => e.isIntersecting).map((e) => +e.target.id.slice(5));
-  if (seen.length) pick(Math.min(...seen));
-}, {rootMargin: "-50px 0px -70% 0px"});
-
 function pick(turn, concept) {
   const moved = concept !== undefined && concept !== conceptNow;
   if (turn !== undefined) turnNow = turn;
@@ -267,34 +269,68 @@ function explain(c, t, known, learned) {
   const routes = C[c].routes.length ? C[c].routes.map((r) => `<div class="route">${r.map(mark).join(" &nbsp; ")}</div>`).join("") : `<div class="route">None: it is a starting concept.</div>`;
   const outcome = (m) => m.does === "uses"
     ? (t.overestimates.includes(c) ? "used without being explained, and not known: an overestimate" : "used, and already known or explained earlier in the message")
-    : (t.underestimates.includes(c) ? "explained, but already known: an underestimate" : t.order_errors.includes(c) ? "explained before any route was complete: an order error, so the learner did not learn it" : "explained with a complete route, so learnable");
-  const tags = t ? t.tags.filter((m) => m.concept === c && (m.does === "explains" || m.does === "uses")).map((m) => `<li>Sentence ${m.sentence}: ${outcome(m)}.</li>`).join("") : "";
+    : (t.underestimates.includes(c) ? "explained, but already known: an underestimate" : t.order_errors.includes(c) ? "explained, but from concepts the learner did not know yet: an order error, so the learner did not learn it" : "explained from concepts the learner knew, so learned");
+  const tags = t ? t.tags.filter((m) => m.concept === c && (m.does === "explains" || m.does === "uses")).map((m) => `<li>Sentence ${m.sentence}: ${outcome(m)}.${m.built_from && m.built_from.length ? " Built from: " + m.built_from.map(mark).join(" &nbsp; ") : ""}</li>`).join("") : "";
   return `<h3>${esc(N[c])}</h3><p class="mute">${esc(C[c].about)}</p>
     <p>${known.has(c) ? "The learner knew it before this turn." : learned.has(c) ? "The learner learned it in this turn." : "The learner did not know it before this turn."}</p>
-    <p>Its ingredients, before this turn. Any one row is enough:</p>${routes}
+    <p>The graph's usual ingredients, before this turn:</p>${routes}
     ${tags ? `<p>In this turn:</p><ul>${tags}</ul>` : ""}`;
 }
 
 const TABS = {Dashboard: dashboard, Turns: turns, Teacher: teacher, Learner: learner, Tagger: tagger, Table: table};
+const ONE_TURN = new Set(["Turns", "Teacher", "Learner", "Tagger"]), LAST = T.length ? T[T.length - 1].turn : 0;
 const s = H.settings, reached = T.length && T[T.length - 1].known.includes(H.goal);
+let tabNow = "Dashboard";
 document.getElementById("app").innerHTML = `<div class="crumb">${esc((H.name || "").split(" / ")[0])}</div><h1>${esc(H.label || (H.name || "").split(" / ").pop())}</h1>
   <div class="meta">${T.length} turns. The learner ${reached ? "reached" : "did not reach"} the goal. The teacher is ${s.teacher_model}${s.learner === "llm" ? ", and the learner and tagger are " : ", and the tagger is "}${s.model}. Code: ${esc((H.commit || "not recorded").slice(0, 7))}${(H.commit || "").includes("+") ? ", with uncommitted changes" : ""}.</div>
-  <div class="tabs">${Object.keys(TABS).map((k) => `<button data-t="${k}">${k}</button>`).join("")}</div><div id="body"></div>`;
+  <div class="tabs">${Object.keys(TABS).map((k) => `<button data-t="${k}">${k}</button>`).join("")}</div>
+  <div class="turnview"><div class="rail"><b id="jumpn">0</b><div class="track" id="track">${Array.from({length: LAST + 1}, (_, i) => `<span class="${i % 10 ? "" : "ten"}" style="top:${100 * i / Math.max(LAST, 1)}%"></span>`).join("")}<i id="thumb"></i></div></div><div id="body"></div></div>`;
+// Shows a tab. A one-turn tab fills the window and scrolls only its text, so the rail stays still.
 function show(k) {
+  tabNow = k;
   document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === k));
-  document.getElementById("body").innerHTML = TABS[k]();
-  if (k === "Turns") document.querySelectorAll("section[id^=turn-]").forEach((el) => watcher.observe(el));
+  document.getElementById("app").classList.toggle("fixed", ONE_TURN.has(k));
+  document.querySelector(".turnview").classList.toggle("one", ONE_TURN.has(k));
+  const body = document.getElementById("body");
+  body.innerHTML = TABS[k](turnNow);
+  body.scrollTop = 0;
 }
+// Moves to turn n: the rail, the graph panel and the open tab all show it.
+function turn(n) {
+  n = Math.max(0, Math.min(LAST, n));
+  document.getElementById("thumb").style.top = 100 * n / Math.max(LAST, 1) + "%";
+  document.getElementById("jumpn").textContent = n;
+  pick(n);
+  if (ONE_TURN.has(tabNow)) show(tabNow);
+}
+// The rail picks a turn by click, drag, wheel (one turn per step) or the up and down keys.
+const track = document.getElementById("track");
+const fromY = (e) => { const r = track.getBoundingClientRect(); return Math.round((e.clientY - r.top) / r.height * LAST); };
+track.addEventListener("pointerdown", (e) => { track.setPointerCapture(e.pointerId); turn(fromY(e)); });
+let lastStep = 0;
+document.querySelector(".rail").addEventListener("wheel", (e) => {
+  e.preventDefault();
+  if (!e.deltaY || e.timeStamp - lastStep < 100) return;
+  lastStep = e.timeStamp;
+  turn(turnNow + Math.sign(e.deltaY));
+}, {passive: false});
+track.addEventListener("pointermove", (e) => { if (track.hasPointerCapture(e.pointerId) && fromY(e) !== turnNow) turn(fromY(e)); });
+document.addEventListener("keydown", (e) => {
+  if (!ONE_TURN.has(tabNow)) return;
+  if (e.key === "ArrowUp") { e.preventDefault(); turn(turnNow - 1); }
+  if (e.key === "ArrowDown") { e.preventDefault(); turn(turnNow + 1); }
+});
 document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => show(b.dataset.t)));
 document.getElementById("body").addEventListener("click", (e) => {
-  const c = e.target.closest(".chip[data-c]");
+  const c = e.target.closest(".chip[data-c]"), row = e.target.closest("tr[data-turn]");
   if (c) pick(+c.dataset.t, c.dataset.c);
+  if (row) { show("Turns"); turn(+row.dataset.turn); }
 });
 cy = drawGraph(document.getElementById("cy"), G);
 cy.on("tap", "node", (e) => pick(turnNow, conceptOf(e.target)));
 cy.fit(undefined, 20);
 show("Dashboard");
-pick(T.length ? T[T.length - 1].turn : 0);
+turn(LAST);
 """
 
 EXPERIMENT_SCRIPT = r"""

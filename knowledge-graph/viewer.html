@@ -6,7 +6,7 @@ light up everything it builds on: all its prerequisites, back to the ones that n
 
 The graph is a JSON file whose concepts each have a topic and a list of routes. A route is a list of concepts that
 together let a learner be taught this concept, and any one route is enough. A route dot is green when that route is
-open. The drawing itself is in graph.js, which the teaching-run viewer also uses.
+open. The preset buttons set the known concepts to those of each persona of the loaded graph.
 
 Run from this folder with `python3 -m http.server 8765` and open http://localhost:8765/viewer.html.
 Add ?graph=other.json to load another graph file from this folder.
@@ -60,12 +60,24 @@ Add ?graph=other.json to load another graph file from this folder.
           `<h2>${c.name}</h2><p>${c.about}</p><p>Routes (any one is enough):</p><ul>${routes}</ul>`;
       }
 
+      /** Returns each persona of this graph as {name: its known concepts}, read from the personas folder's listing. */
+      async function personas(graph) {
+        const listing = new DOMParser().parseFromString(await (await fetch("personas/")).text(), "text/html");
+        const files = [...listing.querySelectorAll("a")].map((a) => a.getAttribute("href")).filter((h) => h.endsWith(".json"));
+        const out = {};
+        for (const f of files) {
+          const p = await (await fetch("personas/" + f)).json();
+          if (p.graph === graph) out[f.replace(/\.json$/, "")] = p.known;
+        }
+        return out;
+      }
+
       /** Loads the graph file, draws it, and wires up clicks, hovers and presets. */
       async function main() {
         const file = new URLSearchParams(location.search).get("graph") || "transformer.json";
         const graph = await (await fetch(file)).json();
         const concepts = graph.concepts;
-        const learners = graph.learners || {};
+        const learners = await personas(file.replace(/\.json$/, ""));
         let known = new Set(Object.values(learners)[0] || []);
 
         const cy = drawGraph(document.getElementById("graph"), graph);

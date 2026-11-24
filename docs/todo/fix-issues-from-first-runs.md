@@ -1,12 +1,12 @@
 # Fix the issues the teaching runs surfaced
 
-These issues come from experiments 01 to 06. Each setting was run once, so nothing here is measured across repeats.
+These issues come from experiments 01 to 05. Each setting was run once, so nothing here is measured across repeats.
 
 ## Tagger
 
 ### 1. The tagger does not agree with itself on where the learner stops
 
-In experiment 06, five tags of the same message stopped the learner at the same concept for only 5 of 10 messages. The repeats disagree about which unexplained concept a sentence relies on, such as queries, keys and values against the attention head.
+In experiment 05's consistency test, five tags of the same message stopped the learner at the same concept for only 5 of 10 messages. The repeats disagree about which unexplained concept a sentence relies on, such as queries, keys and values against the attention head.
 
 Fix: tag each message three times and keep the tags at least two calls agree on, then measure again with the same test.
 

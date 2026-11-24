@@ -10,9 +10,11 @@ Not run on its own; the experiment loop imports it.
 
 import json
 import os
+import time
 from pathlib import Path
 
 import anthropic
+import httpx2
 
 IDENTITY = "You are Claude Code, Anthropic's official CLI for Claude."
 
@@ -33,19 +35,29 @@ client = anthropic.Anthropic(
 
 
 def ask(model: str, system: str, messages: list[dict], effort: str = "medium", schema: dict | None = None) -> str:
-    """Return the text of Claude's reply, or the JSON string matching the schema when one is given."""
+    """Return the text of Claude's reply, or the JSON string matching the schema when one is given.
+
+    A connection that drops, even in the middle of a reply, is retried up to four times.
+    """
     params: dict = {"effort": effort}
     if schema:
         params["format"] = {"type": "json_schema", "schema": schema}
-    with client.messages.stream(
-        model=model,
-        max_tokens=32000,
-        system=[{"type": "text", "text": IDENTITY}, {"type": "text", "text": system}],
-        messages=messages,
-        output_config=params,
-        cache_control={"type": "ephemeral"},
-    ) as stream:
-        reply = stream.get_final_message()
+    for attempt in range(5):
+        try:
+            with client.messages.stream(
+                model=model,
+                max_tokens=32000,
+                system=[{"type": "text", "text": IDENTITY}, {"type": "text", "text": system}],
+                messages=messages,
+                output_config=params,
+                cache_control={"type": "ephemeral"},
+            ) as stream:
+                reply = stream.get_final_message()
+            break
+        except (anthropic.APIConnectionError, httpx2.TransportError):
+            if attempt == 4:
+                raise
+            time.sleep(10 * 2**attempt)
     if reply.stop_reason not in ("end_turn", "stop_sequence"):
         raise RuntimeError(f"reply stopped with {reply.stop_reason}")
     return "".join(b.text for b in reply.content if b.type == "text")

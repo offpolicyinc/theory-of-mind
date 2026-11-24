@@ -29,3 +29,32 @@ The four learners are program, and the LLM at vagueness 1, 2 and 3 (llm-v1 to ll
 - The teacher still used many analogies, 17 to 75 per run. They no longer earn credit, and the learner pushed back on them on 5 to 10 turns per run.
 
 **Caveats.** Each setting was run once. The tags were checked by hand only in the turns quoted here.
+
+## Tagger consistency
+
+**Question.** Is this experiment's stricter tagger more consistent than the tagger of experiment 02?
+
+**Setup.** The test of experiment 02, with this experiment's tagger prompt. Ten teacher messages were drawn at random (seed 0) from the four runs above. claude-opus-5-5 tagged each five times, with the conversation before the message as context. The code is commit b223d1d. Run from `run/`:
+
+```bash
+uv run python tagger_consistency.py --out ../experiments/05-literal-tags-and-questions ../experiments/05-literal-tags-and-questions/{program,llm-v1,llm-v2,llm-v3}
+```
+
+The messages differ from experiment 02's, whose source runs were deleted, so this compares the two prompts on similar messages, not on the same ones.
+
+**Results** (measured; `tagger-consistency.jsonl` holds every repeat and `tagger-consistency.txt` the printed table). "Tags agree" and "concepts agree" are the mean Jaccard index between pairs of repeats, as defined in experiment 02.
+
+| | Experiment 02, old prompt | This prompt |
+|---|---|---|
+| Tags agree | 0.63 | 0.73 |
+| Concepts agree | 0.79 | 0.86 |
+| Messages where all 5 repeats stop the learner at the same concept and sentence | 5 of 10 | 4 of 10 |
+| Messages where all 5 repeats stop the learner at the same concept | 6 of 10 | 5 of 10 |
+
+**Findings.**
+
+- The tags agree more often than before, but where the learner stops does not: in half the messages the repeats still disagree on the concept where the learner stops.
+- The disagreements are almost all about which unexplained concept a sentence relies on. In llm-v1 turn 28, three repeats stopped the learner at queries, keys and values at sentence 18, and two at attention head at sentence 5.
+- Explained against used no longer flips. Within each message, every repeat that stopped the learner agreed on whether the concept there was explained too early or used without being explained.
+
+**Caveats.** Ten messages are a small sample, and the messages differ from experiment 02's.

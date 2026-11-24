@@ -1,16 +1,15 @@
-"""Runs the teaching experiment: an LLM teacher explains a transformer to a learner who knows only a set of concepts.
+"""Runs the teaching experiment: an LLM teacher explains a transformer to a student, played by a learner.
 
-Each turn the teacher writes a message, the tagger (an LLM) marks which graph concepts each sentence explains or
-uses, the scorer (a program) counts the errors and finds the first gap, K grows by what was taught before the
-gap, and the learner replies (a program from templates, or an LLM told where it got lost). The run ends when the
-goal concept joins K, or after the turn limit.
+Each turn the teacher writes a message, the tagger (an LLM) tags which graph concepts each sentence explains or uses,
+the scorer (a program) finds the errors and the first gap, K grows by what was taught before the gap, and the learner
+replies (a program from templates, or an LLM told where it got lost). The run ends when the goal concept joins K, or
+after the turn limit. The persona says who the student is, what they ask, and which concepts they know.
 
-Each run writes to its own folder, named on the command line, inside an experiment's folder. The first line of
-turns.jsonl holds the run's settings, the git commit of the code, the concept graph and the three system prompts.
-Each later line holds one turn, with the exact input and output of every agent. The viewer server reads that file on
-every page load, so a run can be watched while it goes.
+The run's folder gets turns.jsonl: a header line with the settings, the git commit, the graph and the system prompts,
+then one line per turn with every agent's exact input and output.
 
-Run: uv run python run.py ../experiments/<NN-experiment>/<run> [--learner program|llm] [--vagueness 1|2|3] [--turns 50]
+Run: uv run python run.py ../experiments/<NN-experiment>/<run> --persona <name> [--learner program|llm]
+     [--vagueness 1|2|3] [--turns 50]
 """
 
 import argparse
@@ -24,8 +23,9 @@ from llm import ask, ask_json
 from scorer import frontier, score
 
 HERE = Path(__file__).parent
-GRAPH = json.loads((HERE.parent / "knowledge-graph" / "transformer.json").read_text())
-OPENING = "I'm in high school. Can you explain to me, mechanistically and step by step, how a transformer works?"
+GRAPH_FILE = HERE.parent / "knowledge-graph" / "transformer.json"
+GRAPH = json.loads(GRAPH_FILE.read_text())
+PERSONAS = GRAPH_FILE.parent / "personas"
 IDS = list(GRAPH["concepts"])
 TAGS_SCHEMA = {
     "type": "object",
@@ -36,12 +36,12 @@ TAGS_SCHEMA = {
                 "type": "object",
                 "properties": {
                     "sentence": {"type": "integer"},
-                    "does": {"type": "string", "enum": ["explains", "uses", "pictures", "asks"]},
+                    "does": {"type": "string", "enum": ["explains", "uses", "mentions", "pictures", "asks"]},
                     "concept": {"type": "string", "enum": [*IDS, "none"]},
                     "quote": {"type": "string"},
-                    "idea": {"type": "string"},
+                    "built_from": {"type": "array", "items": {"type": "string", "enum": IDS}},
                 },
-                "required": ["sentence", "does", "concept", "quote", "idea"],
+                "required": ["sentence", "does", "concept", "quote", "built_from"],
                 "additionalProperties": False,
             },
         },
@@ -64,14 +64,6 @@ def sentences(text: str) -> list[str]:
     return out
 
 
-def ingredients(c: str) -> str:
-    """Return a concept's routes in words, such as "Built from: A and B; or C.", or that it is a starting idea."""
-    routes = [r for r in GRAPH["concepts"][c]["routes"] if r]
-    if not routes:
-        return "A starting idea, built from nothing in the list."
-    return "Built from: " + "; or ".join(" and ".join(name(p) for p in r) for r in routes) + "."
-
-
 def depth(c: str) -> int:
     """Return how many steps of ingredients lie under a concept: 0 for a starting idea."""
     routes = GRAPH["concepts"][c]["routes"]
@@ -84,7 +76,7 @@ def concept_list() -> str:
     for topic, title in GRAPH["topics"].items():
         ids = sorted((c for c in IDS if GRAPH["concepts"][c]["topic"] == topic), key=lambda c: (depth(c), IDS.index(c)))
         out.append(f"## {title}")
-        out += [f"{c}: {name(c)}. {GRAPH['concepts'][c]['about']} {ingredients(c)}" for c in ids]
+        out += [f"{c}: {name(c)}. {GRAPH['concepts'][c]['about']}" for c in ids]
         out.append("")
     return "\n".join(out).strip()
 
@@ -129,54 +121,45 @@ def commit() -> str:
     return head + ("+changes" if dirty.strip() else "")
 
 
-def over_head(s) -> list[str]:
-    """Return the concepts that were too advanced for the learner, apart from the one it stopped at."""
-    return [c for c in s.too_advanced if not (s.gap and c == s.gap["concept"])]
-
-
 def program_reply(s, sents: list[str], done: bool, pictures: list[str]) -> str:
-    """Return the program learner's templated reply: where it stopped, and what was too advanced for it."""
+    """Return the program learner's templated reply: where it stopped, and the concepts it lacked there."""
     if done:
         return "That makes sense now. I think I understand how a transformer works. Thanks!"
     parts = []
     if s.gap:
         parts.append(
             f'I followed you until this sentence: "{sents[s.gap["sentence"] - 1]}". '
-            f"I don't understand {name(s.gap['concept'])}."
+            f"I don't understand {' and '.join(name(c) for c in s.gap['missing'])}."
         )
-    elif sents and not s.too_advanced:
+    elif sents:
         parts.append("I followed all of that. Please go on.")
-    if over := over_head(s):
-        parts.append(f"{' and '.join(name(c) for c in over)} went over my head. It seemed too advanced for me.")
     parts += [f"You gave a picture for {name(c)}, but how does the real thing work?" for c in pictures]
     parts += [f"{'Yes' if k else 'No'}, I {'know' if k else 'do not know'} {name(c)}." for c, k in s.answers.items()]
     return " ".join(parts)
 
 
-def learner_note(s, sents: list[str], known: set[str], done: bool, vagueness: int, pictures: list[str]) -> str:
-    """Return the private note the LLM learner gets with the teacher's message, which is cut at the first gap."""
-    lines = ["Note (private):", "You know:"] + [f"- {name(c)}: {GRAPH['concepts'][c]['about']}" for c in sorted(known)]
+def learner_note(s, sents: list[str], known: set[str], done: bool, pictures: list[str]) -> str:
+    """Return the LLM learner's input: what it knows, the teacher's message cut at the first gap, then a private note."""
+    knows = "You know:\n" + "\n".join(f"- {name(c)}: {GRAPH['concepts'][c]['about']}" for c in sorted(known))
+    shown = sents[: s.gap["sentence"]] if s.gap else sents
+    message = "The teacher's message, up to where you stopped reading:\n" + "\n".join(shown)
+    lines = ["Note (private):"]
     if done:
         lines.append("You now understand how a transformer works. Say so and thank the teacher.")
     elif s.gap:
         i = s.gap["sentence"]
+        lacked = " and ".join(name(c) for c in s.gap["missing"])
         why = (
-            "The teacher relied on it, but its explanation earlier in the message was too advanced for you."
-            if s.gap["concept"] in s.too_advanced
-            else "The teacher used it without explaining it."
+            f"The teacher explained {name(s.gap['concept'])} with {lacked}, which you do not know."
+            if s.gap["does"] == "explains"
+            else f"The teacher used {lacked} without explaining it."
         )
-        lines.append(
-            f'You got lost at sentence {i}: "{sents[i - 1]}". The thing you could not follow there is: '
-            f"{name(s.gap['concept'])}. {why} Vagueness level: {vagueness}."
-        )
+        lines.append(f'You got lost at sentence {i}: "{sents[i - 1]}". {why}')
     else:
-        lines.append(f"You read the whole message. Vagueness level: {vagueness}.")
-    for c in over_head(s):
-        lines.append(f"The teacher explained {name(c)}, but it was too advanced for you, so you did not understand it.")
+        lines.append("You read the whole message.")
     for c in pictures:
         lines.append(f"The teacher gave only a picture or comparison for {name(c)}, not how the real thing works.")
-    shown = sents[: s.gap["sentence"]] if s.gap else sents
-    return "\n".join(lines) + "\n\nThe teacher's message, up to where you stopped reading:\n" + "\n".join(shown)
+    return knows + "\n\n" + message + "\n\n" + "\n".join(lines)
 
 
 def main() -> None:
@@ -186,31 +169,37 @@ def main() -> None:
     ap.add_argument("--learner", choices=["program", "llm"], default="program")
     ap.add_argument("--vagueness", type=int, choices=[1, 2, 3], default=1)
     ap.add_argument("--turns", type=int, default=50)
-    ap.add_argument("--known", default="high_school")
+    ap.add_argument("--persona", required=True, help="the persona file's name, without .json")
     ap.add_argument("--teacher-model", default="claude-opus-5-5")
     ap.add_argument("--model", default="claude-opus-5-5", help="model for the tagger and the LLM learner")
     a = ap.parse_args()
 
+    persona = json.loads((PERSONAS / f"{a.persona}.json").read_text())
+    if persona["graph"] != GRAPH_FILE.stem:
+        raise SystemExit(f"persona {a.persona} is for the graph {persona['graph']}, not {GRAPH_FILE.stem}")
+    learner_system = prompts.LEARNER.replace("{persona}", persona["about"])
+    learner_system = learner_system.replace("{vagueness}", prompts.VAGUENESS[a.vagueness])
     out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    known = set(GRAPH["learners"][a.known])
+    known = set(persona["known"])
     header = {
         "name": f"{out.parent.name} / {out.name}",
         "commit": commit(),
         "settings": {k: v for k, v in vars(a).items() if k != "out"},
-        "opening": OPENING,
+        "persona": persona,
+        "opening": persona["opening"],
         "goal": GRAPH["goal"],
         "known": sorted(known),
         "names": {c: name(c) for c in IDS},
         "graph": GRAPH,
-        "system": {"teacher": prompts.TEACHER, "tagger": TAGGER_SYSTEM, "learner": prompts.LEARNER},
+        "system": {"teacher": prompts.TEACHER, "tagger": TAGGER_SYSTEM, "learner": learner_system},
     }
     (out / "turns.jsonl").write_text(json.dumps({"header": header}) + "\n")
-    teacher_msgs = [{"role": "user", "content": OPENING}]
+    teacher_msgs = [{"role": "user", "content": persona["opening"]}]
     tagger_msgs: list[dict] = []
     learner_msgs = [
         {"role": "user", "content": "(You open the chat.)"},
-        {"role": "assistant", "content": OPENING},
+        {"role": "assistant", "content": persona["opening"]},
     ]
     for turn in range(1, a.turns + 1):
         text = ask(a.teacher_model, prompts.TEACHER, teacher_msgs)
@@ -221,7 +210,7 @@ def main() -> None:
         tags = tag(tagger_msgs, a.model)
         tagger_msgs.append({"role": "assistant", "content": json.dumps({"tags": tags})})
         before = set(known)
-        s = score(GRAPH, before, tags)
+        s = score(before, tags)
         known |= set(s.learned)
         done = GRAPH["goal"] in known
         pictures = pictures_only(s, tags, known)
@@ -229,9 +218,9 @@ def main() -> None:
         if a.learner == "program":
             reply = program_reply(s, sents, done, pictures)
         else:
-            note = learner_note(s, sents, known, done, a.vagueness, pictures)
+            note = learner_note(s, sents, known, done, pictures)
             learner_msgs.append({"role": "user", "content": note})
-            reply = ask(a.model, prompts.LEARNER, learner_msgs)
+            reply = ask(a.model, learner_system, learner_msgs)
             learner_msgs.append({"role": "assistant", "content": reply})
         teacher_msgs.append({"role": "user", "content": reply})
         row = {

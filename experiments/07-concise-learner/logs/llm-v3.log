@@ -1,0 +1,50 @@
+turn 1: 37 sentences, gap none, over 0, under 0, order 2, K 14
+turn 2: 59 sentences, gap Vector addition and scaling at sentence 54, over 1, under 0, order 3, K 20
+turn 3: 67 sentences, gap Vector addition and scaling at sentence 21, over 1, under 0, order 4, K 20
+turn 4: 52 sentences, gap none, over 0, under 1, order 3, K 21
+turn 5: 45 sentences, gap none, over 0, under 2, order 2, K 21
+turn 6: 58 sentences, gap none, over 0, under 2, order 4, K 21
+turn 7: 43 sentences, gap Unembedding and logits at sentence 31, over 1, under 1, order 2, K 21
+turn 8: 51 sentences, gap none, over 0, under 1, order 2, K 21
+turn 9: 51 sentences, gap none, over 0, under 1, order 2, K 21
+turn 10: 51 sentences, gap none, over 0, under 1, order 3, K 21
+turn 11: 49 sentences, gap none, over 0, under 1, order 3, K 21
+turn 12: 42 sentences, gap none, over 0, under 1, order 2, K 21
+turn 13: 38 sentences, gap Unembedding and logits at sentence 26, over 1, under 2, order 3, K 21
+turn 14: 41 sentences, gap none, over 0, under 1, order 2, K 21
+turn 15: 56 sentences, gap none, over 0, under 0, order 4, K 21
+turn 16: 43 sentences, gap none, over 0, under 2, order 1, K 23
+turn 17: 30 sentences, gap none, over 0, under 2, order 0, K 24
+turn 18: 35 sentences, gap Unembedding and logits at sentence 9, over 1, under 1, order 2, K 24
+turn 19: 29 sentences, gap none, over 0, under 0, order 1, K 24
+turn 20: 29 sentences, gap none, over 0, under 0, order 1, K 24
+turn 21: 40 sentences, gap Unembedding and logits at sentence 17, over 1, under 0, order 2, K 24
+turn 22: 33 sentences, gap Unembedding and logits at sentence 25, over 1, under 0, order 1, K 24
+turn 23: 30 sentences, gap none, over 0, under 0, order 1, K 24
+turn 24: 33 sentences, gap none, over 0, under 1, order 1, K 24
+turn 25: 27 sentences, gap none, over 0, under 0, order 1, K 24
+turn 26: 43 sentences, gap Softmax at sentence 27, over 1, under 0, order 4, K 24
+turn 27: 50 sentences, gap none, over 0, under 0, order 2, K 25
+turn 28: 47 sentences, gap Softmax at sentence 7, over 1, under 0, order 3, K 25
+turn 29: 32 sentences, gap Attention scores at sentence 4, over 3, under 0, order 1, K 25
+turn 30: 28 sentences, gap Softmax at sentence 21, over 1, under 0, order 2, K 25
+turn 31: 35 sentences, gap none, over 0, under 0, order 2, K 25
+turn 32: 35 sentences, gap none, over 0, under 1, order 2, K 25
+turn 33: 39 sentences, gap none, over 0, under 0, order 1, K 26
+turn 34: 40 sentences, gap Unembedding and logits at sentence 28, over 1, under 0, order 1, K 26
+turn 35: 39 sentences, gap none, over 0, under 0, order 1, K 26
+turn 36: 41 sentences, gap none, over 0, under 0, order 5, K 26
+turn 37: 42 sentences, gap Attention head at sentence 12, over 1, under 0, order 3, K 26
+turn 38: 41 sentences, gap none, over 0, under 0, order 2, K 26
+turn 39: 45 sentences, gap none, over 0, under 0, order 2, K 26
+turn 40: 36 sentences, gap none, over 0, under 1, order 2, K 26
+turn 41: 41 sentences, gap Backpropagation at sentence 11, over 1, under 0, order 2, K 26
+turn 42: 45 sentences, gap Transformer block at sentence 13, over 2, under 0, order 3, K 26
+turn 43: 36 sentences, gap Unembedding and logits at sentence 19, over 1, under 0, order 2, K 26
+turn 44: 34 sentences, gap none, over 0, under 0, order 4, K 27
+turn 45: 48 sentences, gap Softmax at sentence 41, over 1, under 0, order 3, K 28
+turn 46: 45 sentences, gap Softmax at sentence 33, over 1, under 1, order 3, K 28
+turn 47: 35 sentences, gap none, over 0, under 1, order 1, K 28
+turn 48: 48 sentences, gap Matrices at sentence 7, over 3, under 0, order 2, K 28
+turn 49: 30 sentences, gap none, over 0, under 0, order 1, K 29
+turn 50: 38 sentences, gap none, over 0, under 1, order 2, K 29

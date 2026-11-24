@@ -34,10 +34,7 @@ def run_folders(experiment: Path) -> list[Path]:
 
 
 def graph_of(header: dict) -> dict:
-    """Return the concept graph a run used: from its header, else from git at its commit, else the current file.
-
-    Runs made before the header held the graph recorded only their commit, and git still has the graph at that commit.
-    """
+    """Return the concept graph a run used: from its header, else from git at its commit, else the current file."""
     if "graph" in header:
         return header["graph"]
     commit = header.get("commit", "").split("+")[0]

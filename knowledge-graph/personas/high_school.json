@@ -1,0 +1,17 @@
+{
+  "graph": "transformer",
+  "about": "You are a high school student.",
+  "opening": "I'm in high school. Can you explain to me, mechanistically and step by step, how a transformer works?",
+  "known": [
+    "algebra",
+    "functions",
+    "coordinates",
+    "slope",
+    "exponentials",
+    "logarithms",
+    "summation",
+    "basic_probability",
+    "mean_variance",
+    "normalising"
+  ]
+}
