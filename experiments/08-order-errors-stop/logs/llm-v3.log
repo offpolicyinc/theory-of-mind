@@ -1,0 +1,50 @@
+turn 1: 27 sentences, gap none, over 0, under 0, order 0, K 10
+turn 2: 46 sentences, gap Dot product at sentence 5, over 0, under 0, order 7, K 10
+turn 3: 33 sentences, gap Dot product at sentence 11, over 3, under 0, order 2, K 10
+turn 4: 24 sentences, gap Dot product at sentence 1, over 1, under 0, order 1, K 10
+turn 5: 20 sentences, gap Dot product at sentence 12, over 1, under 0, order 1, K 10
+turn 6: 23 sentences, gap Dot product at sentence 12, over 1, under 0, order 1, K 10
+turn 7: 21 sentences, gap Dot product at sentence 12, over 1, under 0, order 1, K 10
+turn 8: 16 sentences, gap Queries, keys and values at sentence 7, over 2, under 0, order 0, K 10
+turn 9: 20 sentences, gap Dot product at sentence 13, over 1, under 0, order 0, K 10
+turn 10: 10 sentences, gap Dot product at sentence 4, over 1, under 0, order 0, K 10
+turn 11: 14 sentences, gap Dot product at sentence 1, over 2, under 0, order 0, K 10
+turn 12: 32 sentences, gap Features in a vector at sentence 3, over 1, under 0, order 2, K 10
+turn 13: 19 sentences, gap Features in a vector at sentence 13, over 1, under 0, order 1, K 10
+turn 14: 36 sentences, gap Random starting values at sentence 20, over 3, under 0, order 2, K 10
+turn 15: 43 sentences, gap Random starting values at sentence 5, over 2, under 0, order 2, K 10
+turn 16: 21 sentences, gap Gradient descent at sentence 17, over 1, under 0, order 0, K 11
+turn 17: 28 sentences, gap Loss function at sentence 6, over 1, under 0, order 1, K 11
+turn 18: 23 sentences, gap Unembedding and logits at sentence 11, over 1, under 0, order 0, K 11
+turn 19: 20 sentences, gap Greedy decoding at sentence 12, over 1, under 0, order 0, K 12
+turn 20: 28 sentences, gap Probability distribution at sentence 5, over 3, under 0, order 0, K 12
+turn 21: 39 sentences, gap Softmax at sentence 27, over 1, under 2, order 1, K 12
+turn 22: 22 sentences, gap Probability distribution at sentence 20, over 1, under 1, order 0, K 12
+turn 23: 14 sentences, gap Next-token prediction at sentence 1, over 4, under 0, order 0, K 12
+turn 24: 24 sentences, gap Probability distribution at sentence 1, over 3, under 0, order 1, K 12
+turn 25: 29 sentences, gap Parameters at sentence 1, over 2, under 1, order 0, K 12
+turn 26: 34 sentences, gap Parameters at sentence 2, over 1, under 0, order 1, K 12
+turn 27: 35 sentences, gap Gradient descent at sentence 21, over 0, under 0, order 1, K 12
+turn 28: 20 sentences, gap Parameters at sentence 3, over 1, under 0, order 1, K 12
+turn 29: 27 sentences, gap Gradient descent at sentence 9, over 1, under 0, order 1, K 12
+turn 30: 41 sentences, gap Gradient descent at sentence 3, over 2, under 0, order 1, K 12
+turn 31: 29 sentences, gap Gradient descent at sentence 18, over 0, under 0, order 1, K 12
+turn 32: 25 sentences, gap Gradient descent at sentence 8, over 2, under 0, order 0, K 12
+turn 33: 32 sentences, gap Language-model loss at sentence 1, over 3, under 0, order 0, K 12
+turn 34: 33 sentences, gap Softmax at sentence 1, over 3, under 0, order 0, K 12
+turn 35: 18 sentences, gap Softmax at sentence 8, over 3, under 0, order 0, K 12
+turn 36: 25 sentences, gap Softmax at sentence 1, over 1, under 0, order 0, K 12
+turn 37: 21 sentences, gap Probability distribution at sentence 15, over 1, under 0, order 0, K 12
+turn 38: 22 sentences, gap none, over 0, under 1, order 0, K 13
+turn 39: 21 sentences, gap Gradient descent at sentence 10, over 1, under 0, order 0, K 13
+turn 40: 31 sentences, gap Language-model loss at sentence 4, over 1, under 0, order 1, K 13
+turn 41: 30 sentences, gap Softmax at sentence 1, over 1, under 0, order 1, K 13
+turn 42: 25 sentences, gap Gradient descent at sentence 17, over 2, under 0, order 0, K 13
+turn 43: 34 sentences, gap Parameters at sentence 1, over 2, under 0, order 2, K 13
+turn 44: 32 sentences, gap Parameters at sentence 2, over 2, under 0, order 1, K 13
+turn 45: 39 sentences, gap Gradient descent at sentence 25, over 2, under 0, order 0, K 13
+turn 46: 17 sentences, gap Language-model loss at sentence 1, over 2, under 0, order 0, K 13
+turn 47: 21 sentences, gap Parameters at sentence 1, over 3, under 0, order 0, K 13
+turn 48: 27 sentences, gap none, over 0, under 1, order 0, K 13
+turn 49: 31 sentences, gap Gradient descent at sentence 3, over 1, under 0, order 1, K 13
+turn 50: 33 sentences, gap Parameters at sentence 3, over 2, under 0, order 1, K 13

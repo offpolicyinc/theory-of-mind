@@ -1,0 +1,49 @@
+turn 1: 55 sentences, gap Token embedding at sentence 37, over 0, under 0, order 2, K 12
+turn 2: 92 sentences, gap Next-token prediction at sentence 22, over 2, under 0, order 3, K 14
+turn 3: 94 sentences, gap Gradient descent at sentence 32, over 3, under 0, order 1, K 16
+turn 4: 85 sentences, gap Training a transformer at sentence 73, over 0, under 0, order 1, K 21
+turn 5: 105 sentences, gap Transformer forward pass at sentence 17, over 1, under 0, order 0, K 21
+turn 6: 72 sentences, gap Transformer forward pass at sentence 10, over 0, under 0, order 3, K 21
+turn 7: 47 sentences, gap Features in a vector at sentence 13, over 2, under 0, order 1, K 21
+turn 8: 52 sentences, gap Similar contexts, similar vectors at sentence 35, over 1, under 1, order 1, K 24
+turn 9: 69 sentences, gap none, over 0, under 0, order 0, K 26
+turn 10: 65 sentences, gap Weighted average of vectors at sentence 43, over 0, under 0, order 2, K 28
+turn 11: 55 sentences, gap none, over 0, under 0, order 0, K 30
+turn 12: 61 sentences, gap Features as directions at sentence 10, over 3, under 0, order 5, K 30
+turn 13: 61 sentences, gap Softmax at sentence 52, over 1, under 1, order 1, K 32
+turn 14: 75 sentences, gap Unembedding and logits at sentence 6, over 3, under 2, order 1, K 32
+turn 15: 53 sentences, gap Unembedding and logits at sentence 30, over 0, under 0, order 2, K 32
+turn 16: 61 sentences, gap Matrix times vector at sentence 16, over 4, under 0, order 3, K 33
+turn 17: 45 sentences, gap none, over 0, under 1, order 0, K 35
+turn 18: 66 sentences, gap none, over 0, under 1, order 0, K 36
+turn 19: 59 sentences, gap none, over 0, under 0, order 0, K 38
+turn 20: 41 sentences, gap Training a transformer at sentence 32, over 0, under 0, order 1, K 38
+turn 21: 57 sentences, gap Attention head at sentence 30, over 3, under 0, order 2, K 38
+turn 22: 43 sentences, gap Attention head at sentence 18, over 0, under 0, order 3, K 38
+turn 23: 51 sentences, gap Residual connections at sentence 38, over 0, under 0, order 1, K 39
+turn 24: 84 sentences, gap Residual connections at sentence 17, over 0, under 0, order 4, K 39
+turn 25: 42 sentences, gap Residual connections at sentence 34, over 0, under 1, order 1, K 39
+turn 26: 44 sentences, gap Residual connections at sentence 15, over 0, under 0, order 1, K 39
+turn 27: 58 sentences, gap Residual connections at sentence 15, over 3, under 0, order 3, K 39
+turn 28: 40 sentences, gap Residual connections at sentence 13, over 0, under 0, order 2, K 39
+turn 29: 49 sentences, gap Residual connections at sentence 11, over 1, under 0, order 1, K 39
+turn 30: 43 sentences, gap Multi-head attention at sentence 36, over 1, under 0, order 1, K 39
+turn 31: 54 sentences, gap Multi-head attention at sentence 32, over 0, under 0, order 2, K 39
+turn 32: 55 sentences, gap Multi-head attention at sentence 28, over 0, under 0, order 2, K 39
+turn 33: 46 sentences, gap Multi-head attention at sentence 38, over 0, under 0, order 1, K 40
+turn 34: 57 sentences, gap Residual connections at sentence 35, over 0, under 0, order 2, K 40
+turn 35: 54 sentences, gap Residual connections at sentence 10, over 0, under 0, order 2, K 40
+turn 36: 46 sentences, gap Residual connections at sentence 21, over 1, under 0, order 1, K 40
+turn 37: 49 sentences, gap Residual connections at sentence 12, over 2, under 0, order 1, K 40
+turn 38: 36 sentences, gap none, over 0, under 0, order 0, K 42
+turn 39: 54 sentences, gap none, over 0, under 1, order 0, K 42
+turn 40: 59 sentences, gap none, over 0, under 0, order 0, K 43
+turn 41: 47 sentences, gap Language-model loss at sentence 38, over 0, under 0, order 1, K 44
+turn 42: 49 sentences, gap Language-model loss at sentence 32, over 0, under 0, order 2, K 44
+turn 43: 54 sentences, gap Transformer forward pass at sentence 7, over 0, under 1, order 2, K 44
+turn 44: 53 sentences, gap Transformer block at sentence 30, over 0, under 0, order 3, K 44
+turn 45: 80 sentences, gap none, over 0, under 0, order 0, K 48
+turn 46: 57 sentences, gap Training a transformer at sentence 48, over 0, under 0, order 2, K 48
+turn 47: 67 sentences, gap none, over 0, under 0, order 0, K 50
+turn 48: 62 sentences, gap none, over 0, under 0, order 0, K 53
+goal reached

@@ -1,0 +1,50 @@
+turn 1: 48 sentences, gap Token embedding at sentence 24, over 1, under 0, order 2, K 13
+turn 2: 53 sentences, gap none, over 0, under 0, order 0, K 19
+turn 3: 53 sentences, gap Random starting values at sentence 16, over 3, under 0, order 2, K 20
+turn 4: 40 sentences, gap Queries, keys and values at sentence 30, over 2, under 0, order 0, K 22
+turn 5: 56 sentences, gap Attention scores at sentence 37, over 2, under 0, order 0, K 22
+turn 6: 112 sentences, gap Queries, keys and values at sentence 40, over 3, under 1, order 3, K 22
+turn 7: 74 sentences, gap Attention scores at sentence 29, over 1, under 0, order 0, K 22
+turn 8: 67 sentences, gap Causal mask at sentence 11, over 2, under 0, order 1, K 22
+turn 9: 68 sentences, gap Softmax at sentence 51, over 1, under 0, order 1, K 22
+turn 10: 75 sentences, gap Causal mask at sentence 16, over 1, under 2, order 0, K 22
+turn 11: 55 sentences, gap Attention scores at sentence 21, over 2, under 0, order 1, K 22
+turn 12: 66 sentences, gap Attention scores at sentence 36, over 2, under 0, order 1, K 22
+turn 13: 44 sentences, gap Attention scores at sentence 16, over 2, under 0, order 0, K 22
+turn 14: 69 sentences, gap Queries, keys and values at sentence 39, over 1, under 1, order 1, K 22
+turn 15: 57 sentences, gap Attention scores at sentence 30, over 1, under 0, order 1, K 22
+turn 16: 58 sentences, gap Attention scores at sentence 6, over 4, under 0, order 1, K 22
+turn 17: 48 sentences, gap Softmax at sentence 18, over 2, under 0, order 2, K 22
+turn 18: 52 sentences, gap Weighted average of vectors at sentence 35, over 1, under 1, order 0, K 22
+turn 19: 63 sentences, gap Softmax at sentence 10, over 2, under 0, order 0, K 22
+turn 20: 48 sentences, gap Attention scores at sentence 5, over 2, under 0, order 0, K 22
+turn 21: 71 sentences, gap Causal mask at sentence 10, over 4, under 0, order 2, K 22
+turn 22: 47 sentences, gap Attention scores at sentence 10, over 3, under 0, order 1, K 22
+turn 23: 32 sentences, gap Attention scores at sentence 6, over 3, under 0, order 1, K 22
+turn 24: 51 sentences, gap Attention scores at sentence 34, over 1, under 0, order 1, K 22
+turn 25: 44 sentences, gap Attention scores at sentence 21, over 3, under 0, order 0, K 23
+turn 26: 49 sentences, gap Softmax at sentence 27, over 1, under 0, order 0, K 24
+turn 27: 34 sentences, gap none, over 0, under 0, order 0, K 25
+turn 28: 71 sentences, gap MLP at sentence 31, over 0, under 0, order 2, K 25
+turn 29: 53 sentences, gap Weighted average of vectors at sentence 30, over 2, under 0, order 1, K 26
+turn 30: 57 sentences, gap none, over 0, under 0, order 0, K 27
+turn 31: 74 sentences, gap Residual connections at sentence 5, over 2, under 0, order 1, K 27
+turn 32: 53 sentences, gap Attention head at sentence 15, over 2, under 0, order 2, K 27
+turn 33: 84 sentences, gap Causal mask at sentence 38, over 3, under 0, order 0, K 28
+turn 34: 41 sentences, gap none, over 0, under 0, order 0, K 29
+turn 35: 60 sentences, gap Unembedding and logits at sentence 30, over 1, under 0, order 1, K 30
+turn 36: 57 sentences, gap Language-model loss at sentence 50, over 1, under 0, order 0, K 31
+turn 37: 63 sentences, gap Backpropagation at sentence 54, over 2, under 1, order 0, K 33
+turn 38: 85 sentences, gap Backpropagation at sentence 53, over 0, under 0, order 2, K 35
+turn 39: 56 sentences, gap Transformer block at sentence 21, over 2, under 0, order 1, K 35
+turn 40: 84 sentences, gap Linear layer at sentence 43, over 1, under 0, order 2, K 37
+turn 41: 52 sentences, gap Nonlinearity at sentence 33, over 1, under 0, order 1, K 38
+turn 42: 51 sentences, gap MLP at sentence 44, over 1, under 0, order 0, K 39
+turn 43: 57 sentences, gap none, over 0, under 0, order 0, K 40
+turn 44: 71 sentences, gap Generating text at sentence 35, over 0, under 0, order 2, K 41
+turn 45: 57 sentences, gap Positional embedding at sentence 8, over 2, under 0, order 2, K 41
+turn 46: 53 sentences, gap none, over 0, under 0, order 0, K 42
+turn 47: 56 sentences, gap none, over 0, under 0, order 0, K 42
+turn 48: 39 sentences, gap none, over 0, under 0, order 0, K 42
+turn 49: 37 sentences, gap none, over 0, under 0, order 0, K 42
+turn 50: 72 sentences, gap Training loop at sentence 28, over 3, under 0, order 0, K 42

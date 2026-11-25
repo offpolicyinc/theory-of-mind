@@ -1,0 +1,50 @@
+turn 1: 40 sentences, gap none, over 0, under 0, order 0, K 15
+turn 2: 36 sentences, gap Vector length at sentence 32, over 1, under 0, order 0, K 19
+turn 3: 40 sentences, gap none, over 0, under 0, order 0, K 21
+turn 4: 66 sentences, gap Probability distribution at sentence 40, over 1, under 0, order 2, K 23
+turn 5: 36 sentences, gap Probability distribution at sentence 11, over 1, under 1, order 2, K 23
+turn 6: 36 sentences, gap Weighted average of vectors at sentence 15, over 2, under 0, order 2, K 23
+turn 7: 34 sentences, gap Softmax at sentence 17, over 2, under 0, order 1, K 23
+turn 8: 33 sentences, gap Weighted average of vectors at sentence 28, over 0, under 0, order 1, K 23
+turn 9: 40 sentences, gap Softmax at sentence 3, over 1, under 1, order 1, K 23
+turn 10: 24 sentences, gap Softmax at sentence 6, over 0, under 0, order 1, K 23
+turn 11: 43 sentences, gap Queries, keys and values at sentence 5, over 3, under 1, order 1, K 23
+turn 12: 53 sentences, gap Softmax at sentence 49, over 2, under 2, order 0, K 25
+turn 13: 48 sentences, gap Residual connections at sentence 33, over 0, under 0, order 1, K 27
+turn 14: 36 sentences, gap Weighted average of vectors at sentence 8, over 1, under 0, order 1, K 27
+turn 15: 37 sentences, gap Weighted average of vectors at sentence 15, over 0, under 0, order 2, K 27
+turn 16: 44 sentences, gap Residual connections at sentence 33, over 0, under 0, order 1, K 27
+turn 17: 46 sentences, gap Weighted average of vectors at sentence 35, over 2, under 0, order 0, K 27
+turn 18: 37 sentences, gap none, over 0, under 0, order 0, K 27
+turn 19: 33 sentences, gap Residual connections at sentence 21, over 1, under 0, order 1, K 27
+turn 20: 41 sentences, gap Residual connections at sentence 4, over 2, under 0, order 2, K 27
+turn 21: 36 sentences, gap Transformer block at sentence 16, over 2, under 0, order 0, K 27
+turn 22: 53 sentences, gap Causal mask at sentence 43, over 3, under 0, order 0, K 28
+turn 23: 46 sentences, gap Weighted average of vectors at sentence 3, over 3, under 0, order 3, K 28
+turn 24: 35 sentences, gap Weighted average of vectors at sentence 21, over 2, under 0, order 1, K 28
+turn 25: 30 sentences, gap Softmax at sentence 9, over 2, under 0, order 1, K 28
+turn 26: 36 sentences, gap Softmax at sentence 28, over 0, under 0, order 1, K 28
+turn 27: 44 sentences, gap Softmax at sentence 11, over 4, under 0, order 1, K 28
+turn 28: 27 sentences, gap Weighted average of vectors at sentence 6, over 3, under 0, order 0, K 28
+turn 29: 33 sentences, gap Residual connections at sentence 24, over 1, under 0, order 0, K 28
+turn 30: 50 sentences, gap Softmax at sentence 14, over 1, under 0, order 3, K 28
+turn 31: 42 sentences, gap Softmax at sentence 19, over 1, under 1, order 3, K 28
+turn 32: 39 sentences, gap Generating text at sentence 19, over 2, under 1, order 1, K 28
+turn 33: 49 sentences, gap Generating text at sentence 15, over 1, under 1, order 1, K 28
+turn 34: 37 sentences, gap Unembedding and logits at sentence 5, over 3, under 0, order 0, K 28
+turn 35: 32 sentences, gap none, over 0, under 0, order 0, K 29
+turn 36: 27 sentences, gap none, over 0, under 0, order 0, K 29
+turn 37: 50 sentences, gap Probability distribution at sentence 24, over 2, under 1, order 1, K 29
+turn 38: 45 sentences, gap Softmax at sentence 33, over 2, under 1, order 0, K 29
+turn 39: 36 sentences, gap Weighted average of vectors at sentence 17, over 1, under 0, order 1, K 29
+turn 40: 13 sentences, gap Weighted average of vectors at sentence 8, over 1, under 0, order 0, K 29
+turn 41: 11 sentences, gap none, over 0, under 0, order 0, K 30
+turn 42: 5 sentences, gap none, over 0, under 1, order 0, K 30
+turn 43: 47 sentences, gap Softmax at sentence 19, over 2, under 0, order 0, K 30
+turn 44: 17 sentences, gap Softmax at sentence 15, over 1, under 0, order 0, K 30
+turn 45: 20 sentences, gap Residual connections at sentence 18, over 1, under 0, order 0, K 30
+turn 46: 27 sentences, gap none, over 0, under 0, order 0, K 31
+turn 47: 21 sentences, gap Softmax at sentence 3, over 1, under 0, order 0, K 31
+turn 48: 17 sentences, gap Softmax at sentence 11, over 1, under 0, order 0, K 31
+turn 49: 31 sentences, gap Softmax at sentence 28, over 0, under 0, order 1, K 31
+turn 50: 10 sentences, gap none, over 0, under 0, order 0, K 32

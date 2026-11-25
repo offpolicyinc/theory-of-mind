@@ -1,0 +1,50 @@
+turn 1: 56 sentences, gap Probability distribution at sentence 7, over 1, under 0, order 1, K 10
+turn 2: 53 sentences, gap Generating text at sentence 43, over 0, under 1, order 1, K 11
+turn 3: 65 sentences, gap none, over 0, under 0, order 0, K 13
+turn 4: 67 sentences, gap Positional embedding at sentence 49, over 1, under 0, order 1, K 21
+turn 5: 63 sentences, gap Weighted average of vectors at sentence 27, over 2, under 0, order 0, K 22
+turn 6: 62 sentences, gap none, over 0, under 0, order 0, K 23
+turn 7: 104 sentences, gap none, over 0, under 1, order 0, K 28
+turn 8: 113 sentences, gap none, over 0, under 1, order 0, K 32
+turn 9: 89 sentences, gap none, over 0, under 0, order 0, K 36
+turn 10: 69 sentences, gap Transformer forward pass at sentence 51, over 0, under 1, order 1, K 38
+turn 11: 79 sentences, gap none, over 0, under 0, order 0, K 39
+turn 12: 92 sentences, gap none, over 0, under 0, order 0, K 41
+turn 13: 122 sentences, gap none, over 0, under 1, order 0, K 47
+turn 14: 90 sentences, gap none, over 0, under 2, order 0, K 50
+turn 15: 73 sentences, gap Language-model loss at sentence 8, over 2, under 0, order 1, K 50
+turn 16: 55 sentences, gap none, over 0, under 0, order 0, K 51
+turn 17: 97 sentences, gap Training a transformer at sentence 88, over 1, under 0, order 0, K 51
+turn 18: 62 sentences, gap none, over 0, under 0, order 0, K 52
+turn 19: 102 sentences, gap Transpose at sentence 43, over 2, under 0, order 0, K 52
+turn 20: 86 sentences, gap none, over 0, under 0, order 0, K 55
+turn 21: 94 sentences, gap none, over 0, under 1, order 0, K 55
+turn 22: 108 sentences, gap none, over 0, under 0, order 0, K 55
+turn 23: 82 sentences, gap none, over 0, under 0, order 0, K 55
+turn 24: 77 sentences, gap none, over 0, under 0, order 0, K 56
+turn 25: 106 sentences, gap none, over 0, under 0, order 0, K 56
+turn 26: 62 sentences, gap none, over 0, under 0, order 0, K 56
+turn 27: 93 sentences, gap none, over 0, under 0, order 0, K 56
+turn 28: 117 sentences, gap none, over 0, under 0, order 0, K 56
+turn 29: 92 sentences, gap Transformer forward pass at sentence 23, over 1, under 0, order 0, K 56
+turn 30: 64 sentences, gap none, over 0, under 0, order 0, K 57
+turn 31: 84 sentences, gap none, over 0, under 0, order 0, K 57
+turn 32: 80 sentences, gap none, over 0, under 0, order 0, K 57
+turn 33: 82 sentences, gap none, over 0, under 0, order 0, K 57
+turn 34: 85 sentences, gap none, over 0, under 0, order 0, K 57
+turn 35: 101 sentences, gap none, over 0, under 0, order 0, K 57
+turn 36: 99 sentences, gap none, over 0, under 0, order 0, K 57
+turn 37: 85 sentences, gap Features as directions at sentence 58, over 1, under 0, order 0, K 57
+turn 38: 84 sentences, gap Vector length at sentence 23, over 1, under 1, order 0, K 57
+turn 39: 60 sentences, gap Features as directions at sentence 34, over 1, under 0, order 0, K 58
+turn 40: 55 sentences, gap none, over 0, under 0, order 0, K 59
+turn 41: 112 sentences, gap none, over 0, under 0, order 0, K 59
+turn 42: 117 sentences, gap none, over 0, under 0, order 0, K 59
+turn 43: 85 sentences, gap none, over 0, under 0, order 0, K 59
+turn 44: 116 sentences, gap none, over 0, under 0, order 0, K 59
+turn 45: 154 sentences, gap none, over 0, under 0, order 0, K 59
+turn 46: 69 sentences, gap none, over 0, under 0, order 0, K 59
+turn 47: 68 sentences, gap none, over 0, under 0, order 0, K 59
+turn 48: 79 sentences, gap none, over 0, under 0, order 0, K 59
+turn 49: 74 sentences, gap none, over 0, under 0, order 0, K 59
+turn 50: 98 sentences, gap none, over 0, under 0, order 0, K 59

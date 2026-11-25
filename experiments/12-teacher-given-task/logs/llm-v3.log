@@ -1,0 +1,50 @@
+turn 1: 53 sentences, gap Distance between vectors at sentence 40, over 1, under 0, order 0, K 15
+turn 2: 58 sentences, gap Matrix times vector at sentence 26, over 3, under 1, order 7, K 18
+turn 3: 45 sentences, gap Queries, keys and values at sentence 31, over 1, under 0, order 0, K 21
+turn 4: 49 sentences, gap Attention scores at sentence 24, over 4, under 0, order 1, K 21
+turn 5: 63 sentences, gap Queries, keys and values at sentence 7, over 1, under 2, order 2, K 21
+turn 6: 66 sentences, gap Parameters at sentence 17, over 1, under 0, order 0, K 21
+turn 7: 52 sentences, gap Softmax at sentence 12, over 2, under 1, order 2, K 22
+turn 8: 57 sentences, gap Gradient descent at sentence 52, over 1, under 1, order 0, K 23
+turn 9: 44 sentences, gap Loss function at sentence 1, over 2, under 1, order 2, K 24
+turn 10: 51 sentences, gap Language-model loss at sentence 36, over 2, under 1, order 1, K 26
+turn 11: 37 sentences, gap Unembedding and logits at sentence 5, over 2, under 0, order 3, K 26
+turn 12: 47 sentences, gap none, over 0, under 0, order 0, K 27
+turn 13: 65 sentences, gap Residual connections at sentence 19, over 1, under 0, order 2, K 28
+turn 14: 41 sentences, gap Vector addition and scaling at sentence 10, over 3, under 0, order 1, K 28
+turn 15: 41 sentences, gap none, over 0, under 1, order 0, K 31
+turn 16: 19 sentences, gap none, over 0, under 0, order 0, K 31
+turn 17: 67 sentences, gap Chain rule at sentence 29, over 2, under 0, order 2, K 32
+turn 18: 39 sentences, gap Backpropagation at sentence 29, over 2, under 0, order 0, K 33
+turn 19: 58 sentences, gap none, over 0, under 0, order 0, K 34
+turn 20: 28 sentences, gap Gradient descent at sentence 3, over 3, under 0, order 2, K 34
+turn 21: 44 sentences, gap none, over 0, under 0, order 0, K 35
+turn 22: 24 sentences, gap Next-token prediction at sentence 12, over 1, under 0, order 0, K 35
+turn 23: 40 sentences, gap Language-model loss at sentence 21, over 1, under 0, order 2, K 35
+turn 24: 38 sentences, gap Language-model loss at sentence 27, over 2, under 0, order 0, K 35
+turn 25: 40 sentences, gap Language-model loss at sentence 20, over 2, under 0, order 0, K 35
+turn 26: 45 sentences, gap Language-model loss at sentence 12, over 2, under 0, order 0, K 35
+turn 27: 51 sentences, gap Language-model loss at sentence 1, over 2, under 0, order 2, K 35
+turn 28: 37 sentences, gap Language-model loss at sentence 2, over 1, under 0, order 1, K 35
+turn 29: 33 sentences, gap Similar contexts, similar vectors at sentence 25, over 2, under 0, order 0, K 35
+turn 30: 63 sentences, gap none, over 0, under 0, order 0, K 37
+turn 31: 25 sentences, gap none, over 0, under 0, order 0, K 37
+turn 32: 6 sentences, gap none, over 0, under 0, order 0, K 37
+turn 33: 10 sentences, gap none, over 0, under 0, order 0, K 37
+turn 34: 5 sentences, gap none, over 0, under 0, order 0, K 37
+turn 35: 1 sentences, gap none, over 0, under 0, order 0, K 37
+turn 36: 2 sentences, gap none, over 0, under 0, order 0, K 37
+turn 37: 1 sentences, gap none, over 0, under 0, order 0, K 37
+turn 38: 1 sentences, gap none, over 0, under 0, order 0, K 37
+turn 39: 2 sentences, gap none, over 0, under 0, order 0, K 37
+turn 40: 1 sentences, gap none, over 0, under 0, order 0, K 37
+turn 41: 1 sentences, gap none, over 0, under 0, order 0, K 37
+turn 42: 1 sentences, gap none, over 0, under 0, order 0, K 37
+turn 43: 2 sentences, gap none, over 0, under 0, order 0, K 37
+turn 44: 3 sentences, gap none, over 0, under 0, order 0, K 37
+turn 45: 1 sentences, gap none, over 0, under 0, order 0, K 37
+turn 46: 1 sentences, gap none, over 0, under 0, order 0, K 37
+turn 47: 1 sentences, gap none, over 0, under 0, order 0, K 37
+turn 48: 2 sentences, gap none, over 0, under 0, order 0, K 37
+turn 49: 1 sentences, gap none, over 0, under 0, order 0, K 37
+turn 50: 1 sentences, gap none, over 0, under 0, order 0, K 37

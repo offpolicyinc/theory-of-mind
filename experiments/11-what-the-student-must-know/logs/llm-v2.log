@@ -1,0 +1,50 @@
+turn 1: 41 sentences, gap none, over 0, under 0, order 0, K 17
+turn 2: 60 sentences, gap Matrix times vector at sentence 27, over 1, under 1, order 4, K 19
+turn 3: 40 sentences, gap Queries, keys and values at sentence 34, over 2, under 0, order 0, K 21
+turn 4: 53 sentences, gap Attention scores at sentence 30, over 4, under 0, order 1, K 23
+turn 5: 39 sentences, gap none, over 0, under 1, order 0, K 25
+turn 6: 40 sentences, gap none, over 0, under 0, order 0, K 28
+turn 7: 45 sentences, gap Transformer block at sentence 22, over 0, under 0, order 3, K 30
+turn 8: 36 sentences, gap Attention head at sentence 4, over 1, under 0, order 2, K 30
+turn 9: 45 sentences, gap none, over 0, under 0, order 0, K 31
+turn 10: 30 sentences, gap none, over 0, under 0, order 0, K 32
+turn 11: 23 sentences, gap none, over 0, under 1, order 0, K 32
+turn 12: 78 sentences, gap Backpropagation at sentence 55, over 1, under 0, order 4, K 37
+turn 13: 64 sentences, gap Transformer forward pass at sentence 15, over 1, under 0, order 1, K 37
+turn 14: 43 sentences, gap Transformer forward pass at sentence 16, over 1, under 0, order 1, K 37
+turn 15: 39 sentences, gap Unembedding and logits at sentence 14, over 3, under 0, order 1, K 37
+turn 16: 42 sentences, gap Backpropagation at sentence 37, over 1, under 0, order 0, K 38
+turn 17: 64 sentences, gap Partial derivatives at sentence 23, over 3, under 0, order 1, K 38
+turn 18: 33 sentences, gap Gradient at sentence 23, over 1, under 0, order 0, K 39
+turn 19: 39 sentences, gap Backpropagation at sentence 9, over 2, under 0, order 0, K 40
+turn 20: 57 sentences, gap Transformer forward pass at sentence 3, over 1, under 1, order 1, K 40
+turn 21: 41 sentences, gap Transformer forward pass at sentence 2, over 3, under 0, order 0, K 40
+turn 22: 25 sentences, gap Backpropagation at sentence 15, over 1, under 0, order 0, K 41
+turn 23: 55 sentences, gap none, over 0, under 1, order 0, K 42
+turn 24: 36 sentences, gap none, over 0, under 0, order 0, K 42
+turn 25: 46 sentences, gap none, over 0, under 1, order 0, K 42
+turn 26: 54 sentences, gap Transformer block at sentence 51, over 0, under 0, order 1, K 44
+turn 27: 47 sentences, gap none, over 0, under 0, order 0, K 45
+turn 28: 26 sentences, gap none, over 0, under 0, order 0, K 45
+turn 29: 44 sentences, gap Causal mask at sentence 14, over 1, under 1, order 0, K 45
+turn 30: 39 sentences, gap none, over 0, under 0, order 0, K 46
+turn 31: 26 sentences, gap none, over 0, under 0, order 0, K 46
+turn 32: 75 sentences, gap none, over 0, under 0, order 0, K 48
+turn 33: 21 sentences, gap none, over 0, under 0, order 0, K 48
+turn 34: 50 sentences, gap Training a transformer at sentence 7, over 3, under 0, order 0, K 48
+turn 35: 44 sentences, gap Training loop at sentence 2, over 2, under 0, order 1, K 48
+turn 36: 46 sentences, gap Training loop at sentence 12, over 2, under 0, order 0, K 48
+turn 37: 37 sentences, gap none, over 0, under 0, order 0, K 48
+turn 38: 47 sentences, gap none, over 0, under 0, order 0, K 48
+turn 39: 56 sentences, gap none, over 0, under 0, order 0, K 48
+turn 40: 26 sentences, gap none, over 0, under 0, order 0, K 48
+turn 41: 58 sentences, gap none, over 0, under 0, order 0, K 48
+turn 42: 29 sentences, gap none, over 0, under 0, order 0, K 48
+turn 43: 53 sentences, gap none, over 0, under 0, order 0, K 48
+turn 44: 60 sentences, gap none, over 0, under 0, order 0, K 48
+turn 45: 43 sentences, gap none, over 0, under 0, order 0, K 48
+turn 46: 49 sentences, gap none, over 0, under 0, order 0, K 48
+turn 47: 48 sentences, gap none, over 0, under 0, order 0, K 48
+turn 48: 33 sentences, gap none, over 0, under 0, order 0, K 48
+turn 49: 33 sentences, gap none, over 0, under 0, order 0, K 48
+turn 50: 69 sentences, gap none, over 0, under 1, order 0, K 48

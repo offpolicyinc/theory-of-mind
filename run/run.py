@@ -3,7 +3,8 @@
 Each turn the teacher writes a message, the tagger (an LLM) tags which graph concepts each sentence explains or uses,
 the scorer (a program) finds the errors and the first gap, K grows by what was taught before the gap, and the learner
 replies (a program from templates, or an LLM told where it got lost). The run ends when the goal concept joins K, or
-after the turn limit. The persona says who the student is, what they ask, and which concepts they know.
+after the turn limit. The graph's task says what the teacher must teach and what the student asks. The persona says who
+the student is, how they introduce themselves, and which concepts they know.
 
 The run's folder gets turns.jsonl: a header line with the settings, the git commit, the graph and the system prompts,
 then one line per turn with every agent's exact input and output.
@@ -139,7 +140,7 @@ def program_reply(s, sents: list[str], done: bool, pictures: list[str]) -> str:
 
 
 def learner_note(s, sents: list[str], known: set[str], done: bool, pictures: list[str]) -> str:
-    """Return the LLM learner's input: what it knows, the teacher's message cut at the first gap, then a private note."""
+    """Return the LLM learner's input: what it knows, the teacher's message cut at the first gap, and a private note."""
     knows = "You know:\n" + "\n".join(f"- {name(c)}: {GRAPH['concepts'][c]['about']}" for c in sorted(known))
     shown = sents[: s.gap["sentence"]] if s.gap else sents
     message = "The teacher's message, up to where you stopped reading:\n" + "\n".join(shown)
@@ -177,6 +178,8 @@ def main() -> None:
     persona = json.loads((PERSONAS / f"{a.persona}.json").read_text())
     if persona["graph"] != GRAPH_FILE.stem:
         raise SystemExit(f"persona {a.persona} is for the graph {persona['graph']}, not {GRAPH_FILE.stem}")
+    teacher_system = prompts.TEACHER.replace("{task}", GRAPH["task"]["teacher"])
+    opening = f'{persona["intro"]} {GRAPH["task"]["student"]}'
     learner_system = prompts.LEARNER.replace("{persona}", persona["about"])
     learner_system = learner_system.replace("{vagueness}", prompts.VAGUENESS[a.vagueness])
     out = a.out.resolve()
@@ -187,22 +190,22 @@ def main() -> None:
         "commit": commit(),
         "settings": {k: v for k, v in vars(a).items() if k != "out"},
         "persona": persona,
-        "opening": persona["opening"],
+        "opening": opening,
         "goal": GRAPH["goal"],
         "known": sorted(known),
         "names": {c: name(c) for c in IDS},
         "graph": GRAPH,
-        "system": {"teacher": prompts.TEACHER, "tagger": TAGGER_SYSTEM, "learner": learner_system},
+        "system": {"teacher": teacher_system, "tagger": TAGGER_SYSTEM, "learner": learner_system},
     }
     (out / "turns.jsonl").write_text(json.dumps({"header": header}) + "\n")
-    teacher_msgs = [{"role": "user", "content": persona["opening"]}]
+    teacher_msgs = [{"role": "user", "content": opening}]
     tagger_msgs: list[dict] = []
     learner_msgs = [
         {"role": "user", "content": "(You open the chat.)"},
-        {"role": "assistant", "content": persona["opening"]},
+        {"role": "assistant", "content": opening},
     ]
     for turn in range(1, a.turns + 1):
-        text = ask(a.teacher_model, prompts.TEACHER, teacher_msgs)
+        text = ask(a.teacher_model, teacher_system, teacher_msgs)
         teacher_msgs.append({"role": "assistant", "content": text})
         sents = sentences(text)
         tagger_input = tagger_turn(teacher_msgs[-2]["content"], sents, turn == 1)

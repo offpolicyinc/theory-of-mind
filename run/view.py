@@ -145,7 +145,14 @@ const SERIES = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
 SHELL = r"""<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title><style>__STYLE__</style>__HEAD__</head><body><div class="app__APPCLASS__">
-<aside>__SIDEBAR__</aside><main id="app">__MAIN__</main>__PANEL__</div>
+<aside>__SIDEBAR__</aside><script>
+// Keeps the sidebar scrolled where it was when a click loads another page.
+(() => {
+  const side = document.querySelector("aside");
+  try { side.scrollTop = +sessionStorage.getItem("sidebar-scroll") || 0; } catch {}
+  addEventListener("pagehide", () => { try { sessionStorage.setItem("sidebar-scroll", side.scrollTop); } catch {} });
+})();
+</script><main id="app">__MAIN__</main>__PANEL__</div>
 <script>__CHARTS__
 __SCRIPT__</script></body></html>
 """

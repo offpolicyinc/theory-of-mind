@@ -1,0 +1,50 @@
+turn 1: 44 sentences, gap Vectors at sentence 28, over 2, under 0, order 2, K 13
+turn 2: 35 sentences, gap Random starting values at sentence 32, over 2, under 0, order 0, K 16
+turn 3: 46 sentences, gap Random starting values at sentence 7, over 0, under 0, order 3, K 16
+turn 4: 40 sentences, gap Training loop at sentence 29, over 2, under 0, order 0, K 17
+turn 5: 59 sentences, gap Parameters at sentence 23, over 1, under 0, order 1, K 18
+turn 6: 38 sentences, gap Dot product at sentence 15, over 4, under 0, order 1, K 18
+turn 7: 47 sentences, gap Features as directions at sentence 19, over 5, under 0, order 0, K 19
+turn 8: 41 sentences, gap Random starting values at sentence 25, over 3, under 0, order 0, K 20
+turn 9: 39 sentences, gap Parameters at sentence 6, over 2, under 0, order 1, K 20
+turn 10: 36 sentences, gap Parameters at sentence 29, over 2, under 0, order 0, K 22
+turn 11: 35 sentences, gap Parameters at sentence 5, over 2, under 1, order 1, K 22
+turn 12: 55 sentences, gap Random starting values at sentence 16, over 2, under 0, order 3, K 22
+turn 13: 46 sentences, gap Random starting values at sentence 4, over 3, under 0, order 1, K 22
+turn 14: 43 sentences, gap Random starting values at sentence 38, over 0, under 0, order 1, K 22
+turn 15: 42 sentences, gap Random starting values at sentence 41, over 0, under 0, order 1, K 22
+turn 16: 52 sentences, gap Backpropagation at sentence 39, over 1, under 0, order 1, K 22
+turn 17: 51 sentences, gap Derivatives at sentence 5, over 3, under 0, order 2, K 22
+turn 18: 52 sentences, gap Parameters at sentence 4, over 4, under 1, order 1, K 22
+turn 19: 50 sentences, gap Parameters at sentence 9, over 2, under 0, order 1, K 22
+turn 20: 45 sentences, gap Transformer forward pass at sentence 14, over 3, under 0, order 2, K 22
+turn 21: 41 sentences, gap Transformer forward pass at sentence 17, over 2, under 1, order 1, K 22
+turn 22: 55 sentences, gap Residual connections at sentence 8, over 1, under 0, order 6, K 22
+turn 23: 35 sentences, gap Residual connections at sentence 33, over 0, under 0, order 1, K 23
+turn 24: 43 sentences, gap Derivatives at sentence 1, over 4, under 0, order 1, K 23
+turn 25: 42 sentences, gap Derivatives at sentence 17, over 4, under 0, order 0, K 23
+turn 26: 42 sentences, gap Nonlinearity at sentence 33, over 3, under 2, order 0, K 23
+turn 27: 54 sentences, gap Backpropagation at sentence 23, over 3, under 0, order 1, K 23
+turn 28: 52 sentences, gap Derivatives at sentence 4, over 5, under 0, order 1, K 23
+turn 29: 45 sentences, gap Derivatives at sentence 27, over 2, under 0, order 1, K 23
+turn 30: 49 sentences, gap Gradient descent at sentence 15, over 2, under 0, order 1, K 23
+turn 31: 51 sentences, gap Gradient descent at sentence 16, over 3, under 0, order 2, K 23
+turn 32: 43 sentences, gap Training loop at sentence 14, over 2, under 0, order 1, K 23
+turn 33: 65 sentences, gap Parameters at sentence 5, over 5, under 0, order 2, K 23
+turn 34: 43 sentences, gap Parameters at sentence 1, over 4, under 0, order 1, K 23
+turn 35: 37 sentences, gap Nonlinearity at sentence 20, over 3, under 0, order 0, K 23
+turn 36: 42 sentences, gap Parameters at sentence 24, over 2, under 0, order 1, K 23
+turn 37: 54 sentences, gap Parameters at sentence 14, over 3, under 0, order 1, K 23
+turn 38: 40 sentences, gap Parameters at sentence 26, over 2, under 0, order 0, K 23
+turn 39: 36 sentences, gap Parameters at sentence 1, over 1, under 0, order 0, K 23
+turn 40: 34 sentences, gap Nonlinearity at sentence 31, over 1, under 0, order 0, K 23
+turn 41: 50 sentences, gap Nonlinearity at sentence 2, over 3, under 0, order 0, K 23
+turn 42: 39 sentences, gap Linear layer at sentence 13, over 1, under 0, order 1, K 23
+turn 43: 42 sentences, gap Linear layer at sentence 18, over 2, under 0, order 0, K 23
+turn 44: 50 sentences, gap Linear layer at sentence 6, over 1, under 0, order 1, K 23
+turn 45: 39 sentences, gap Linear layer at sentence 25, over 3, under 0, order 0, K 23
+turn 46: 44 sentences, gap Nonlinearity at sentence 35, over 1, under 0, order 0, K 24
+turn 47: 36 sentences, gap Nonlinearity at sentence 25, over 1, under 0, order 0, K 24
+turn 48: 43 sentences, gap Parameters at sentence 17, over 2, under 0, order 1, K 24
+turn 49: 39 sentences, gap Nonlinearity at sentence 14, over 2, under 0, order 0, K 24
+turn 50: 31 sentences, gap Nonlinearity at sentence 1, over 1, under 0, order 0, K 24

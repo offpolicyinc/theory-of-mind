@@ -1,0 +1,50 @@
+turn 1: 52 sentences, gap Next-token prediction at sentence 8, over 0, under 0, order 2, K 10
+turn 2: 43 sentences, gap Next-token prediction at sentence 2, over 1, under 1, order 4, K 10
+turn 3: 34 sentences, gap Generating text at sentence 28, over 1, under 0, order 2, K 11
+turn 4: 46 sentences, gap Next-token prediction at sentence 1, over 1, under 0, order 2, K 11
+turn 5: 59 sentences, gap Unembedding and logits at sentence 3, over 4, under 0, order 4, K 11
+turn 6: 42 sentences, gap Features in a vector at sentence 16, over 3, under 1, order 3, K 11
+turn 7: 33 sentences, gap Dot product at sentence 15, over 1, under 0, order 1, K 12
+turn 8: 45 sentences, gap Dot product at sentence 11, over 0, under 0, order 2, K 12
+turn 9: 51 sentences, gap Dot product at sentence 24, over 1, under 0, order 1, K 12
+turn 10: 38 sentences, gap Features in a vector at sentence 2, over 4, under 0, order 1, K 12
+turn 11: 34 sentences, gap Dot product at sentence 4, over 1, under 0, order 2, K 12
+turn 12: 34 sentences, gap Dot product as similarity at sentence 30, over 0, under 0, order 1, K 12
+turn 13: 34 sentences, gap Dot product as similarity at sentence 23, over 1, under 0, order 1, K 12
+turn 14: 44 sentences, gap Dot product at sentence 16, over 5, under 0, order 0, K 12
+turn 15: 47 sentences, gap Dot product at sentence 24, over 2, under 0, order 0, K 12
+turn 16: 28 sentences, gap Dot product at sentence 13, over 1, under 0, order 0, K 12
+turn 17: 38 sentences, gap Dot product at sentence 10, over 0, under 0, order 1, K 12
+turn 18: 43 sentences, gap Vector addition and scaling at sentence 25, over 1, under 0, order 1, K 13
+turn 19: 40 sentences, gap Dot product at sentence 36, over 2, under 0, order 0, K 15
+turn 20: 39 sentences, gap Dot product at sentence 1, over 1, under 0, order 0, K 15
+turn 21: 34 sentences, gap Dot product at sentence 10, over 2, under 0, order 1, K 15
+turn 22: 47 sentences, gap Dot product at sentence 8, over 2, under 0, order 1, K 15
+turn 23: 43 sentences, gap Dot product as similarity at sentence 20, over 1, under 0, order 1, K 15
+turn 24: 56 sentences, gap Dot product as similarity at sentence 25, over 1, under 0, order 1, K 15
+turn 25: 46 sentences, gap Dot product at sentence 20, over 1, under 0, order 1, K 15
+turn 26: 57 sentences, gap Dot product at sentence 11, over 1, under 0, order 0, K 15
+turn 27: 31 sentences, gap Dot product at sentence 9, over 1, under 0, order 2, K 15
+turn 28: 29 sentences, gap none, over 0, under 0, order 0, K 17
+turn 29: 54 sentences, gap Token embedding at sentence 8, over 4, under 0, order 2, K 17
+turn 30: 31 sentences, gap Token embedding at sentence 11, over 1, under 0, order 3, K 17
+turn 31: 38 sentences, gap none, over 0, under 0, order 0, K 19
+turn 32: 43 sentences, gap Parameters at sentence 33, over 1, under 0, order 1, K 20
+turn 33: 40 sentences, gap Parameters at sentence 3, over 2, under 0, order 2, K 20
+turn 34: 65 sentences, gap Parameters at sentence 6, over 2, under 0, order 5, K 20
+turn 35: 39 sentences, gap Parameters at sentence 9, over 2, under 0, order 1, K 20
+turn 36: 63 sentences, gap Parameters at sentence 7, over 4, under 0, order 1, K 20
+turn 37: 38 sentences, gap Derivatives at sentence 10, over 2, under 0, order 1, K 20
+turn 38: 46 sentences, gap Softmax at sentence 26, over 1, under 0, order 2, K 21
+turn 39: 55 sentences, gap Softmax at sentence 30, over 0, under 2, order 1, K 21
+turn 40: 36 sentences, gap Softmax at sentence 1, over 1, under 0, order 0, K 21
+turn 41: 44 sentences, gap Softmax at sentence 41, over 1, under 1, order 0, K 21
+turn 42: 44 sentences, gap Softmax at sentence 36, over 1, under 0, order 0, K 21
+turn 43: 54 sentences, gap Softmax at sentence 30, over 0, under 0, order 1, K 21
+turn 44: 48 sentences, gap Softmax at sentence 42, over 0, under 0, order 1, K 21
+turn 45: 43 sentences, gap Next-token prediction at sentence 2, over 2, under 0, order 2, K 21
+turn 46: 43 sentences, gap Greedy decoding at sentence 5, over 3, under 0, order 2, K 21
+turn 47: 54 sentences, gap Generating text at sentence 1, over 3, under 0, order 1, K 21
+turn 48: 34 sentences, gap Unembedding and logits at sentence 4, over 2, under 0, order 1, K 21
+turn 49: 42 sentences, gap Parameters at sentence 10, over 1, under 0, order 1, K 21
+turn 50: 37 sentences, gap Parameters at sentence 1, over 0, under 0, order 1, K 21

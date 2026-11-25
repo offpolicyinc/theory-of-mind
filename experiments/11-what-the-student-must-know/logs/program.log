@@ -1,0 +1,50 @@
+turn 1: 51 sentences, gap Distance between vectors at sentence 39, over 1, under 0, order 0, K 14
+turn 2: 49 sentences, gap Parameters at sentence 31, over 1, under 1, order 1, K 15
+turn 3: 43 sentences, gap Training a transformer at sentence 39, over 0, under 0, order 2, K 18
+turn 4: 52 sentences, gap none, over 0, under 0, order 0, K 21
+turn 5: 50 sentences, gap Attention scores at sentence 23, over 1, under 0, order 3, K 21
+turn 6: 66 sentences, gap Attention scores at sentence 60, over 1, under 0, order 0, K 24
+turn 7: 36 sentences, gap none, over 0, under 0, order 0, K 25
+turn 8: 64 sentences, gap Softmax at sentence 44, over 2, under 1, order 1, K 25
+turn 9: 75 sentences, gap Causal mask at sentence 55, over 1, under 2, order 2, K 29
+turn 10: 48 sentences, gap Language-model loss at sentence 11, over 2, under 0, order 0, K 29
+turn 11: 54 sentences, gap Causal mask at sentence 46, over 1, under 0, order 0, K 32
+turn 12: 43 sentences, gap Attention head at sentence 11, over 1, under 0, order 1, K 32
+turn 13: 64 sentences, gap Attention head at sentence 10, over 1, under 0, order 2, K 32
+turn 14: 68 sentences, gap Weighted average of vectors at sentence 37, over 0, under 1, order 2, K 32
+turn 15: 52 sentences, gap none, over 0, under 0, order 0, K 34
+turn 16: 79 sentences, gap Features as directions at sentence 58, over 1, under 0, order 0, K 36
+turn 17: 49 sentences, gap none, over 0, under 0, order 0, K 37
+turn 18: 80 sentences, gap Transformer block at sentence 9, over 0, under 1, order 3, K 37
+turn 19: 70 sentences, gap Attention head at sentence 10, over 3, under 0, order 1, K 37
+turn 20: 68 sentences, gap Attention head at sentence 54, over 0, under 0, order 1, K 37
+turn 21: 63 sentences, gap Causal mask at sentence 51, over 1, under 0, order 1, K 37
+turn 22: 48 sentences, gap Attention head at sentence 19, over 1, under 0, order 1, K 37
+turn 23: 41 sentences, gap none, over 0, under 0, order 0, K 37
+turn 24: 77 sentences, gap Attention head at sentence 14, over 1, under 0, order 2, K 37
+turn 25: 41 sentences, gap none, over 0, under 0, order 0, K 38
+turn 26: 79 sentences, gap Transformer block at sentence 28, over 0, under 1, order 2, K 38
+turn 27: 57 sentences, gap Attention head at sentence 17, over 2, under 0, order 2, K 38
+turn 28: 40 sentences, gap Residual connections at sentence 25, over 2, under 0, order 0, K 39
+turn 29: 39 sentences, gap Transformer block at sentence 15, over 1, under 0, order 1, K 39
+turn 30: 64 sentences, gap Transformer block at sentence 17, over 1, under 0, order 2, K 39
+turn 31: 82 sentences, gap none, over 0, under 0, order 0, K 42
+turn 32: 49 sentences, gap none, over 0, under 1, order 0, K 44
+turn 33: 46 sentences, gap none, over 0, under 0, order 0, K 45
+turn 34: 65 sentences, gap none, over 0, under 1, order 0, K 49
+turn 35: 51 sentences, gap none, over 0, under 0, order 0, K 49
+turn 36: 37 sentences, gap none, over 0, under 0, order 0, K 49
+turn 37: 46 sentences, gap Scaling by the square root of d at sentence 31, over 1, under 1, order 0, K 50
+turn 38: 56 sentences, gap none, over 0, under 0, order 0, K 51
+turn 39: 51 sentences, gap Attention in matrix form at sentence 9, over 1, under 0, order 0, K 51
+turn 40: 54 sentences, gap none, over 0, under 1, order 0, K 53
+turn 41: 46 sentences, gap none, over 0, under 0, order 0, K 53
+turn 42: 56 sentences, gap none, over 0, under 0, order 0, K 53
+turn 43: 50 sentences, gap none, over 0, under 1, order 0, K 54
+turn 44: 56 sentences, gap none, over 0, under 1, order 0, K 54
+turn 45: 60 sentences, gap none, over 0, under 0, order 0, K 54
+turn 46: 40 sentences, gap none, over 0, under 0, order 0, K 54
+turn 47: 74 sentences, gap none, over 0, under 0, order 0, K 54
+turn 48: 82 sentences, gap none, over 0, under 0, order 0, K 54
+turn 49: 67 sentences, gap none, over 0, under 0, order 0, K 54
+turn 50: 82 sentences, gap none, over 0, under 0, order 0, K 54

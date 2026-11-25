@@ -1,0 +1,50 @@
+turn 1: 53 sentences, gap Causal mask at sentence 29, over 4, under 0, order 3, K 14
+turn 2: 45 sentences, gap Generating text at sentence 3, over 3, under 0, order 3, K 14
+turn 3: 37 sentences, gap Generating text at sentence 10, over 3, under 0, order 1, K 14
+turn 4: 49 sentences, gap Dot product at sentence 9, over 5, under 1, order 4, K 14
+turn 5: 45 sentences, gap Unembedding and logits at sentence 38, over 3, under 0, order 0, K 17
+turn 6: 43 sentences, gap Unembedding and logits at sentence 8, over 2, under 0, order 3, K 17
+turn 7: 39 sentences, gap Unembedding and logits at sentence 5, over 2, under 0, order 0, K 17
+turn 8: 43 sentences, gap Softmax at sentence 28, over 3, under 0, order 1, K 17
+turn 9: 37 sentences, gap Softmax at sentence 22, over 0, under 1, order 1, K 17
+turn 10: 43 sentences, gap Training a transformer at sentence 3, over 3, under 0, order 1, K 17
+turn 11: 54 sentences, gap Probability distribution at sentence 6, over 5, under 0, order 3, K 17
+turn 12: 42 sentences, gap Next-token prediction at sentence 1, over 5, under 0, order 1, K 17
+turn 13: 32 sentences, gap Generating text at sentence 2, over 3, under 0, order 0, K 17
+turn 14: 30 sentences, gap Generating text at sentence 2, over 3, under 0, order 1, K 17
+turn 15: 45 sentences, gap Probability distribution at sentence 4, over 1, under 0, order 1, K 17
+turn 16: 41 sentences, gap Softmax at sentence 6, over 2, under 0, order 1, K 17
+turn 17: 37 sentences, gap Softmax at sentence 1, over 2, under 0, order 0, K 17
+turn 18: 35 sentences, gap Random starting values at sentence 17, over 2, under 0, order 0, K 17
+turn 19: 42 sentences, gap Queries, keys and values at sentence 21, over 2, under 0, order 1, K 17
+turn 20: 60 sentences, gap Loss function at sentence 19, over 3, under 0, order 1, K 20
+turn 21: 40 sentences, gap Cross-entropy loss at sentence 8, over 1, under 1, order 2, K 21
+turn 22: 35 sentences, gap Cross-entropy loss at sentence 4, over 5, under 0, order 0, K 21
+turn 23: 40 sentences, gap Cross-entropy loss at sentence 4, over 4, under 0, order 0, K 21
+turn 24: 48 sentences, gap Derivatives at sentence 19, over 3, under 0, order 1, K 21
+turn 25: 45 sentences, gap Cross-entropy loss at sentence 7, over 3, under 0, order 0, K 22
+turn 26: 34 sentences, gap Probability distribution at sentence 11, over 6, under 0, order 0, K 22
+turn 27: 36 sentences, gap Softmax at sentence 3, over 4, under 1, order 0, K 22
+turn 28: 43 sentences, gap Softmax at sentence 27, over 1, under 0, order 1, K 22
+turn 29: 33 sentences, gap Softmax at sentence 24, over 1, under 0, order 0, K 22
+turn 30: 28 sentences, gap Softmax at sentence 24, over 1, under 1, order 0, K 22
+turn 31: 32 sentences, gap Softmax at sentence 11, over 1, under 0, order 0, K 22
+turn 32: 26 sentences, gap Softmax at sentence 16, over 1, under 0, order 0, K 22
+turn 33: 30 sentences, gap Softmax at sentence 1, over 5, under 0, order 0, K 22
+turn 34: 29 sentences, gap Cross-entropy loss at sentence 14, over 2, under 0, order 0, K 22
+turn 35: 55 sentences, gap Cross-entropy loss at sentence 2, over 6, under 0, order 1, K 22
+turn 36: 43 sentences, gap Cross-entropy loss at sentence 6, over 4, under 0, order 0, K 22
+turn 37: 38 sentences, gap Cross-entropy loss at sentence 7, over 4, under 0, order 0, K 22
+turn 38: 27 sentences, gap Cross-entropy loss at sentence 12, over 1, under 0, order 0, K 22
+turn 39: 42 sentences, gap Cross-entropy loss at sentence 5, over 7, under 0, order 0, K 22
+turn 40: 51 sentences, gap Softmax at sentence 21, over 2, under 1, order 0, K 22
+turn 41: 36 sentences, gap Cross-entropy loss at sentence 2, over 4, under 0, order 0, K 22
+turn 42: 43 sentences, gap Softmax at sentence 8, over 4, under 1, order 0, K 22
+turn 43: 23 sentences, gap Cross-entropy loss at sentence 13, over 2, under 0, order 0, K 22
+turn 44: 49 sentences, gap Cross-entropy loss at sentence 4, over 3, under 0, order 1, K 22
+turn 45: 42 sentences, gap Cross-entropy loss at sentence 4, over 4, under 0, order 0, K 22
+turn 46: 48 sentences, gap Training a transformer at sentence 16, over 4, under 0, order 1, K 22
+turn 47: 42 sentences, gap Partial derivatives at sentence 4, over 5, under 0, order 1, K 22
+turn 48: 49 sentences, gap Backpropagation at sentence 6, over 3, under 0, order 0, K 23
+turn 49: 60 sentences, gap Softmax at sentence 16, over 5, under 0, order 1, K 23
+turn 50: 45 sentences, gap Softmax at sentence 3, over 6, under 0, order 0, K 23

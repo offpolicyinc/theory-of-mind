@@ -1,0 +1,50 @@
+turn 1: 39 sentences, gap Next-token prediction at sentence 3, over 0, under 0, order 3, K 10
+turn 2: 45 sentences, gap Unembedding and logits at sentence 6, over 1, under 1, order 3, K 10
+turn 3: 51 sentences, gap Unembedding and logits at sentence 47, over 1, under 0, order 1, K 16
+turn 4: 38 sentences, gap Softmax at sentence 2, over 0, under 2, order 1, K 16
+turn 5: 33 sentences, gap Softmax at sentence 33, over 1, under 1, order 0, K 16
+turn 6: 33 sentences, gap Softmax at sentence 27, over 0, under 1, order 1, K 16
+turn 7: 35 sentences, gap none, over 0, under 0, order 0, K 16
+turn 8: 30 sentences, gap Softmax at sentence 6, over 1, under 0, order 0, K 16
+turn 9: 17 sentences, gap none, over 0, under 0, order 0, K 16
+turn 10: 56 sentences, gap Softmax at sentence 35, over 2, under 0, order 2, K 18
+turn 11: 27 sentences, gap Attention head at sentence 2, over 2, under 0, order 1, K 18
+turn 12: 30 sentences, gap none, over 0, under 0, order 0, K 20
+turn 13: 47 sentences, gap Softmax at sentence 11, over 1, under 0, order 1, K 20
+turn 14: 23 sentences, gap none, over 0, under 0, order 0, K 20
+turn 15: 35 sentences, gap Attention head at sentence 10, over 1, under 0, order 1, K 20
+turn 16: 25 sentences, gap Softmax at sentence 10, over 2, under 1, order 0, K 20
+turn 17: 21 sentences, gap Residual connections at sentence 16, over 1, under 0, order 0, K 20
+turn 18: 37 sentences, gap Residual connections at sentence 2, over 1, under 0, order 0, K 20
+turn 19: 32 sentences, gap Layer norm at sentence 7, over 2, under 0, order 0, K 20
+turn 20: 36 sentences, gap none, over 0, under 1, order 0, K 21
+turn 21: 33 sentences, gap Parameters at sentence 7, over 2, under 1, order 0, K 21
+turn 22: 47 sentences, gap Training loop at sentence 16, over 2, under 0, order 1, K 23
+turn 23: 66 sentences, gap Next-token prediction at sentence 4, over 5, under 0, order 1, K 23
+turn 24: 49 sentences, gap Next-token prediction at sentence 3, over 5, under 0, order 2, K 23
+turn 25: 38 sentences, gap Probability distribution at sentence 1, over 2, under 1, order 1, K 23
+turn 26: 46 sentences, gap Backpropagation at sentence 19, over 3, under 1, order 0, K 23
+turn 27: 46 sentences, gap Derivatives at sentence 4, over 4, under 0, order 5, K 23
+turn 28: 50 sentences, gap Cross-entropy loss at sentence 6, over 4, under 1, order 2, K 23
+turn 29: 37 sentences, gap Cross-entropy loss at sentence 13, over 5, under 0, order 0, K 23
+turn 30: 27 sentences, gap Cross-entropy loss at sentence 7, over 3, under 0, order 0, K 23
+turn 31: 30 sentences, gap Cross-entropy loss at sentence 2, over 4, under 0, order 1, K 23
+turn 32: 30 sentences, gap Cross-entropy loss at sentence 9, over 3, under 0, order 0, K 23
+turn 33: 30 sentences, gap Cross-entropy loss at sentence 9, over 3, under 0, order 0, K 23
+turn 34: 25 sentences, gap Cross-entropy loss at sentence 11, over 1, under 0, order 0, K 23
+turn 35: 27 sentences, gap Cross-entropy loss at sentence 24, over 1, under 0, order 0, K 23
+turn 36: 33 sentences, gap Derivatives at sentence 22, over 3, under 0, order 0, K 23
+turn 37: 39 sentences, gap Derivatives at sentence 1, over 2, under 0, order 1, K 23
+turn 38: 29 sentences, gap Backpropagation at sentence 22, over 2, under 0, order 0, K 24
+turn 39: 46 sentences, gap Cross-entropy loss at sentence 12, over 5, under 0, order 0, K 25
+turn 40: 46 sentences, gap Partial derivatives at sentence 41, over 1, under 0, order 0, K 27
+turn 41: 30 sentences, gap Partial derivatives at sentence 12, over 2, under 0, order 0, K 27
+turn 42: 35 sentences, gap Partial derivatives at sentence 4, over 0, under 0, order 2, K 27
+turn 43: 40 sentences, gap Partial derivatives at sentence 6, over 2, under 1, order 0, K 27
+turn 44: 38 sentences, gap Partial derivatives at sentence 15, over 1, under 0, order 0, K 27
+turn 45: 18 sentences, gap Gradient descent at sentence 13, over 1, under 0, order 0, K 27
+turn 46: 51 sentences, gap Gradient descent at sentence 2, over 5, under 0, order 2, K 27
+turn 47: 54 sentences, gap Gradient descent at sentence 4, over 1, under 0, order 0, K 27
+turn 48: 46 sentences, gap Gradient descent at sentence 28, over 2, under 0, order 1, K 27
+turn 49: 47 sentences, gap Gradient descent at sentence 3, over 4, under 0, order 0, K 27
+turn 50: 38 sentences, gap Training loop at sentence 4, over 4, under 0, order 0, K 27

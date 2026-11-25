@@ -1,0 +1,50 @@
+turn 1: 46 sentences, gap Distance between vectors at sentence 32, over 1, under 0, order 0, K 15
+turn 2: 31 sentences, gap none, over 0, under 0, order 0, K 18
+turn 3: 56 sentences, gap Queries, keys and values at sentence 10, over 0, under 0, order 6, K 18
+turn 4: 51 sentences, gap Queries, keys and values at sentence 15, over 1, under 0, order 1, K 20
+turn 5: 38 sentences, gap Queries, keys and values at sentence 22, over 1, under 0, order 1, K 20
+turn 6: 46 sentences, gap Queries, keys and values at sentence 5, over 1, under 0, order 4, K 20
+turn 7: 39 sentences, gap Queries, keys and values at sentence 11, over 3, under 0, order 1, K 20
+turn 8: 57 sentences, gap Weighted average of vectors at sentence 35, over 1, under 2, order 1, K 21
+turn 9: 52 sentences, gap Residual connections at sentence 40, over 1, under 0, order 0, K 23
+turn 10: 41 sentences, gap Positional embedding at sentence 24, over 2, under 0, order 1, K 23
+turn 11: 53 sentences, gap Residual connections at sentence 4, over 5, under 0, order 1, K 23
+turn 12: 49 sentences, gap Residual connections at sentence 23, over 1, under 0, order 1, K 23
+turn 13: 49 sentences, gap Backpropagation at sentence 29, over 4, under 0, order 0, K 23
+turn 14: 64 sentences, gap Parameters at sentence 28, over 1, under 0, order 2, K 25
+turn 15: 45 sentences, gap Queries, keys and values at sentence 6, over 5, under 0, order 0, K 26
+turn 16: 45 sentences, gap Queries, keys and values at sentence 4, over 2, under 0, order 2, K 26
+turn 17: 50 sentences, gap Features as directions at sentence 26, over 4, under 0, order 1, K 26
+turn 18: 52 sentences, gap Random starting values at sentence 18, over 3, under 0, order 0, K 27
+turn 19: 57 sentences, gap Training loop at sentence 8, over 5, under 0, order 0, K 28
+turn 20: 76 sentences, gap Causal mask at sentence 22, over 4, under 0, order 5, K 28
+turn 21: 58 sentences, gap Causal mask at sentence 21, over 1, under 0, order 1, K 28
+turn 22: 34 sentences, gap Causal mask at sentence 28, over 1, under 0, order 0, K 28
+turn 23: 43 sentences, gap Attention in matrix form at sentence 5, over 2, under 0, order 2, K 28
+turn 24: 38 sentences, gap Attention scores at sentence 5, over 4, under 0, order 1, K 28
+turn 25: 36 sentences, gap Attention scores at sentence 11, over 4, under 0, order 1, K 28
+turn 26: 34 sentences, gap Queries, keys and values at sentence 2, over 3, under 0, order 1, K 28
+turn 27: 33 sentences, gap Queries, keys and values at sentence 7, over 3, under 0, order 0, K 28
+turn 28: 41 sentences, gap Residual connections at sentence 5, over 4, under 0, order 0, K 28
+turn 29: 57 sentences, gap Residual connections at sentence 1, over 1, under 0, order 3, K 28
+turn 30: 53 sentences, gap Attention head at sentence 7, over 3, under 0, order 2, K 28
+turn 31: 51 sentences, gap Attention head at sentence 9, over 4, under 0, order 2, K 28
+turn 32: 43 sentences, gap Attention head at sentence 1, over 3, under 0, order 1, K 28
+turn 33: 58 sentences, gap Multi-head attention at sentence 2, over 4, under 0, order 1, K 28
+turn 34: 53 sentences, gap Backpropagation at sentence 5, over 3, under 0, order 1, K 28
+turn 35: 65 sentences, gap Backpropagation at sentence 9, over 5, under 0, order 1, K 28
+turn 36: 67 sentences, gap Chain rule at sentence 1, over 3, under 1, order 0, K 28
+turn 37: 47 sentences, gap Gradient descent at sentence 47, over 1, under 1, order 0, K 30
+turn 38: 47 sentences, gap none, over 0, under 0, order 0, K 31
+turn 39: 57 sentences, gap Attention head at sentence 18, over 2, under 0, order 1, K 31
+turn 40: 71 sentences, gap Multi-head attention at sentence 6, over 4, under 1, order 3, K 31
+turn 41: 31 sentences, gap Multi-head attention at sentence 16, over 0, under 0, order 1, K 31
+turn 42: 52 sentences, gap Multi-head attention at sentence 8, over 1, under 0, order 2, K 31
+turn 43: 39 sentences, gap Multi-head attention at sentence 1, over 2, under 0, order 1, K 31
+turn 44: 54 sentences, gap none, over 0, under 2, order 0, K 31
+turn 45: 39 sentences, gap Positional embedding at sentence 11, over 9, under 0, order 0, K 31
+turn 46: 52 sentences, gap Positional embedding at sentence 4, over 2, under 0, order 1, K 31
+turn 47: 45 sentences, gap Positional embedding at sentence 27, over 1, under 0, order 0, K 32
+turn 48: 45 sentences, gap Queries, keys and values at sentence 27, over 2, under 0, order 0, K 32
+turn 49: 55 sentences, gap Positional embedding at sentence 2, over 4, under 0, order 1, K 32
+turn 50: 48 sentences, gap Queries, keys and values at sentence 2, over 3, under 0, order 0, K 32

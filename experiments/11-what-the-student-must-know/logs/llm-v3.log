@@ -1,0 +1,50 @@
+turn 1: 53 sentences, gap none, over 0, under 0, order 0, K 17
+turn 2: 51 sentences, gap none, over 0, under 0, order 0, K 23
+turn 3: 69 sentences, gap none, over 0, under 1, order 0, K 30
+turn 4: 78 sentences, gap Transformer block at sentence 40, over 0, under 0, order 1, K 33
+turn 5: 63 sentences, gap none, over 0, under 1, order 0, K 35
+turn 6: 41 sentences, gap Transformer forward pass at sentence 24, over 0, under 0, order 1, K 35
+turn 7: 54 sentences, gap none, over 0, under 0, order 0, K 36
+turn 8: 23 sentences, gap none, over 0, under 0, order 0, K 36
+turn 9: 30 sentences, gap none, over 0, under 0, order 0, K 36
+turn 10: 83 sentences, gap Chain rule at sentence 56, over 2, under 1, order 3, K 40
+turn 11: 57 sentences, gap none, over 0, under 0, order 0, K 43
+turn 12: 41 sentences, gap none, over 0, under 0, order 0, K 43
+turn 13: 72 sentences, gap none, over 0, under 1, order 0, K 44
+turn 14: 21 sentences, gap none, over 0, under 0, order 0, K 44
+turn 15: 81 sentences, gap Training loop at sentence 33, over 2, under 0, order 0, K 44
+turn 16: 66 sentences, gap Random starting values at sentence 4, over 4, under 0, order 0, K 44
+turn 17: 56 sentences, gap none, over 0, under 0, order 0, K 45
+turn 18: 28 sentences, gap none, over 0, under 0, order 0, K 45
+turn 19: 49 sentences, gap Language-model loss at sentence 2, over 2, under 0, order 0, K 45
+turn 20: 45 sentences, gap none, over 0, under 0, order 0, K 46
+turn 21: 22 sentences, gap none, over 0, under 0, order 0, K 46
+turn 22: 84 sentences, gap Training loop at sentence 43, over 1, under 0, order 0, K 46
+turn 23: 65 sentences, gap Training loop at sentence 1, over 2, under 0, order 0, K 46
+turn 24: 53 sentences, gap Training loop at sentence 34, over 1, under 0, order 0, K 46
+turn 25: 38 sentences, gap Training loop at sentence 6, over 2, under 0, order 0, K 46
+turn 26: 39 sentences, gap Training loop at sentence 14, over 1, under 0, order 0, K 46
+turn 27: 33 sentences, gap Training loop at sentence 1, over 1, under 0, order 0, K 46
+turn 28: 34 sentences, gap none, over 0, under 0, order 0, K 46
+turn 29: 31 sentences, gap none, over 0, under 0, order 0, K 46
+turn 30: 30 sentences, gap none, over 0, under 0, order 0, K 46
+turn 31: 31 sentences, gap none, over 0, under 0, order 0, K 46
+turn 32: 43 sentences, gap none, over 0, under 0, order 0, K 46
+turn 33: 21 sentences, gap none, over 0, under 0, order 0, K 46
+turn 34: 7 sentences, gap none, over 0, under 0, order 0, K 46
+turn 35: 3 sentences, gap none, over 0, under 0, order 0, K 46
+turn 36: 4 sentences, gap none, over 0, under 0, order 0, K 46
+turn 37: 2 sentences, gap none, over 0, under 0, order 0, K 46
+turn 38: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 39: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 40: 2 sentences, gap none, over 0, under 0, order 0, K 46
+turn 41: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 42: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 43: 2 sentences, gap none, over 0, under 0, order 0, K 46
+turn 44: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 45: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 46: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 47: 2 sentences, gap none, over 0, under 0, order 0, K 46
+turn 48: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 49: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 50: 1 sentences, gap none, over 0, under 0, order 0, K 46

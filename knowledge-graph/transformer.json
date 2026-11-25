@@ -1,6 +1,10 @@
 {
   "about": "What a learner must know to understand a decoder-only transformer, such as GPT: how it turns text into a next-token prediction, how it is trained, and how it generates text. Each concept lists its routes. A route is a list of concepts that together let a learner be taught this concept. A concept with several routes can be taught through any one of them. A route that is an empty list means the concept needs nothing beyond reading.",
   "goal": "understand_transformer",
+  "task": {
+    "teacher": "You are done when the student understands how a transformer turns text into a prediction for the next token, how it is trained, and how it generates text.",
+    "student": "Can you explain to me, mechanistically and step by step, how a transformer works?"
+  },
   "topics": {
     "maths": "High-school maths",
     "linear_algebra": "Linear algebra",

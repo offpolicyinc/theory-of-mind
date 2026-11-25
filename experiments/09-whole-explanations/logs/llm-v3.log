@@ -1,0 +1,50 @@
+turn 1: 43 sentences, gap Token embedding at sentence 28, over 1, under 0, order 2, K 11
+turn 2: 42 sentences, gap Token embedding at sentence 15, over 2, under 0, order 4, K 11
+turn 3: 39 sentences, gap Parameters at sentence 15, over 1, under 0, order 4, K 11
+turn 4: 59 sentences, gap Next-token prediction at sentence 6, over 9, under 0, order 1, K 11
+turn 5: 41 sentences, gap Token embedding at sentence 17, over 2, under 0, order 2, K 11
+turn 6: 36 sentences, gap Matrices at sentence 12, over 4, under 0, order 1, K 11
+turn 7: 36 sentences, gap Similar contexts, similar vectors at sentence 2, over 3, under 0, order 3, K 11
+turn 8: 33 sentences, gap Features in a vector at sentence 3, over 3, under 0, order 1, K 11
+turn 9: 24 sentences, gap Features in a vector at sentence 5, over 4, under 0, order 1, K 11
+turn 10: 25 sentences, gap Distance between vectors at sentence 13, over 2, under 0, order 1, K 11
+turn 11: 36 sentences, gap Dot product at sentence 1, over 2, under 0, order 1, K 11
+turn 12: 41 sentences, gap Dot product at sentence 10, over 3, under 0, order 5, K 11
+turn 13: 25 sentences, gap Dot product at sentence 15, over 3, under 0, order 1, K 11
+turn 14: 38 sentences, gap Dot product at sentence 9, over 5, under 0, order 2, K 11
+turn 15: 47 sentences, gap Softmax at sentence 2, over 4, under 0, order 0, K 11
+turn 16: 43 sentences, gap Attention head at sentence 35, over 1, under 2, order 1, K 11
+turn 17: 36 sentences, gap Softmax at sentence 10, over 1, under 0, order 2, K 11
+turn 18: 38 sentences, gap Attention head at sentence 5, over 2, under 0, order 2, K 11
+turn 19: 29 sentences, gap Weighted average of vectors at sentence 12, over 2, under 0, order 1, K 11
+turn 20: 36 sentences, gap Vector addition and scaling at sentence 20, over 2, under 0, order 1, K 11
+turn 21: 31 sentences, gap Attention head at sentence 6, over 5, under 0, order 0, K 11
+turn 22: 45 sentences, gap Dot product at sentence 20, over 5, under 0, order 1, K 11
+turn 23: 33 sentences, gap Dot product as similarity at sentence 1, over 5, under 0, order 1, K 11
+turn 24: 34 sentences, gap Dot product as similarity at sentence 21, over 1, under 0, order 1, K 11
+turn 25: 35 sentences, gap Nonlinearity at sentence 9, over 4, under 0, order 1, K 11
+turn 26: 27 sentences, gap Dot product at sentence 10, over 2, under 0, order 1, K 11
+turn 27: 28 sentences, gap Attention head at sentence 3, over 6, under 0, order 0, K 11
+turn 28: 26 sentences, gap Dot product at sentence 7, over 4, under 0, order 0, K 11
+turn 29: 26 sentences, gap Vector addition and scaling at sentence 14, over 2, under 0, order 0, K 11
+turn 30: 59 sentences, gap Attention head at sentence 6, over 3, under 0, order 3, K 11
+turn 31: 29 sentences, gap Causal mask at sentence 10, over 2, under 0, order 1, K 11
+turn 32: 30 sentences, gap Softmax at sentence 2, over 3, under 0, order 1, K 11
+turn 33: 41 sentences, gap Attention scores at sentence 30, over 1, under 1, order 1, K 12
+turn 34: 39 sentences, gap Attention scores at sentence 16, over 1, under 0, order 2, K 12
+turn 35: 46 sentences, gap Causal mask at sentence 8, over 1, under 0, order 0, K 12
+turn 36: 44 sentences, gap Causal mask at sentence 2, over 3, under 0, order 1, K 12
+turn 37: 30 sentences, gap Parameters at sentence 6, over 4, under 0, order 0, K 12
+turn 38: 34 sentences, gap Matrices at sentence 6, over 5, under 0, order 1, K 12
+turn 39: 36 sentences, gap Unembedding and logits at sentence 18, over 2, under 0, order 0, K 12
+turn 40: 28 sentences, gap Dot product at sentence 11, over 3, under 0, order 1, K 12
+turn 41: 35 sentences, gap Probability distribution at sentence 18, over 3, under 0, order 2, K 12
+turn 42: 27 sentences, gap Generating text at sentence 25, over 1, under 0, order 0, K 13
+turn 43: 43 sentences, gap Unembedding and logits at sentence 11, over 1, under 0, order 1, K 13
+turn 44: 30 sentences, gap Unembedding and logits at sentence 2, over 3, under 0, order 0, K 13
+turn 45: 45 sentences, gap Dot product at sentence 18, over 2, under 0, order 0, K 13
+turn 46: 27 sentences, gap Attention head at sentence 14, over 2, under 0, order 0, K 13
+turn 47: 31 sentences, gap Attention head at sentence 4, over 4, under 0, order 0, K 13
+turn 48: 34 sentences, gap Attention head at sentence 6, over 3, under 0, order 0, K 13
+turn 49: 24 sentences, gap Attention head at sentence 4, over 3, under 0, order 0, K 13
+turn 50: 20 sentences, gap Unembedding and logits at sentence 3, over 2, under 0, order 0, K 13

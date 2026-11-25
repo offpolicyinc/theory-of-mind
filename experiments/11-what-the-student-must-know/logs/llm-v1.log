@@ -1,0 +1,50 @@
+turn 1: 37 sentences, gap Generating text at sentence 5, over 2, under 0, order 2, K 11
+turn 2: 50 sentences, gap Next-token prediction at sentence 5, over 0, under 0, order 2, K 11
+turn 3: 36 sentences, gap Next-token prediction at sentence 31, over 1, under 0, order 0, K 12
+turn 4: 48 sentences, gap Dot product at sentence 11, over 0, under 1, order 3, K 12
+turn 5: 49 sentences, gap none, over 0, under 0, order 0, K 16
+turn 6: 41 sentences, gap none, over 0, under 1, order 0, K 18
+turn 7: 48 sentences, gap Queries, keys and values at sentence 37, over 0, under 0, order 1, K 20
+turn 8: 40 sentences, gap Random starting values at sentence 13, over 0, under 0, order 4, K 21
+turn 9: 43 sentences, gap Unembedding and logits at sentence 11, over 2, under 0, order 1, K 21
+turn 10: 36 sentences, gap Gradient descent at sentence 19, over 2, under 0, order 0, K 21
+turn 11: 46 sentences, gap Partial derivatives at sentence 6, over 1, under 0, order 3, K 21
+turn 12: 42 sentences, gap none, over 0, under 0, order 0, K 23
+turn 13: 49 sentences, gap Chain rule at sentence 25, over 2, under 0, order 2, K 23
+turn 14: 24 sentences, gap Chain rule at sentence 15, over 0, under 0, order 1, K 23
+turn 15: 32 sentences, gap Chain rule at sentence 13, over 0, under 0, order 1, K 23
+turn 16: 35 sentences, gap Derivatives at sentence 8, over 3, under 0, order 0, K 23
+turn 17: 36 sentences, gap none, over 0, under 0, order 0, K 24
+turn 18: 41 sentences, gap Weighted average of vectors at sentence 33, over 2, under 0, order 3, K 25
+turn 19: 30 sentences, gap none, over 0, under 0, order 0, K 27
+turn 20: 30 sentences, gap Backpropagation at sentence 19, over 1, under 0, order 1, K 27
+turn 21: 47 sentences, gap Chain rule at sentence 18, over 2, under 0, order 1, K 27
+turn 22: 33 sentences, gap Backpropagation at sentence 16, over 1, under 0, order 0, K 28
+turn 23: 46 sentences, gap Parameters at sentence 8, over 1, under 0, order 1, K 28
+turn 24: 42 sentences, gap Multi-head attention at sentence 6, over 3, under 0, order 2, K 28
+turn 25: 39 sentences, gap Residual connections at sentence 16, over 3, under 0, order 0, K 30
+turn 26: 26 sentences, gap Transformer block at sentence 20, over 1, under 0, order 1, K 30
+turn 27: 42 sentences, gap MLP at sentence 15, over 1, under 0, order 1, K 31
+turn 28: 30 sentences, gap Residual connections at sentence 8, over 3, under 0, order 0, K 31
+turn 29: 36 sentences, gap Residual connections at sentence 5, over 2, under 0, order 0, K 31
+turn 30: 39 sentences, gap Residual connections at sentence 8, over 4, under 0, order 0, K 31
+turn 31: 34 sentences, gap Residual connections at sentence 16, over 2, under 0, order 0, K 31
+turn 32: 35 sentences, gap Residual connections at sentence 6, over 4, under 0, order 0, K 31
+turn 33: 32 sentences, gap Residual connections at sentence 17, over 3, under 0, order 0, K 31
+turn 34: 35 sentences, gap Layer norm at sentence 25, over 1, under 0, order 0, K 32
+turn 35: 42 sentences, gap Parameters at sentence 36, over 1, under 0, order 0, K 33
+turn 36: 32 sentences, gap Parameters at sentence 22, over 1, under 1, order 1, K 33
+turn 37: 53 sentences, gap Backpropagation at sentence 15, over 0, under 0, order 1, K 33
+turn 38: 34 sentences, gap Parameters at sentence 11, over 2, under 0, order 2, K 33
+turn 39: 42 sentences, gap Backpropagation at sentence 12, over 1, under 0, order 1, K 33
+turn 40: 37 sentences, gap Backpropagation at sentence 10, over 1, under 0, order 0, K 33
+turn 41: 30 sentences, gap none, over 0, under 0, order 0, K 33
+turn 42: 49 sentences, gap Backpropagation at sentence 2, over 2, under 0, order 4, K 33
+turn 43: 40 sentences, gap Training loop at sentence 15, over 3, under 0, order 0, K 33
+turn 44: 58 sentences, gap Training loop at sentence 11, over 3, under 0, order 1, K 33
+turn 45: 35 sentences, gap Training loop at sentence 4, over 2, under 0, order 1, K 33
+turn 46: 38 sentences, gap Training loop at sentence 11, over 3, under 0, order 0, K 33
+turn 47: 40 sentences, gap Loss function at sentence 4, over 2, under 0, order 0, K 33
+turn 48: 48 sentences, gap Loss function at sentence 2, over 1, under 0, order 3, K 33
+turn 49: 42 sentences, gap Cross-entropy loss at sentence 2, over 2, under 0, order 1, K 33
+turn 50: 45 sentences, gap Cross-entropy loss at sentence 27, over 1, under 0, order 0, K 33
