@@ -1,0 +1,30 @@
+turn 1: 40 sentences, gap Token embedding at sentence 15, over 1, under 0, order 4, K 14
+turn 2: 57 sentences, gap Positional embedding at sentence 37, over 1, under 0, order 0, K 18
+turn 3: 47 sentences, gap Positional embedding at sentence 42, over 0, under 0, order 1, K 18
+turn 4: 56 sentences, gap Positional embedding at sentence 33, over 1, under 0, order 0, K 19
+turn 5: 42 sentences, gap Random starting values at sentence 40, over 1, under 0, order 0, K 20
+turn 6: 49 sentences, gap Random starting values at sentence 34, over 0, under 0, order 1, K 20
+turn 7: 89 sentences, gap none, over 0, under 0, order 0, K 26
+turn 8: 61 sentences, gap none, over 0, under 1, order 0, K 30
+turn 9: 84 sentences, gap Training loop at sentence 71, over 0, under 0, order 2, K 32
+turn 10: 60 sentences, gap Training loop at sentence 52, over 1, under 0, order 0, K 34
+turn 11: 79 sentences, gap none, over 0, under 0, order 0, K 36
+turn 12: 77 sentences, gap Residual connections at sentence 42, over 1, under 0, order 0, K 37
+turn 13: 48 sentences, gap none, over 0, under 0, order 0, K 38
+turn 14: 92 sentences, gap Attention head at sentence 86, over 0, under 0, order 1, K 43
+turn 15: 66 sentences, gap none, over 0, under 0, order 0, K 44
+turn 16: 95 sentences, gap Multi-head attention at sentence 22, over 0, under 0, order 3, K 44
+turn 17: 64 sentences, gap none, over 0, under 0, order 0, K 46
+turn 18: 86 sentences, gap Transformer forward pass at sentence 14, over 1, under 1, order 1, K 46
+turn 19: 61 sentences, gap Nonlinearity at sentence 33, over 1, under 0, order 1, K 46
+turn 20: 49 sentences, gap MLP at sentence 6, over 2, under 0, order 0, K 46
+turn 21: 55 sentences, gap MLP at sentence 9, over 1, under 0, order 1, K 46
+turn 22: 57 sentences, gap MLP at sentence 51, over 1, under 0, order 0, K 47
+turn 23: 58 sentences, gap Matrix multiplication at sentence 29, over 1, under 0, order 0, K 47
+turn 24: 55 sentences, gap none, over 0, under 0, order 0, K 48
+turn 25: 65 sentences, gap MLP at sentence 13, over 2, under 1, order 1, K 48
+turn 26: 42 sentences, gap none, over 0, under 0, order 0, K 49
+turn 27: 32 sentences, gap none, over 0, under 0, order 0, K 50
+turn 28: 61 sentences, gap Transformer forward pass at sentence 8, over 1, under 0, order 0, K 51
+turn 29: 56 sentences, gap Transformer forward pass at sentence 20, over 0, under 0, order 1, K 51
+turn 30: 80 sentences, gap Transformer block at sentence 17, over 2, under 0, order 2, K 51

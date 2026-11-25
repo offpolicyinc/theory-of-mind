@@ -1,0 +1,30 @@
+turn 1: 31 sentences, gap none, over 0, under 0, order 0, K 11
+turn 2: 71 sentences, gap none, over 0, under 0, order 0, K 17
+turn 3: 76 sentences, gap none, over 0, under 0, order 0, K 25
+turn 4: 124 sentences, gap none, over 0, under 0, order 0, K 35
+turn 5: 118 sentences, gap Similar contexts, similar vectors at sentence 74, over 0, under 2, order 1, K 41
+turn 6: 62 sentences, gap Positional embedding at sentence 8, over 1, under 0, order 1, K 41
+turn 7: 51 sentences, gap Distance between vectors at sentence 3, over 2, under 0, order 0, K 41
+turn 8: 61 sentences, gap none, over 0, under 0, order 0, K 42
+turn 9: 117 sentences, gap Positional embedding at sentence 8, over 2, under 0, order 2, K 42
+turn 10: 70 sentences, gap none, over 0, under 0, order 0, K 43
+turn 11: 133 sentences, gap Causal mask at sentence 13, over 2, under 1, order 7, K 43
+turn 12: 65 sentences, gap Causal mask at sentence 46, over 1, under 0, order 1, K 43
+turn 13: 109 sentences, gap Transformer forward pass at sentence 17, over 2, under 0, order 3, K 44
+turn 14: 70 sentences, gap Causal mask at sentence 10, over 2, under 0, order 1, K 44
+turn 15: 49 sentences, gap Unembedding and logits at sentence 16, over 1, under 0, order 1, K 44
+turn 16: 61 sentences, gap Causal mask at sentence 52, over 1, under 0, order 0, K 45
+turn 17: 58 sentences, gap Transformer forward pass at sentence 23, over 1, under 0, order 1, K 45
+turn 18: 70 sentences, gap Causal mask at sentence 5, over 1, under 0, order 1, K 45
+turn 19: 47 sentences, gap Causal mask at sentence 37, over 0, under 0, order 1, K 45
+turn 20: 78 sentences, gap Queries, keys and values at sentence 22, over 2, under 0, order 1, K 45
+turn 21: 72 sentences, gap Attention scores at sentence 2, over 2, under 0, order 1, K 45
+turn 22: 47 sentences, gap Queries, keys and values at sentence 18, over 2, under 0, order 1, K 45
+turn 23: 57 sentences, gap Attention scores at sentence 47, over 1, under 0, order 0, K 46
+turn 24: 47 sentences, gap Causal mask at sentence 28, over 1, under 0, order 1, K 46
+turn 25: 50 sentences, gap Attention scores at sentence 4, over 1, under 0, order 1, K 46
+turn 26: 38 sentences, gap none, over 0, under 0, order 0, K 47
+turn 27: 109 sentences, gap Residual connections at sentence 31, over 0, under 0, order 6, K 48
+turn 28: 71 sentences, gap Attention head at sentence 3, over 2, under 0, order 1, K 48
+turn 29: 77 sentences, gap Causal mask at sentence 41, over 1, under 0, order 1, K 48
+turn 30: 59 sentences, gap Causal mask at sentence 43, over 1, under 0, order 1, K 48

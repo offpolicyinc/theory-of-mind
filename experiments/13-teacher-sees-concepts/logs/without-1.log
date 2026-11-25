@@ -1,0 +1,30 @@
+turn 1: 34 sentences, gap Token embedding at sentence 16, over 0, under 0, order 3, K 12
+turn 2: 57 sentences, gap none, over 0, under 0, order 0, K 19
+turn 3: 61 sentences, gap Weighted average of vectors at sentence 48, over 1, under 0, order 3, K 24
+turn 4: 44 sentences, gap Residual connections at sentence 35, over 0, under 0, order 1, K 26
+turn 5: 45 sentences, gap Attention head at sentence 2, over 0, under 0, order 2, K 26
+turn 6: 55 sentences, gap none, over 0, under 1, order 0, K 27
+turn 7: 58 sentences, gap Multi-head attention at sentence 49, over 0, under 0, order 1, K 28
+turn 8: 41 sentences, gap Residual connections at sentence 16, over 0, under 0, order 1, K 28
+turn 9: 47 sentences, gap Residual connections at sentence 33, over 1, under 0, order 0, K 28
+turn 10: 71 sentences, gap none, over 0, under 0, order 0, K 30
+turn 11: 88 sentences, gap Transformer block at sentence 49, over 0, under 0, order 2, K 32
+turn 12: 53 sentences, gap none, over 0, under 1, order 0, K 33
+turn 13: 89 sentences, gap Next-token prediction at sentence 15, over 2, under 0, order 8, K 33
+turn 14: 57 sentences, gap Causal mask at sentence 26, over 2, under 0, order 0, K 34
+turn 15: 56 sentences, gap none, over 0, under 0, order 0, K 35
+turn 16: 91 sentences, gap Transformer forward pass at sentence 8, over 1, under 0, order 0, K 35
+turn 17: 51 sentences, gap Positional embedding at sentence 16, over 2, under 0, order 1, K 35
+turn 18: 55 sentences, gap none, over 0, under 0, order 0, K 36
+turn 19: 45 sentences, gap none, over 0, under 0, order 0, K 36
+turn 20: 115 sentences, gap Cross-entropy loss at sentence 47, over 1, under 0, order 5, K 37
+turn 21: 63 sentences, gap Cross-entropy loss at sentence 5, over 2, under 0, order 1, K 38
+turn 22: 68 sentences, gap Language-model loss at sentence 57, over 2, under 0, order 0, K 39
+turn 23: 47 sentences, gap Backpropagation at sentence 29, over 2, under 0, order 0, K 40
+turn 24: 65 sentences, gap Backpropagation at sentence 29, over 1, under 0, order 1, K 42
+turn 25: 64 sentences, gap Gradient descent at sentence 41, over 2, under 1, order 0, K 42
+turn 26: 92 sentences, gap Backpropagation at sentence 19, over 2, under 0, order 3, K 42
+turn 27: 83 sentences, gap Gradient at sentence 35, over 3, under 1, order 1, K 42
+turn 28: 54 sentences, gap Backpropagation at sentence 35, over 2, under 0, order 0, K 43
+turn 29: 55 sentences, gap none, over 0, under 1, order 0, K 44
+turn 30: 84 sentences, gap Transformer forward pass at sentence 10, over 4, under 0, order 1, K 44

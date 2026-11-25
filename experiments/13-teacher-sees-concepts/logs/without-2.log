@@ -1,0 +1,21 @@
+turn 1: 60 sentences, gap Token embedding at sentence 15, over 1, under 0, order 10, K 13
+turn 2: 58 sentences, gap none, over 0, under 0, order 0, K 19
+turn 3: 72 sentences, gap Weighted average of vectors at sentence 59, over 1, under 1, order 2, K 24
+turn 4: 38 sentences, gap none, over 0, under 0, order 0, K 27
+turn 5: 98 sentences, gap Training a transformer at sentence 72, over 0, under 0, order 2, K 34
+turn 6: 77 sentences, gap Attention head at sentence 18, over 2, under 0, order 0, K 34
+turn 7: 56 sentences, gap none, over 0, under 0, order 0, K 38
+turn 8: 40 sentences, gap Transformer forward pass at sentence 18, over 0, under 0, order 1, K 39
+turn 9: 46 sentences, gap none, over 0, under 0, order 0, K 40
+turn 10: 37 sentences, gap none, over 0, under 0, order 0, K 40
+turn 11: 71 sentences, gap Training a transformer at sentence 47, over 0, under 1, order 1, K 41
+turn 12: 79 sentences, gap none, over 0, under 1, order 0, K 45
+turn 13: 47 sentences, gap none, over 0, under 0, order 0, K 45
+turn 14: 47 sentences, gap none, over 0, under 0, order 0, K 45
+turn 15: 13 sentences, gap none, over 0, under 0, order 0, K 45
+turn 16: 35 sentences, gap none, over 0, under 0, order 0, K 46
+turn 17: 41 sentences, gap none, over 0, under 0, order 0, K 46
+turn 18: 10 sentences, gap none, over 0, under 0, order 0, K 46
+turn 19: 17 sentences, gap none, over 0, under 0, order 0, K 46
+turn 20: 35 sentences, gap none, over 0, under 0, order 0, K 47
+goal reached
