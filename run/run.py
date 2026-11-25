@@ -2,16 +2,17 @@
 
 Each turn the teacher writes a message, the tagger (an LLM) tags which graph concepts each sentence explains or uses,
 the scorer (a program) finds the errors and the first gap, K grows by what was taught before the gap, and the learner
-replies (a program from templates, or an LLM told where it got lost). The run ends when the goal concept joins K, or
-after the turn limit. The graph's task says what the teacher must teach and what the student asks. The persona says
-which concepts the student knows, and nothing about who the student is, so the teacher starts with no prior about the
-student.
+replies (a program from templates, or an LLM told where it got lost). The learner says where it stopped reading and
+names the concepts it lacked there. The run ends when the goal concept joins K, or after the turn limit. The graph's
+task says what the teacher must teach and what the student asks. The persona says which concepts the student knows,
+and nothing about who the student is, so the teacher starts with no prior about the student. The tagger sees each
+concept's description; the learner sees only names.
 
 The run's folder gets turns.jsonl: a header line with the settings, the git commit, the graph and the system prompts,
 then one line per turn with every agent's exact input and output.
 
 Run: uv run python run.py ../experiments/<NN-experiment>/<run> --persona <name> [--learner program|llm]
-     [--vagueness 1|2|3] [--turns 30] [--teacher-sees-concepts]
+     [--turns 30] [--teacher-sees-concepts]
 """
 
 import argparse
@@ -124,13 +125,13 @@ def commit() -> str:
 
 
 def program_reply(s, sents: list[str], done: bool, pictures: list[str]) -> str:
-    """Return the program learner's templated reply: where it stopped, and the concepts it lacked there."""
+    """Return the program learner's templated reply: where it stopped reading, and the concepts it lacked there."""
     if done:
         return "That makes sense now. I think I understand how a transformer works. Thanks!"
     parts = []
     if s.gap:
         parts.append(
-            f'I followed you until this sentence: "{sents[s.gap["sentence"] - 1]}". '
+            f'I stopped reading at this sentence and did not read the rest: "{sents[s.gap["sentence"] - 1]}". '
             f"I don't understand {' and '.join(name(c) for c in s.gap['missing'])}."
         )
     elif sents:
@@ -142,7 +143,7 @@ def program_reply(s, sents: list[str], done: bool, pictures: list[str]) -> str:
 
 def learner_note(s, sents: list[str], known: set[str], done: bool, pictures: list[str]) -> str:
     """Return the LLM learner's input: what it knows, the teacher's message cut at the first gap, and a private note."""
-    knows = "You know:\n" + "\n".join(f"- {name(c)}: {GRAPH['concepts'][c]['about']}" for c in sorted(known))
+    knows = "You know:\n" + "\n".join(f"- {name(c)}" for c in sorted(known))
     shown = sents[: s.gap["sentence"]] if s.gap else sents
     message = "The teacher's message, up to where you stopped reading:\n" + "\n".join(shown)
     lines = ["Note (private):"]
@@ -150,13 +151,10 @@ def learner_note(s, sents: list[str], known: set[str], done: bool, pictures: lis
         lines.append("You now understand how a transformer works. Say so and thank the teacher.")
     elif s.gap:
         i = s.gap["sentence"]
-        lacked = " and ".join(name(c) for c in s.gap["missing"])
-        why = (
-            f"The teacher explained {name(s.gap['concept'])} with {lacked}, which you do not know."
-            if s.gap["does"] == "explains"
-            else f"The teacher used {lacked} without explaining it."
+        lines.append(
+            f'You stopped reading at sentence {i}: "{sents[i - 1]}". You did not read the rest of the message.'
         )
-        lines.append(f'You got lost at sentence {i}: "{sents[i - 1]}". {why}')
+        lines.append(f"You do not know {' and '.join(name(c) for c in s.gap['missing'])}.")
     else:
         lines.append("You read the whole message.")
     for c in pictures:
@@ -169,7 +167,6 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("out", type=Path, help="the run's folder, inside an experiment's folder")
     ap.add_argument("--learner", choices=["program", "llm"], default="program")
-    ap.add_argument("--vagueness", type=int, choices=[1, 2, 3], default=1)
     ap.add_argument("--turns", type=int, default=30)
     ap.add_argument("--persona", required=True, help="the persona file's name, without .json")
     ap.add_argument("--teacher-model", default="claude-opus-5-5")
@@ -185,7 +182,7 @@ def main() -> None:
         names = "\n".join(f"- {name(c)}" for c in IDS if c != GRAPH["goal"])
         teacher_system += prompts.TEACHER_CONCEPTS.replace("{names}", names)
     opening = GRAPH["task"]["student"]
-    learner_system = prompts.LEARNER.replace("{vagueness}", prompts.VAGUENESS[a.vagueness])
+    learner_system = prompts.LEARNER
     out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     known = set(persona["known"])

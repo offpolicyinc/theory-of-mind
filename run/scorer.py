@@ -72,7 +72,7 @@ def score(known: set[str], tags: list[dict]) -> Score:
     """Return the Score of one message, given K before the message and the tagger's tags in reading order.
 
     Only tags that explain or use a concept from the graph are scored. The answers say, for each concept the teacher
-    asked about, whether it is in K after this message.
+    asked about before the first gap, whether it is in K after this message.
     """
     s = Score()
     taught: set[str] = set()
@@ -101,5 +101,10 @@ def score(known: set[str], tags: list[dict]) -> Score:
             if s.gap is None:
                 s.gap = {**m, "missing": [c]}
     after = known | set(s.learned)
-    s.answers = {m["concept"]: m["concept"] in after for m in tags if m["does"] == "asks" and m["concept"] != "none"}
+    end = s.gap["sentence"] if s.gap else float("inf")
+    s.answers = {
+        m["concept"]: m["concept"] in after
+        for m in tags
+        if m["does"] == "asks" and m["concept"] != "none" and m["sentence"] <= end
+    }
     return s

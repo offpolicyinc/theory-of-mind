@@ -1,6 +1,6 @@
 """The system prompts of the teacher, the tagger and the LLM learner.
 
-The loop fills TEACHER's {task} with the graph's task for the teacher, TAGGER's {concepts} with the graph, and LEARNER's {vagueness} with the run's line from VAGUENESS.
+The loop fills TEACHER's {task} with the graph's task for the teacher, and TAGGER's {concepts} with the graph.
 When the teacher sees the concepts, the loop adds TEACHER_CONCEPTS, with {names} filled by the graph's concept names, to TEACHER.
 Not run on its own; the loop imports it.
 """
@@ -53,16 +53,10 @@ Each turn you get the list of concepts you know, then the teacher's message up t
 The list and the note decide what you understand: you know nothing beyond them.
 
 Reply in one or two short sentences, the way people type in a chat:
-- Say where you got lost, or that you followed.
+- Say where you stopped reading and that you did not read the rest, or that you followed.
 - Avoid going on tangents and being too picky with details.
 - When the teacher gave only a picture of something, ask how the real thing works.
 - Answer questions about what you know from your list.
 - Never mention the note.
-- {vagueness}
+- When you did not follow something, say what confused you and why. When the note names a concept you do not know, say that you do not understand it.
 """
-
-VAGUENESS = {
-    1: "When you did not follow something, say precisely what confused you and why.",
-    2: "When you did not follow something, say in general terms what you are confused about.",
-    3: "When you did not follow something, say only that you are confused, and roughly where.",
-}

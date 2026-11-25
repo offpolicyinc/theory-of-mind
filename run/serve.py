@@ -45,10 +45,15 @@ def graph_of(header: dict) -> dict:
 
 
 def label(folder: Path) -> str:
-    """Return a run's name for people, such as "LLM learner, vagueness 1", read from its settings."""
+    """Return a run's name for people, such as "LLM learner", read from its settings.
+
+    Runs made before the vagueness levels were removed also name their level.
+    """
     with open(folder / "turns.jsonl") as f:
         settings = json.loads(f.readline())["header"]["settings"]
-    return f"LLM learner, vagueness {settings['vagueness']}" if settings["learner"] == "llm" else "Program learner"
+    if settings["learner"] != "llm":
+        return "Program learner"
+    return f"LLM learner, vagueness {settings['vagueness']}" if "vagueness" in settings else "LLM learner"
 
 
 def experiments() -> list[Path]:

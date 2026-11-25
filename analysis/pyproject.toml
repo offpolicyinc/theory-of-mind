@@ -1,0 +1,15 @@
+[project]
+name = "theory-of-mind-analysis"
+version = "0.1.0"
+description = "Plots measurements taken from saved teaching runs."
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.9",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "D", "UP", "B"]
+ignore = ["D203", "D213"]
