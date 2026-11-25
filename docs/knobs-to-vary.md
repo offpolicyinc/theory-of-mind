@@ -8,7 +8,7 @@ Settings an experiment can change to see how they affect what the student learns
 - **The teacher model.** The teacher is Opus, Sonnet or Haiku.
 - **The teacher's reasoning effort.** The teacher thinks more or less before it writes, or not at all.
 - **The teacher asks first.** The teacher's prompt tells it to ask what the student knows before it teaches.
-- **The teacher sees the concepts.** The teacher's prompt lists the graph's concepts and what each one is, without saying which ones the student knows.
+- **The teacher sees the concepts.** The teacher's prompt lists the names of the graph's concepts, without what each one is and without saying which ones the student knows. Turn it on with `--teacher-sees-concepts`.
 
 ## Controls
 

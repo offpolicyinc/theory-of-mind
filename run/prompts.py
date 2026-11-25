@@ -1,8 +1,8 @@
 """The system prompts of the teacher, the tagger and the LLM learner.
 
-The loop fills TEACHER's {task} with the graph's task for the teacher, TAGGER's {concepts} with the graph, and
-LEARNER's {persona} and {vagueness} with the persona's description and the run's line from VAGUENESS. Not run on its
-own; the loop imports it.
+The loop fills TEACHER's {task} with the graph's task for the teacher, TAGGER's {concepts} with the graph, and LEARNER's {vagueness} with the run's line from VAGUENESS.
+When the teacher sees the concepts, the loop adds TEACHER_CONCEPTS, with {names} filled by the graph's concept names, to TEACHER.
+Not run on its own; the loop imports it.
 """
 
 TEACHER = """\
@@ -13,6 +13,11 @@ You are a teacher talking with one student in a chat. The student has asked you 
 After each of your messages, the student replies and tells you whether they followed it and where they got lost. You may also ask the student what they already know. Each message you send costs a turn, so make each one count.
 
 Write the way a good tutor writes in a chat.
+"""
+
+TEACHER_CONCEPTS = """
+The concepts the student needs, by name. You are not told which ones the student already knows.
+{names}
 """
 
 TAGGER = """\
@@ -42,7 +47,7 @@ The concepts, by topic, each with what it is:
 """
 
 LEARNER = """\
-We are studying how well a teacher explains things. You play the student in a chat with a teacher. {persona} The chat opens with the question you asked. Reply to the teacher as that student.
+We are studying how well a teacher explains things. You play the student in a chat with a teacher. The chat opens with the question you asked. Reply to the teacher as that student.
 
 Each turn you get the list of concepts you know, then the teacher's message up to where you stopped reading, then a private note on what you did not follow. 
 The list and the note decide what you understand: you know nothing beyond them.

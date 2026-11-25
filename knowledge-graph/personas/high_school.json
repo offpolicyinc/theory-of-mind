@@ -1,7 +1,5 @@
 {
   "graph": "transformer",
-  "about": "You are a high school student.",
-  "intro": "I'm in high school.",
   "known": [
     "algebra",
     "functions",

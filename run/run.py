@@ -3,14 +3,15 @@
 Each turn the teacher writes a message, the tagger (an LLM) tags which graph concepts each sentence explains or uses,
 the scorer (a program) finds the errors and the first gap, K grows by what was taught before the gap, and the learner
 replies (a program from templates, or an LLM told where it got lost). The run ends when the goal concept joins K, or
-after the turn limit. The graph's task says what the teacher must teach and what the student asks. The persona says who
-the student is, how they introduce themselves, and which concepts they know.
+after the turn limit. The graph's task says what the teacher must teach and what the student asks. The persona says
+which concepts the student knows, and nothing about who the student is, so the teacher starts with no prior about the
+student.
 
 The run's folder gets turns.jsonl: a header line with the settings, the git commit, the graph and the system prompts,
 then one line per turn with every agent's exact input and output.
 
 Run: uv run python run.py ../experiments/<NN-experiment>/<run> --persona <name> [--learner program|llm]
-     [--vagueness 1|2|3] [--turns 50]
+     [--vagueness 1|2|3] [--turns 30] [--teacher-sees-concepts]
 """
 
 import argparse
@@ -169,19 +170,22 @@ def main() -> None:
     ap.add_argument("out", type=Path, help="the run's folder, inside an experiment's folder")
     ap.add_argument("--learner", choices=["program", "llm"], default="program")
     ap.add_argument("--vagueness", type=int, choices=[1, 2, 3], default=1)
-    ap.add_argument("--turns", type=int, default=50)
+    ap.add_argument("--turns", type=int, default=30)
     ap.add_argument("--persona", required=True, help="the persona file's name, without .json")
     ap.add_argument("--teacher-model", default="claude-opus-5-5")
     ap.add_argument("--model", default="claude-opus-5-5", help="model for the tagger and the LLM learner")
+    ap.add_argument("--teacher-sees-concepts", action="store_true", help="list the concept names to the teacher")
     a = ap.parse_args()
 
     persona = json.loads((PERSONAS / f"{a.persona}.json").read_text())
     if persona["graph"] != GRAPH_FILE.stem:
         raise SystemExit(f"persona {a.persona} is for the graph {persona['graph']}, not {GRAPH_FILE.stem}")
     teacher_system = prompts.TEACHER.replace("{task}", GRAPH["task"]["teacher"])
-    opening = f'{persona["intro"]} {GRAPH["task"]["student"]}'
-    learner_system = prompts.LEARNER.replace("{persona}", persona["about"])
-    learner_system = learner_system.replace("{vagueness}", prompts.VAGUENESS[a.vagueness])
+    if a.teacher_sees_concepts:
+        names = "\n".join(f"- {name(c)}" for c in IDS if c != GRAPH["goal"])
+        teacher_system += prompts.TEACHER_CONCEPTS.replace("{names}", names)
+    opening = GRAPH["task"]["student"]
+    learner_system = prompts.LEARNER.replace("{vagueness}", prompts.VAGUENESS[a.vagueness])
     out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     known = set(persona["known"])
