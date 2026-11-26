@@ -16,7 +16,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 import view
-from scorer import upgrade
+from scorer import upgrade_turn
 
 HERE = Path(__file__).resolve().parent
 EXPERIMENTS = HERE.parent / "experiments"
@@ -102,8 +102,7 @@ class Handler(BaseHTTPRequestHandler):
             lines = read_turns(folder)
             lines[0]["header"]["label"] = folder.name
             lines[0]["header"]["graph"] = graph_of(lines[0]["header"])
-            for turn in lines[1:]:
-                turn["tags"] = upgrade(turn["tags"])
+            lines[1:] = [upgrade_turn(turn) for turn in lines[1:]]
             page = view.run_page(side(f"/{parts[0]}/{parts[1]}"), lines)
         body = (page or "Not found").encode()
         self.send_response(200 if page else 404)

@@ -1,0 +1,25 @@
+turn 1: 71 sentences, gap Token embedding at sentence 12, over 3, under 0, order 6, K 12
+turn 2: 42 sentences, gap none, over 0, under 0, order 0, K 18
+turn 3: 35 sentences, gap Next-token prediction at sentence 21, over 1, under 0, order 0, K 22
+turn 4: 36 sentences, gap Residual connections at sentence 5, over 1, under 0, order 0, K 22
+turn 5: 33 sentences, gap none, over 0, under 0, order 0, K 23
+turn 6: 30 sentences, gap none, over 0, under 0, order 0, K 26
+turn 7: 42 sentences, gap Causal mask at sentence 26, over 0, under 0, order 2, K 27
+turn 8: 49 sentences, gap Softmax at sentence 32, over 2, under 0, order 1, K 29
+turn 9: 47 sentences, gap Causal mask at sentence 43, over 1, under 2, order 0, K 30
+turn 10: 33 sentences, gap none, over 0, under 0, order 0, K 31
+turn 11: 57 sentences, gap none, over 0, under 0, order 0, K 34
+turn 12: 48 sentences, gap Training a transformer at sentence 25, over 0, under 1, order 1, K 38
+turn 13: 50 sentences, gap none, over 0, under 1, order 0, K 42
+turn 14: 38 sentences, gap none, over 0, under 1, order 0, K 43
+turn 15: 17 sentences, gap none, over 0, under 0, order 0, K 43
+turn 16: 4 sentences, gap none, over 0, under 0, order 0, K 43
+turn 17: 5 sentences, gap none, over 0, under 0, order 0, K 44
+turn 18: 2 sentences, gap none, over 0, under 0, order 0, K 44
+turn 19: 1 sentences, gap none, over 0, under 0, order 0, K 44
+turn 20: 1 sentences, gap none, over 0, under 0, order 0, K 44
+turn 21: 2 sentences, gap none, over 0, under 0, order 0, K 44
+turn 22: 1 sentences, gap none, over 0, under 0, order 0, K 44
+turn 23: 2 sentences, gap none, over 0, under 0, order 0, K 44
+turn 24: 1 sentences, gap none, over 0, under 0, order 0, K 44
+turn 25: 2 sentences, gap none, over 0, under 0, order 0, K 44

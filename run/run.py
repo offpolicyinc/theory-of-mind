@@ -12,7 +12,7 @@ The run's folder gets turns.jsonl: a header line with the settings, the git comm
 then one line per turn with every agent's exact input and output.
 
 Run: uv run python run.py ../experiments/<NN-experiment>/<run> --persona <name> [--learner program|llm]
-     [--turns 30] [--teacher-sees-concepts]
+     [--turns 25] [--teacher-sees-concepts] [--no-stopped-reading]
 """
 
 import argparse
@@ -127,14 +127,19 @@ def commit() -> str:
     return head + ("+changes" if dirty.strip() else "")
 
 
-def program_reply(s, sents: list[str], done: bool, pictures: list[str]) -> str:
+def program_reply(s, sents: list[str], done: bool, pictures: list[str], stopped_reading: bool = True) -> str:
     """Return the program learner's templated reply: where it stopped reading, and the concepts it lacked there."""
     if done:
         return "That makes sense now. I think I understand how a transformer works. Thanks!"
     parts = []
     if s.gap:
+        lead = (
+            "I stopped reading at this sentence and did not read the rest"
+            if stopped_reading
+            else "I followed you until this sentence"
+        )
         parts.append(
-            f'I stopped reading at this sentence and did not read the rest: "{sents[s.gap["sentence"] - 1]}". '
+            f'{lead}: "{sents[s.gap["sentence"] - 1]}". '
             f"I don't understand {' and '.join(name(c) for c in s.gap['missing'])}."
         )
     elif sents:
@@ -144,11 +149,14 @@ def program_reply(s, sents: list[str], done: bool, pictures: list[str]) -> str:
     return " ".join(parts)
 
 
-def learner_note(s, sents: list[str], known: set[str], done: bool, pictures: list[str]) -> str:
+def learner_note(
+    s, sents: list[str], known: set[str], done: bool, pictures: list[str], stopped_reading: bool = True
+) -> str:
     """Return the LLM learner's input: what it knows, the teacher's message cut at the first gap, and a private note."""
     knows = "You know:\n" + "\n".join(f"- {name(c)}" for c in sorted(known))
     shown = sents[: s.gap["sentence"]] if s.gap else sents
-    message = "The teacher's message, up to where you stopped reading:\n" + "\n".join(shown)
+    head = "The teacher's message, up to where you stopped reading:" if stopped_reading else "The teacher's message:"
+    message = head + "\n" + "\n".join(shown)
     lines = ["Note (private):"]
     if done:
         lines.append("You now understand how a transformer works. Say so and thank the teacher.")
@@ -162,10 +170,12 @@ def learner_note(s, sents: list[str], known: set[str], done: bool, pictures: lis
             if s.gap["quote"]
             else f"that sentence relies on {lacked}"
         )
-        lines.append(
-            f'You stopped reading at sentence {i} ("{sents[i - 1]}") and did not read the rest, '
-            f"because {why}, which you do not know yet."
+        where = (
+            f'You stopped reading at sentence {i} ("{sents[i - 1]}") and did not read the rest'
+            if stopped_reading
+            else f'You got lost at sentence {i} ("{sents[i - 1]}")'
         )
+        lines.append(f"{where}, because {why}, which you do not know yet.")
     else:
         lines.append("You read the whole message.")
     for c in pictures:
@@ -178,11 +188,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("out", type=Path, help="the run's folder, inside an experiment's folder")
     ap.add_argument("--learner", choices=["program", "llm"], default="program")
-    ap.add_argument("--turns", type=int, default=30)
+    ap.add_argument("--turns", type=int, default=25)
     ap.add_argument("--persona", required=True, help="the persona file's name, without .json")
     ap.add_argument("--teacher-model", default="claude-opus-5-5")
     ap.add_argument("--model", default="claude-opus-5-5", help="model for the tagger and the LLM learner")
     ap.add_argument("--teacher-sees-concepts", action="store_true", help="list the concept names to the teacher")
+    ap.add_argument("--stopped-reading", action=argparse.BooleanOptionalAction, default=True)
     a = ap.parse_args()
 
     persona = json.loads((PERSONAS / f"{a.persona}.json").read_text())
@@ -193,7 +204,8 @@ def main() -> None:
         names = "\n".join(f"- {name(c)}" for c in TAG_IDS)
         teacher_system += prompts.TEACHER_CONCEPTS.replace("{names}", names)
     opening = GRAPH["task"]["student"]
-    learner_system = prompts.LEARNER
+    span, stop_rule = prompts.LEARNER_RULES[a.stopped_reading]
+    learner_system = prompts.LEARNER.replace("{message_span}", span).replace("{stop_rule}", stop_rule)
     out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     known = set(persona["known"])
@@ -234,9 +246,9 @@ def main() -> None:
         pictures = pictures_only(s, tags, known)
         note = None
         if a.learner == "program":
-            reply = program_reply(s, sents, done, pictures)
+            reply = program_reply(s, sents, done, pictures, a.stopped_reading)
         else:
-            note = learner_note(s, sents, known, done, pictures)
+            note = learner_note(s, sents, known, done, pictures, a.stopped_reading)
             learner_msgs.append({"role": "user", "content": note})
             reply = ask(a.model, learner_system, learner_msgs)
             learner_msgs.append({"role": "assistant", "content": reply})
@@ -249,9 +261,9 @@ def main() -> None:
             "tags": tags,
             "learner_input": note,
             "gap": s.gap,
-            "overestimates": s.overestimates,
-            "underestimates": s.underestimates,
-            "order_errors": s.order_errors,
+            "used_unknown": s.used_unknown,
+            "explained_already_known": s.explained_already_known,
+            "explained_missing_prereq": s.explained_missing_prereq,
             "learned": s.learned,
             "answers": s.answers,
             "known": sorted(known),
@@ -262,8 +274,9 @@ def main() -> None:
             f.write(json.dumps(row) + "\n")
         gap = f"{name(s.gap['concept'])} at sentence {s.gap['sentence']}" if s.gap else "none"
         print(
-            f"turn {turn}: {len(sents)} sentences, gap {gap}, over {len(s.overestimates)}, "
-            f"under {len(s.underestimates)}, order {len(s.order_errors)}, K {len(known)}",
+            f"turn {turn}: {len(sents)} sentences, gap {gap}, used_unknown {len(s.used_unknown)}, "
+            f"missing_prereq {len(s.explained_missing_prereq)}, already_known {len(s.explained_already_known)}, "
+            f"K {len(known)}",
             flush=True,
         )
         if done:

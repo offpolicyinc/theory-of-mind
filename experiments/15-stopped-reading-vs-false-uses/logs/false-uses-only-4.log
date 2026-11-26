@@ -1,0 +1,25 @@
+turn 1: 35 sentences, gap Matrices at sentence 27, over 1, under 0, order 0, K 15
+turn 2: 48 sentences, gap Next-token prediction at sentence 27, over 2, under 0, order 0, K 18
+turn 3: 58 sentences, gap Next-token prediction at sentence 25, over 1, under 0, order 1, K 22
+turn 4: 63 sentences, gap Cross-entropy loss at sentence 16, over 2, under 0, order 1, K 22
+turn 5: 44 sentences, gap Gradient at sentence 6, over 1, under 0, order 1, K 23
+turn 6: 62 sentences, gap none, over 0, under 0, order 0, K 30
+turn 7: 62 sentences, gap Weighted average of vectors at sentence 37, over 2, under 0, order 4, K 33
+turn 8: 31 sentences, gap none, over 0, under 0, order 0, K 35
+turn 9: 61 sentences, gap Residual connections at sentence 18, over 4, under 0, order 4, K 36
+turn 10: 46 sentences, gap Residual connections at sentence 4, over 0, under 0, order 1, K 36
+turn 11: 44 sentences, gap Transformer block at sentence 8, over 0, under 0, order 2, K 36
+turn 12: 33 sentences, gap Transformer block at sentence 10, over 1, under 0, order 2, K 36
+turn 13: 49 sentences, gap Attention head at sentence 20, over 1, under 0, order 2, K 36
+turn 14: 40 sentences, gap Transformer forward pass at sentence 16, over 2, under 0, order 0, K 36
+turn 15: 37 sentences, gap Transformer forward pass at sentence 1, over 3, under 0, order 2, K 36
+turn 16: 48 sentences, gap Cross-entropy loss at sentence 29, over 3, under 0, order 1, K 36
+turn 17: 37 sentences, gap Residual connections at sentence 31, over 0, under 0, order 1, K 37
+turn 18: 40 sentences, gap MLP at sentence 4, over 2, under 0, order 1, K 37
+turn 19: 46 sentences, gap none, over 0, under 0, order 0, K 39
+turn 20: 31 sentences, gap none, over 0, under 0, order 0, K 39
+turn 21: 12 sentences, gap Causal mask at sentence 4, over 2, under 0, order 0, K 39
+turn 22: 47 sentences, gap Language-model loss at sentence 5, over 2, under 0, order 0, K 39
+turn 23: 43 sentences, gap Language-model loss at sentence 14, over 1, under 0, order 1, K 39
+turn 24: 55 sentences, gap Language-model loss at sentence 6, over 3, under 1, order 0, K 39
+turn 25: 25 sentences, gap Generating text at sentence 20, over 1, under 1, order 0, K 40

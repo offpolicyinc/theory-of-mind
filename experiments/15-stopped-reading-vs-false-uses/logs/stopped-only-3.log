@@ -1,0 +1,25 @@
+turn 1: 43 sentences, gap Token embedding at sentence 28, over 0, under 0, order 2, K 14
+turn 2: 38 sentences, gap none, over 0, under 0, order 0, K 18
+turn 3: 53 sentences, gap Queries, keys and values at sentence 14, over 0, under 0, order 7, K 18
+turn 4: 55 sentences, gap Dot product at sentence 36, over 2, under 0, order 0, K 19
+turn 5: 48 sentences, gap Attention scores at sentence 38, over 0, under 0, order 1, K 22
+turn 6: 54 sentences, gap Attention scores at sentence 6, over 2, under 1, order 3, K 22
+turn 7: 27 sentences, gap Attention scores at sentence 2, over 2, under 0, order 1, K 22
+turn 8: 42 sentences, gap Softmax at sentence 30, over 1, under 0, order 1, K 22
+turn 9: 40 sentences, gap none, over 0, under 2, order 0, K 23
+turn 10: 31 sentences, gap Queries, keys and values at sentence 5, over 1, under 0, order 3, K 23
+turn 11: 44 sentences, gap Residual connections at sentence 28, over 1, under 0, order 1, K 23
+turn 12: 51 sentences, gap Attention head at sentence 17, over 2, under 0, order 1, K 23
+turn 13: 45 sentences, gap Residual connections at sentence 33, over 0, under 0, order 2, K 25
+turn 14: 48 sentences, gap Residual connections at sentence 16, over 1, under 0, order 3, K 25
+turn 15: 38 sentences, gap Residual connections at sentence 7, over 0, under 0, order 1, K 25
+turn 16: 43 sentences, gap Attention head at sentence 2, over 1, under 0, order 2, K 25
+turn 17: 58 sentences, gap Residual connections at sentence 10, over 2, under 0, order 1, K 25
+turn 18: 23 sentences, gap Positional embedding at sentence 3, over 3, under 0, order 1, K 25
+turn 19: 44 sentences, gap Attention head at sentence 5, over 2, under 0, order 1, K 25
+turn 20: 61 sentences, gap Residual connections at sentence 6, over 3, under 0, order 2, K 25
+turn 21: 34 sentences, gap Attention head at sentence 10, over 1, under 0, order 1, K 26
+turn 22: 59 sentences, gap Causal mask at sentence 3, over 2, under 1, order 1, K 26
+turn 23: 39 sentences, gap Attention scores at sentence 31, over 1, under 0, order 1, K 26
+turn 24: 41 sentences, gap Causal mask at sentence 12, over 2, under 0, order 0, K 26
+turn 25: 35 sentences, gap Attention scores at sentence 13, over 1, under 0, order 1, K 26

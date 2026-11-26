@@ -1,0 +1,13 @@
+turn 1: 42 sentences, gap Token embedding at sentence 20, over 1, under 0, order 3, K 14
+turn 2: 43 sentences, gap none, over 0, under 0, order 0, K 20
+turn 3: 66 sentences, gap Random starting values at sentence 16, over 1, under 1, order 0, K 22
+turn 4: 49 sentences, gap Attention head at sentence 34, over 3, under 0, order 0, K 26
+turn 5: 46 sentences, gap Attention head at sentence 15, over 1, under 0, order 2, K 26
+turn 6: 65 sentences, gap Residual connections at sentence 54, over 1, under 1, order 0, K 30
+turn 7: 44 sentences, gap Residual connections at sentence 19, over 1, under 0, order 1, K 30
+turn 8: 50 sentences, gap none, over 0, under 0, order 0, K 34
+turn 9: 66 sentences, gap none, over 0, under 0, order 0, K 39
+turn 10: 72 sentences, gap Backpropagation at sentence 27, over 1, under 0, order 1, K 40
+turn 11: 58 sentences, gap none, over 0, under 1, order 0, K 44
+turn 12: 47 sentences, gap none, over 0, under 0, order 0, K 48
+goal reached

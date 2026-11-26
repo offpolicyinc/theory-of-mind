@@ -8,6 +8,7 @@ Run: uv run python pooled_bars.py <out.png> <run folder> [<run folder> ...] [--b
 """
 
 import argparse
+import itertools
 from pathlib import Path
 
 import matplotlib
@@ -32,7 +33,7 @@ def main() -> None:
     n = max(len(blocks(t, a.block)) for _, t in runs)
     total = [[0, 0] for _ in range(n)]
     fig, ax = plt.subplots(figsize=(8, 4.5))
-    for k, ((label, per_turn), color) in enumerate(zip(runs, RUN_COLORS, strict=False)):
+    for k, ((label, per_turn), color) in enumerate(zip(runs, itertools.cycle(RUN_COLORS), strict=False)):
         b = [c["pooled"] for c in blocks(per_turn, a.block)]
         for i, c in enumerate(b):
             total[i][0] += c[0]

@@ -1,0 +1,25 @@
+turn 1: 43 sentences, gap Parameters at sentence 27, over 3, under 0, order 2, K 13
+turn 2: 51 sentences, gap Matrices at sentence 4, over 3, under 0, order 1, K 13
+turn 3: 36 sentences, gap Random starting values at sentence 31, over 3, under 0, order 0, K 16
+turn 4: 45 sentences, gap Training loop at sentence 2, over 2, under 0, order 1, K 16
+turn 5: 64 sentences, gap Parameters at sentence 4, over 2, under 0, order 2, K 16
+turn 6: 41 sentences, gap Parameters at sentence 9, over 0, under 0, order 1, K 16
+turn 7: 69 sentences, gap Parameters at sentence 10, over 2, under 0, order 2, K 16
+turn 8: 36 sentences, gap none, over 0, under 0, order 0, K 17
+turn 9: 56 sentences, gap Weighted average of vectors at sentence 44, over 0, under 0, order 2, K 20
+turn 10: 35 sentences, gap Weighted average of vectors at sentence 9, over 2, under 0, order 0, K 20
+turn 11: 37 sentences, gap Residual connections at sentence 15, over 0, under 0, order 2, K 21
+turn 12: 43 sentences, gap Weighted average of vectors at sentence 19, over 1, under 0, order 1, K 22
+turn 13: 32 sentences, gap none, over 0, under 0, order 0, K 23
+turn 14: 39 sentences, gap Distance between vectors at sentence 11, over 2, under 0, order 0, K 23
+turn 15: 51 sentences, gap Vector length at sentence 46, over 1, under 0, order 0, K 24
+turn 16: 33 sentences, gap none, over 0, under 0, order 0, K 25
+turn 17: 60 sentences, gap Attention head at sentence 36, over 5, under 0, order 0, K 27
+turn 18: 57 sentences, gap Attention scores at sentence 1, over 3, under 0, order 1, K 27
+turn 19: 46 sentences, gap Training loop at sentence 42, over 1, under 0, order 0, K 29
+turn 20: 60 sentences, gap Loss function at sentence 13, over 7, under 0, order 2, K 29
+turn 21: 64 sentences, gap Loss function at sentence 1, over 2, under 0, order 2, K 29
+turn 22: 44 sentences, gap Cross-entropy loss at sentence 24, over 0, under 0, order 1, K 29
+turn 23: 40 sentences, gap Cross-entropy loss at sentence 3, over 1, under 1, order 0, K 29
+turn 24: 46 sentences, gap Cross-entropy loss at sentence 3, over 4, under 0, order 1, K 29
+turn 25: 44 sentences, gap Cross-entropy loss at sentence 26, over 2, under 1, order 0, K 29

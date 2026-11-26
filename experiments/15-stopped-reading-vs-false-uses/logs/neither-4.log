@@ -1,0 +1,25 @@
+turn 1: 33 sentences, gap none, over 0, under 0, order 0, K 14
+turn 2: 62 sentences, gap Dot product as similarity at sentence 21, over 1, under 0, order 5, K 17
+turn 3: 45 sentences, gap Vector length at sentence 36, over 1, under 0, order 0, K 19
+turn 4: 45 sentences, gap Softmax at sentence 42, over 1, under 0, order 0, K 20
+turn 5: 34 sentences, gap none, over 0, under 0, order 0, K 21
+turn 6: 61 sentences, gap Queries, keys and values at sentence 14, over 1, under 0, order 6, K 21
+turn 7: 56 sentences, gap Cross-entropy loss at sentence 41, over 1, under 0, order 1, K 26
+turn 8: 37 sentences, gap Next-token prediction at sentence 5, over 1, under 0, order 2, K 26
+turn 9: 42 sentences, gap Gradient at sentence 32, over 2, under 0, order 0, K 27
+turn 10: 47 sentences, gap Vector addition and scaling at sentence 33, over 2, under 0, order 0, K 29
+turn 11: 40 sentences, gap none, over 0, under 0, order 0, K 30
+turn 12: 65 sentences, gap Next-token prediction at sentence 10, over 1, under 0, order 2, K 30
+turn 13: 32 sentences, gap Next-token prediction at sentence 2, over 2, under 0, order 0, K 30
+turn 14: 30 sentences, gap Queries, keys and values at sentence 8, over 3, under 0, order 0, K 30
+turn 15: 59 sentences, gap Causal mask at sentence 23, over 2, under 0, order 0, K 32
+turn 16: 52 sentences, gap Weighted average of vectors at sentence 27, over 3, under 0, order 0, K 33
+turn 17: 36 sentences, gap Attention head at sentence 18, over 2, under 0, order 0, K 34
+turn 18: 46 sentences, gap Multi-head attention at sentence 25, over 2, under 0, order 2, K 34
+turn 19: 46 sentences, gap Multi-head attention at sentence 17, over 2, under 0, order 2, K 34
+turn 20: 42 sentences, gap Attention head at sentence 4, over 1, under 0, order 2, K 34
+turn 21: 51 sentences, gap Multi-head attention at sentence 26, over 0, under 0, order 2, K 34
+turn 22: 43 sentences, gap Residual connections at sentence 35, over 0, under 0, order 1, K 36
+turn 23: 58 sentences, gap Linear layer at sentence 4, over 3, under 0, order 1, K 36
+turn 24: 36 sentences, gap Nonlinearity at sentence 8, over 3, under 0, order 1, K 36
+turn 25: 45 sentences, gap MLP at sentence 28, over 2, under 0, order 0, K 37

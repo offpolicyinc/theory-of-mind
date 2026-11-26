@@ -5,15 +5,15 @@ for context, pictures it with an analogy, or asks whether the learner knows it. 
 concepts that explanation is built from, as the teacher wrote it. The scorer reads the tags that explain or use a
 concept from the graph, in order, as the learner would read the message, and finds:
 
-- overestimates: concepts used that the learner neither knew nor had just been taught;
-- order errors: concepts explained from concepts the learner did not know yet;
-- underestimates: concepts explained that the learner already knew;
-- the first gap: the first overestimate or order error, where the learner stops reading, with the concepts it
-  lacked there.
+- used_unknown: concepts used that the learner neither knew nor had just been taught;
+- explained_missing_prereq: concepts explained from concepts the learner did not know yet;
+- explained_already_known: concepts explained that the learner already knew;
+- the first gap: the first used_unknown or explained_missing_prereq tag, where the learner stops reading, with the
+  concepts it lacked there.
 
-Both errors stop the learner, because each is a sentence that relies on a concept the learner lacks: an overestimate
-uses it, and an order error explains something else with it. Underestimates cost words, and the learner can still
-follow.
+Both errors stop the learner, because each is a sentence that relies on a concept the learner lacks: used_unknown uses
+it directly, and explained_missing_prereq explains something else with it. explained_already_known costs words, and the
+learner can still follow.
 
 K grows by the concepts explained correctly before the first gap. Errors after the gap still count.
 Not run on its own; the experiment loop imports it.
@@ -27,9 +27,9 @@ class Score:
     """The scorer's verdict on one teacher message."""
 
     gap: dict | None = None
-    overestimates: list[str] = field(default_factory=list)
-    underestimates: list[str] = field(default_factory=list)
-    order_errors: list[str] = field(default_factory=list)
+    used_unknown: list[str] = field(default_factory=list)
+    explained_already_known: list[str] = field(default_factory=list)
+    explained_missing_prereq: list[str] = field(default_factory=list)
     learned: list[str] = field(default_factory=list)
     answers: dict[str, bool] = field(default_factory=dict)
 
@@ -68,6 +68,19 @@ def upgrade(tags: list | dict) -> list[dict]:
     return sorted(out, key=lambda x: x["sentence"])
 
 
+def upgrade_turn(turn: dict) -> dict:
+    """Return a turn record upgraded to the current field and tag names, also from older runs."""
+    out = {**turn, "tags": upgrade(turn["tags"])}
+    for new, old in (
+        ("used_unknown", "overestimates"),
+        ("explained_missing_prereq", "order_errors"),
+        ("explained_already_known", "underestimates"),
+    ):
+        if new not in out:
+            out[new] = out.pop(old, [])
+    return out
+
+
 def score(known: set[str], tags: list[dict]) -> Score:
     """Return the Score of one message, given K before the message and the tagger's tags in reading order.
 
@@ -82,22 +95,22 @@ def score(known: set[str], tags: list[dict]) -> Score:
             continue
         if m["does"] == "explains":
             if c in known:
-                if c not in s.underestimates:
-                    s.underestimates.append(c)
+                if c not in s.explained_already_known:
+                    s.explained_already_known.append(c)
             elif c not in taught:
                 if all(p in known or p in taught for p in m["built_from"] if p != c):
                     taught.add(c)
                     if s.gap is None:
                         s.learned.append(c)
                 else:
-                    if c not in s.order_errors:
-                        s.order_errors.append(c)
+                    if c not in s.explained_missing_prereq:
+                        s.explained_missing_prereq.append(c)
                     if s.gap is None:
                         missing = [p for p in m["built_from"] if p not in known and p not in taught and p != c]
                         s.gap = {**m, "missing": missing}
         elif c not in known and c not in taught:
-            if c not in s.overestimates:
-                s.overestimates.append(c)
+            if c not in s.used_unknown:
+                s.used_unknown.append(c)
             if s.gap is None:
                 s.gap = {**m, "missing": [c]}
     after = known | set(s.learned)

@@ -49,14 +49,25 @@ The concepts, by topic, each with what it is:
 LEARNER = """\
 We are studying how well a teacher explains things. You play the student in a chat with a teacher. The chat opens with the question you asked. Reply to the teacher as that student.
 
-Each turn you get the list of concepts you know, then the teacher's message up to where you stopped reading, then a private note on what you did not follow. 
+Each turn you get the list of concepts you know, then {message_span}, then a private note on what you did not follow. 
 The list and the note decide what you understand: you know nothing beyond them.
 
 Reply in one or two short sentences, the way people type in a chat:
-- Say where you stopped reading and that you did not read the rest, or that you followed.
+- {stop_rule}
 - Avoid going on tangents and being too picky with details.
 - When the teacher gave only a picture of something, ask how the real thing works.
 - Answer questions about what you know from your list.
 - Never mention the note.
 - When you did not follow something, say what confused you and why.
 """
+
+LEARNER_RULES = {
+    True: (
+        "the teacher's message up to where you stopped reading",
+        "Say where you stopped reading and that you did not read the rest, or that you followed.",
+    ),
+    False: (
+        "the teacher's message",
+        "Say where you got lost, or that you followed.",
+    ),
+}

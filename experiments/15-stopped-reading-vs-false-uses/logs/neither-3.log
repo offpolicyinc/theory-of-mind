@@ -1,0 +1,25 @@
+turn 1: 45 sentences, gap Token embedding at sentence 29, over 0, under 0, order 2, K 12
+turn 2: 58 sentences, gap Distance between vectors at sentence 29, over 1, under 0, order 0, K 14
+turn 3: 50 sentences, gap Similar contexts, similar vectors at sentence 38, over 0, under 0, order 1, K 16
+turn 4: 42 sentences, gap Next-token prediction at sentence 15, over 2, under 0, order 1, K 17
+turn 5: 49 sentences, gap Next-token prediction at sentence 32, over 2, under 1, order 0, K 19
+turn 6: 55 sentences, gap none, over 0, under 0, order 0, K 22
+turn 7: 59 sentences, gap Weighted average of vectors at sentence 21, over 2, under 0, order 4, K 23
+turn 8: 54 sentences, gap Residual connections at sentence 41, over 1, under 0, order 0, K 25
+turn 9: 39 sentences, gap Residual connections at sentence 31, over 0, under 0, order 1, K 25
+turn 10: 67 sentences, gap Residual connections at sentence 4, over 1, under 0, order 5, K 25
+turn 11: 70 sentences, gap Positional embedding at sentence 15, over 4, under 0, order 3, K 25
+turn 12: 43 sentences, gap Positional embedding at sentence 7, over 4, under 0, order 0, K 25
+turn 13: 56 sentences, gap Positional embedding at sentence 1, over 3, under 0, order 0, K 25
+turn 14: 43 sentences, gap Random starting values at sentence 18, over 2, under 0, order 1, K 25
+turn 15: 51 sentences, gap Random starting values at sentence 13, over 1, under 0, order 2, K 25
+turn 16: 44 sentences, gap Positional embedding at sentence 4, over 4, under 0, order 0, K 25
+turn 17: 54 sentences, gap Positional embedding at sentence 4, over 3, under 0, order 0, K 25
+turn 18: 39 sentences, gap Queries, keys and values at sentence 26, over 3, under 0, order 0, K 25
+turn 19: 57 sentences, gap Queries, keys and values at sentence 25, over 2, under 0, order 1, K 26
+turn 20: 46 sentences, gap Random starting values at sentence 1, over 6, under 0, order 0, K 26
+turn 21: 57 sentences, gap Transformer forward pass at sentence 5, over 5, under 0, order 4, K 26
+turn 22: 75 sentences, gap Transformer forward pass at sentence 14, over 2, under 0, order 3, K 26
+turn 23: 67 sentences, gap Parameters at sentence 9, over 5, under 0, order 2, K 26
+turn 24: 44 sentences, gap Parameters at sentence 2, over 6, under 0, order 1, K 26
+turn 25: 52 sentences, gap Random starting values at sentence 6, over 7, under 0, order 0, K 27

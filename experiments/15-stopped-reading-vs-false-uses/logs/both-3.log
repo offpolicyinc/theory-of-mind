@@ -1,0 +1,25 @@
+turn 1: 35 sentences, gap Vectors at sentence 18, over 1, under 0, order 1, K 13
+turn 2: 32 sentences, gap Matrices at sentence 31, over 1, under 0, order 0, K 16
+turn 3: 33 sentences, gap none, over 0, under 0, order 0, K 17
+turn 4: 33 sentences, gap none, over 0, under 0, order 0, K 21
+turn 5: 59 sentences, gap Attention head at sentence 39, over 2, under 0, order 2, K 22
+turn 6: 36 sentences, gap none, over 0, under 2, order 0, K 23
+turn 7: 12 sentences, gap none, over 0, under 0, order 0, K 23
+turn 8: 34 sentences, gap Random starting values at sentence 31, over 1, under 0, order 0, K 26
+turn 9: 30 sentences, gap Attention scores at sentence 15, over 1, under 0, order 0, K 26
+turn 10: 36 sentences, gap Causal mask at sentence 12, over 1, under 0, order 1, K 27
+turn 11: 48 sentences, gap Next-token prediction at sentence 3, over 1, under 0, order 1, K 27
+turn 12: 51 sentences, gap Causal mask at sentence 37, over 1, under 0, order 0, K 29
+turn 13: 33 sentences, gap Transformer block at sentence 24, over 1, under 0, order 0, K 30
+turn 14: 54 sentences, gap Transformer block at sentence 40, over 0, under 0, order 2, K 33
+turn 15: 57 sentences, gap Multi-head attention at sentence 42, over 1, under 1, order 1, K 34
+turn 16: 47 sentences, gap Multi-head attention at sentence 13, over 1, under 0, order 1, K 34
+turn 17: 29 sentences, gap Random starting values at sentence 1, over 1, under 0, order 1, K 34
+turn 18: 49 sentences, gap Attention head at sentence 34, over 1, under 0, order 0, K 36
+turn 19: 25 sentences, gap none, over 0, under 0, order 0, K 36
+turn 20: 65 sentences, gap Chain rule at sentence 41, over 1, under 1, order 3, K 40
+turn 21: 40 sentences, gap Backpropagation at sentence 34, over 0, under 0, order 1, K 41
+turn 22: 62 sentences, gap Transformer forward pass at sentence 29, over 1, under 0, order 1, K 41
+turn 23: 67 sentences, gap Attention head at sentence 17, over 1, under 0, order 1, K 41
+turn 24: 55 sentences, gap Multi-head attention at sentence 43, over 2, under 0, order 0, K 41
+turn 25: 50 sentences, gap Multi-head attention at sentence 8, over 2, under 0, order 0, K 41

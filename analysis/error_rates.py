@@ -14,6 +14,7 @@ Run: uv run python error_rates.py <out.png> <run folder> [<run folder> ...] [--b
 """
 
 import argparse
+import itertools
 import json
 from pathlib import Path
 
@@ -23,8 +24,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 RATES = {
-    "explains": "Explanation error rate",
-    "uses": "Use error rate",
+    "explains": "Explained, missing prereq",
+    "uses": "Used, unknown",
     "pooled": "Pooled error rate",
 }
 INK, MUTED, GRID = "#2b2b28", "#77766f", "#e6e5e0"
@@ -103,7 +104,7 @@ def main() -> None:
         n_blocks = max(len(blocks(t, a.block)) for _, t in runs)
         x = [i * a.block + (a.block + 1) / 2 for i in range(n_blocks)]
         total = [[0, 0] for _ in range(n_blocks)]
-        for (label, per_turn), color in zip(runs, RUN_COLORS, strict=False):
+        for (label, per_turn), color in zip(runs, itertools.cycle(RUN_COLORS), strict=False):
             b = blocks(per_turn, a.block)
             for i, c in enumerate(b):
                 total[i][0] += c[r][0]

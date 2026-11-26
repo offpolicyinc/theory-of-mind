@@ -1,0 +1,25 @@
+turn 1: 59 sentences, gap Token embedding at sentence 11, over 2, under 0, order 6, K 13
+turn 2: 57 sentences, gap none, over 0, under 0, order 0, K 21
+turn 3: 71 sentences, gap Queries, keys and values at sentence 10, over 2, under 1, order 5, K 21
+turn 4: 54 sentences, gap Parameters at sentence 43, over 1, under 0, order 0, K 23
+turn 5: 58 sentences, gap Chain rule at sentence 39, over 2, under 1, order 0, K 28
+turn 6: 59 sentences, gap Attention scores at sentence 49, over 2, under 1, order 0, K 30
+turn 7: 46 sentences, gap Softmax at sentence 18, over 3, under 0, order 0, K 31
+turn 8: 36 sentences, gap none, over 0, under 2, order 0, K 32
+turn 9: 73 sentences, gap Weighted average of vectors at sentence 3, over 0, under 0, order 6, K 32
+turn 10: 45 sentences, gap Residual connections at sentence 13, over 2, under 0, order 0, K 33
+turn 11: 46 sentences, gap Features as directions at sentence 15, over 1, under 0, order 1, K 33
+turn 12: 50 sentences, gap none, over 0, under 1, order 0, K 34
+turn 13: 69 sentences, gap Partial derivatives at sentence 34, over 2, under 1, order 0, K 36
+turn 14: 35 sentences, gap none, over 0, under 1, order 0, K 37
+turn 15: 14 sentences, gap Causal mask at sentence 14, over 1, under 0, order 0, K 37
+turn 16: 37 sentences, gap Weighted average of vectors at sentence 22, over 2, under 0, order 0, K 38
+turn 17: 33 sentences, gap Weighted average of vectors at sentence 22, over 2, under 1, order 0, K 38
+turn 18: 28 sentences, gap Residual connections at sentence 22, over 1, under 0, order 0, K 40
+turn 19: 39 sentences, gap Residual connections at sentence 3, over 1, under 0, order 1, K 40
+turn 20: 54 sentences, gap Residual connections at sentence 15, over 2, under 0, order 2, K 41
+turn 21: 77 sentences, gap MLP at sentence 51, over 2, under 0, order 1, K 41
+turn 22: 33 sentences, gap MLP at sentence 22, over 1, under 1, order 1, K 41
+turn 23: 34 sentences, gap none, over 0, under 0, order 0, K 41
+turn 24: 31 sentences, gap Positional embedding at sentence 3, over 3, under 0, order 3, K 41
+turn 25: 44 sentences, gap Residual connections at sentence 31, over 1, under 0, order 0, K 42

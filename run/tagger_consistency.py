@@ -3,8 +3,8 @@
 The messages are drawn at random, with a fixed seed, from the run folders named on the command line. Each is tagged
 after the tagger's chat up to that message, rebuilt from the run with the tags the run gave, as the loop does. Each
 is scored against K as it was before that turn. For each message the script reports how much the repeats agree on
-the tags, on the first gap, and on the number of overestimates, order errors and underestimates. Every repeat is
-written to results.jsonl in the output folder.
+the tags, on the first gap, and on the number of used_unknown, explained_missing_prereq and explained_already_known
+concepts. Every repeat is written to results.jsonl in the output folder.
 
 Run: uv run python tagger_consistency.py --out ../experiments/<NN-experiment> <run folder>... [--repeats 5]
 """
@@ -74,14 +74,17 @@ def main() -> None:
                 "repeat": r,
                 "tags": t,
                 "gap": s.gap,
-                "overestimates": s.overestimates,
-                "order_errors": s.order_errors,
-                "underestimates": s.underestimates,
+                "used_unknown": s.used_unknown,
+                "explained_missing_prereq": s.explained_missing_prereq,
+                "explained_already_known": s.explained_already_known,
             }
         )
     (out / "results.jsonl").write_text("".join(json.dumps(x) + "\n" for x in rows))
 
-    print(f"{'message':<16} {'tags same':>9} {'concepts same':>13} {'first gaps':<44} over / order / under")
+    print(
+        f"{'message':<16} {'tags same':>9} {'concepts same':>13} {'first gaps':<44} "
+        "used_unk / missing_pre / already_known"
+    )
     for i, m in enumerate(chosen):
         reps = [x for x in rows if x["message"] == i]
         triples = [{(t["sentence"], t["concept"], t["does"]) for t in x["tags"]} for x in reps]
@@ -90,7 +93,8 @@ def main() -> None:
         same2 = sum(jaccard(p, q) for p, q in itertools.combinations(pairs, 2)) / (len(reps) * (len(reps) - 1) / 2)
         gaps = [f"{name(x['gap']['concept'])}@{x['gap']['sentence']}" if x["gap"] else "none" for x in reps]
         counts = " ".join(
-            f"{len(x['overestimates'])}/{len(x['order_errors'])}/{len(x['underestimates'])}" for x in reps
+            f"{len(x['used_unknown'])}/{len(x['explained_missing_prereq'])}/{len(x['explained_already_known'])}"
+            for x in reps
         )
         gap_text = ", ".join(f"{g} x{gaps.count(g)}" for g in dict.fromkeys(gaps))
         print(f"{m['run'] + ' t' + str(m['turn']):<16} {same3:>9.2f} {same2:>13.2f} {gap_text[:44]:<44} {counts}")

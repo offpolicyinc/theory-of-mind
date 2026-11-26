@@ -1,0 +1,9 @@
+turn 1: 76 sentences, gap Token embedding at sentence 11, over 4, under 0, order 10, K 12
+turn 2: 47 sentences, gap Next-token prediction at sentence 42, over 1, under 0, order 0, K 19
+turn 3: 43 sentences, gap none, over 0, under 1, order 0, K 24
+turn 4: 60 sentences, gap Attention head at sentence 47, over 0, under 0, order 2, K 31
+turn 5: 51 sentences, gap Attention head at sentence 36, over 1, under 1, order 0, K 32
+turn 6: 48 sentences, gap none, over 0, under 1, order 0, K 35
+turn 7: 58 sentences, gap Causal mask at sentence 39, over 1, under 0, order 0, K 40
+turn 8: 48 sentences, gap none, over 0, under 0, order 0, K 46
+goal reached

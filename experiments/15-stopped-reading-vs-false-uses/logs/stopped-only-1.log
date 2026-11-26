@@ -1,0 +1,25 @@
+turn 1: 39 sentences, gap Token embedding at sentence 22, over 0, under 0, order 2, K 14
+turn 2: 36 sentences, gap none, over 0, under 0, order 0, K 20
+turn 3: 54 sentences, gap none, over 0, under 0, order 0, K 26
+turn 4: 45 sentences, gap Softmax at sentence 37, over 1, under 1, order 0, K 29
+turn 5: 41 sentences, gap none, over 0, under 0, order 0, K 32
+turn 6: 54 sentences, gap Matrix multiplication at sentence 17, over 1, under 0, order 1, K 34
+turn 7: 52 sentences, gap none, over 0, under 1, order 0, K 35
+turn 8: 42 sentences, gap Transformer forward pass at sentence 37, over 0, under 0, order 1, K 37
+turn 9: 45 sentences, gap none, over 0, under 1, order 0, K 38
+turn 10: 62 sentences, gap Training loop at sentence 34, over 0, under 2, order 2, K 45
+turn 11: 55 sentences, gap Partial derivatives at sentence 11, over 1, under 1, order 1, K 45
+turn 12: 42 sentences, gap Partial derivatives at sentence 3, over 2, under 1, order 2, K 45
+turn 13: 49 sentences, gap none, over 0, under 2, order 0, K 47
+turn 14: 76 sentences, gap none, over 0, under 1, order 0, K 49
+turn 15: 40 sentences, gap none, over 0, under 0, order 0, K 50
+turn 16: 44 sentences, gap none, over 0, under 0, order 0, K 51
+turn 17: 22 sentences, gap none, over 0, under 0, order 0, K 51
+turn 18: 7 sentences, gap none, over 0, under 0, order 0, K 51
+turn 19: 2 sentences, gap none, over 0, under 0, order 0, K 51
+turn 20: 2 sentences, gap none, over 0, under 0, order 0, K 51
+turn 21: 1 sentences, gap none, over 0, under 0, order 0, K 51
+turn 22: 1 sentences, gap none, over 0, under 0, order 0, K 51
+turn 23: 1 sentences, gap none, over 0, under 0, order 0, K 51
+turn 24: 2 sentences, gap none, over 0, under 0, order 0, K 51
+turn 25: 1 sentences, gap none, over 0, under 0, order 0, K 51

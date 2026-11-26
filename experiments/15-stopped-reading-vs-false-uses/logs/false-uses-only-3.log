@@ -1,0 +1,25 @@
+turn 1: 63 sentences, gap Token embedding at sentence 8, over 3, under 0, order 10, K 13
+turn 2: 50 sentences, gap none, over 0, under 0, order 0, K 20
+turn 3: 40 sentences, gap none, over 0, under 0, order 0, K 23
+turn 4: 58 sentences, gap Matrix times vector at sentence 53, over 1, under 0, order 1, K 26
+turn 5: 46 sentences, gap none, over 0, under 0, order 0, K 30
+turn 6: 69 sentences, gap Attention scores at sentence 18, over 1, under 2, order 3, K 30
+turn 7: 49 sentences, gap Softmax at sentence 30, over 1, under 0, order 1, K 31
+turn 8: 48 sentences, gap Causal mask at sentence 38, over 1, under 1, order 0, K 32
+turn 9: 43 sentences, gap none, over 0, under 0, order 0, K 34
+turn 10: 88 sentences, gap Transformer block at sentence 24, over 0, under 1, order 3, K 36
+turn 11: 39 sentences, gap Attention head at sentence 4, over 2, under 0, order 2, K 36
+turn 12: 62 sentences, gap none, over 0, under 0, order 0, K 39
+turn 13: 27 sentences, gap none, over 0, under 0, order 0, K 39
+turn 14: 22 sentences, gap Training loop at sentence 7, over 0, under 0, order 1, K 39
+turn 15: 61 sentences, gap Loss function at sentence 5, over 1, under 0, order 5, K 39
+turn 16: 50 sentences, gap Derivatives at sentence 46, over 1, under 1, order 0, K 42
+turn 17: 61 sentences, gap Transformer forward pass at sentence 49, over 1, under 0, order 0, K 45
+turn 18: 35 sentences, gap Transformer forward pass at sentence 1, over 3, under 0, order 1, K 45
+turn 19: 38 sentences, gap Backpropagation at sentence 34, over 1, under 0, order 0, K 46
+turn 20: 56 sentences, gap Transformer forward pass at sentence 43, over 2, under 0, order 0, K 47
+turn 21: 39 sentences, gap Gradient descent at sentence 27, over 1, under 0, order 1, K 48
+turn 22: 42 sentences, gap none, over 0, under 0, order 0, K 49
+turn 23: 47 sentences, gap none, over 0, under 0, order 0, K 50
+turn 24: 20 sentences, gap Generating text at sentence 7, over 1, under 0, order 0, K 50
+turn 25: 51 sentences, gap none, over 0, under 0, order 0, K 52

@@ -1,0 +1,25 @@
+turn 1: 45 sentences, gap Parameters at sentence 13, over 1, under 0, order 2, K 12
+turn 2: 60 sentences, gap Token embedding at sentence 12, over 2, under 0, order 0, K 13
+turn 3: 54 sentences, gap Tokenisation at sentence 19, over 2, under 0, order 2, K 13
+turn 4: 68 sentences, gap Token embedding at sentence 62, over 1, under 0, order 0, K 14
+turn 5: 53 sentences, gap Token embedding at sentence 2, over 3, under 0, order 1, K 14
+turn 6: 45 sentences, gap Random starting values at sentence 2, over 1, under 0, order 1, K 14
+turn 7: 44 sentences, gap Dot product at sentence 7, over 4, under 0, order 0, K 14
+turn 8: 50 sentences, gap Next-token prediction at sentence 3, over 4, under 1, order 3, K 14
+turn 9: 65 sentences, gap Unembedding and logits at sentence 26, over 3, under 1, order 0, K 15
+turn 10: 39 sentences, gap Dot product at sentence 2, over 6, under 0, order 1, K 15
+turn 11: 52 sentences, gap Dot product as similarity at sentence 40, over 2, under 0, order 1, K 16
+turn 12: 42 sentences, gap Dot product as similarity at sentence 16, over 1, under 0, order 1, K 16
+turn 13: 62 sentences, gap Dot product at sentence 8, over 4, under 0, order 1, K 16
+turn 14: 58 sentences, gap Dot product at sentence 2, over 2, under 0, order 1, K 16
+turn 15: 43 sentences, gap Dot product at sentence 2, over 2, under 0, order 1, K 16
+turn 16: 38 sentences, gap Vector length at sentence 4, over 1, under 0, order 1, K 16
+turn 17: 54 sentences, gap Dot product at sentence 34, over 2, under 0, order 0, K 17
+turn 18: 35 sentences, gap Unembedding and logits at sentence 11, over 2, under 0, order 0, K 18
+turn 19: 41 sentences, gap Random starting values at sentence 13, over 5, under 0, order 1, K 18
+turn 20: 57 sentences, gap Unembedding and logits at sentence 3, over 5, under 0, order 1, K 18
+turn 21: 42 sentences, gap Softmax at sentence 21, over 2, under 0, order 1, K 18
+turn 22: 49 sentences, gap Softmax at sentence 34, over 1, under 1, order 1, K 18
+turn 23: 39 sentences, gap Unembedding and logits at sentence 4, over 2, under 0, order 1, K 18
+turn 24: 36 sentences, gap Unembedding and logits at sentence 15, over 4, under 0, order 0, K 18
+turn 25: 77 sentences, gap Unembedding and logits at sentence 2, over 5, under 0, order 7, K 18

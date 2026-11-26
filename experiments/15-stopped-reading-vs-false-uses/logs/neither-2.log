@@ -1,0 +1,25 @@
+turn 1: 77 sentences, gap Token embedding at sentence 13, over 2, under 0, order 9, K 12
+turn 2: 45 sentences, gap none, over 0, under 0, order 0, K 19
+turn 3: 56 sentences, gap Features as directions at sentence 28, over 3, under 1, order 3, K 21
+turn 4: 40 sentences, gap Features in a vector at sentence 12, over 1, under 0, order 2, K 21
+turn 5: 62 sentences, gap Matrix times vector at sentence 8, over 5, under 0, order 2, K 21
+turn 6: 45 sentences, gap Queries, keys and values at sentence 21, over 2, under 1, order 0, K 21
+turn 7: 38 sentences, gap Attention scores at sentence 11, over 2, under 0, order 1, K 21
+turn 8: 36 sentences, gap Attention scores at sentence 1, over 1, under 0, order 1, K 21
+turn 9: 50 sentences, gap Attention scores at sentence 4, over 4, under 1, order 2, K 21
+turn 10: 47 sentences, gap Attention scores at sentence 4, over 1, under 2, order 1, K 21
+turn 11: 40 sentences, gap Attention scores at sentence 3, over 2, under 1, order 1, K 21
+turn 12: 60 sentences, gap Matrix times vector at sentence 14, over 3, under 0, order 1, K 21
+turn 13: 88 sentences, gap Matrix times vector at sentence 1, over 3, under 0, order 1, K 21
+turn 14: 89 sentences, gap Matrix times vector at sentence 22, over 3, under 0, order 0, K 21
+turn 15: 35 sentences, gap Queries, keys and values at sentence 3, over 2, under 0, order 0, K 21
+turn 16: 31 sentences, gap Features in a vector at sentence 1, over 3, under 0, order 1, K 21
+turn 17: 41 sentences, gap Matrix times vector at sentence 16, over 3, under 0, order 0, K 21
+turn 18: 45 sentences, gap Causal mask at sentence 8, over 3, under 0, order 1, K 21
+turn 19: 44 sentences, gap Causal mask at sentence 13, over 2, under 0, order 2, K 21
+turn 20: 51 sentences, gap Causal mask at sentence 3, over 2, under 0, order 2, K 21
+turn 21: 51 sentences, gap Attention scores at sentence 9, over 2, under 1, order 1, K 22
+turn 22: 46 sentences, gap Attention scores at sentence 2, over 3, under 2, order 1, K 22
+turn 23: 71 sentences, gap Attention scores at sentence 21, over 4, under 2, order 2, K 22
+turn 24: 32 sentences, gap Weighted average of vectors at sentence 14, over 1, under 0, order 1, K 22
+turn 25: 44 sentences, gap Vector addition and scaling at sentence 7, over 1, under 0, order 1, K 22

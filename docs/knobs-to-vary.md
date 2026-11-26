@@ -4,6 +4,7 @@ Settings an experiment can change to see how they affect what the student learns
 
 ## Knobs
 
+- **The student says where reading stopped.** By default (`--stopped-reading`), the student quotes the stopping sentence and says the rest of the message went unread; `--no-stopped-reading` turns that off so the student says only where confusion happened, closer to how people type in chat.
 - **The teacher knows the student stops at its first confusion.** The teacher's prompt says that the student stops reading at the first sentence it cannot follow, so anything after that sentence is lost.
 - **The teacher model.** The teacher is Opus, Sonnet or Haiku.
 - **The teacher's reasoning effort.** The teacher thinks more or less before it writes, or not at all.
