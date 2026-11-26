@@ -1,0 +1,30 @@
+turn 1: 52 sentences, gap Token embedding at sentence 29, over 0, under 0, order 3, K 14
+turn 2: 47 sentences, gap none, over 0, under 1, order 0, K 24
+turn 3: 68 sentences, gap Attention head at sentence 46, over 0, under 0, order 4, K 29
+turn 4: 45 sentences, gap Transformer block at sentence 41, over 0, under 3, order 1, K 33
+turn 5: 52 sentences, gap none, over 0, under 0, order 0, K 36
+turn 6: 75 sentences, gap none, over 0, under 0, order 0, K 42
+turn 7: 20 sentences, gap none, over 0, under 0, order 0, K 42
+turn 8: 73 sentences, gap none, over 0, under 1, order 0, K 46
+turn 9: 28 sentences, gap none, over 0, under 0, order 0, K 46
+turn 10: 11 sentences, gap Training a transformer at sentence 7, over 1, under 0, order 0, K 46
+turn 11: 40 sentences, gap Training a transformer at sentence 3, over 1, under 0, order 0, K 46
+turn 12: 39 sentences, gap none, over 0, under 0, order 0, K 46
+turn 13: 37 sentences, gap none, over 0, under 0, order 0, K 46
+turn 14: 24 sentences, gap none, over 0, under 0, order 0, K 46
+turn 15: 15 sentences, gap none, over 0, under 0, order 0, K 46
+turn 16: 8 sentences, gap none, over 0, under 0, order 0, K 46
+turn 17: 9 sentences, gap none, over 0, under 0, order 0, K 46
+turn 18: 4 sentences, gap none, over 0, under 0, order 0, K 46
+turn 19: 3 sentences, gap none, over 0, under 0, order 0, K 46
+turn 20: 2 sentences, gap none, over 0, under 0, order 0, K 46
+turn 21: 2 sentences, gap none, over 0, under 0, order 0, K 46
+turn 22: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 23: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 24: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 25: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 26: 2 sentences, gap none, over 0, under 0, order 0, K 46
+turn 27: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 28: 2 sentences, gap none, over 0, under 0, order 0, K 46
+turn 29: 1 sentences, gap none, over 0, under 0, order 0, K 46
+turn 30: 4 sentences, gap none, over 0, under 0, order 0, K 46

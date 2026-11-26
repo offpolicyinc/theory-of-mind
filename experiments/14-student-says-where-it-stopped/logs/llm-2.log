@@ -1,0 +1,30 @@
+turn 1: 33 sentences, gap Token embedding at sentence 17, over 1, under 0, order 2, K 12
+turn 2: 31 sentences, gap Positional embedding at sentence 24, over 1, under 0, order 1, K 18
+turn 3: 39 sentences, gap Positional embedding at sentence 8, over 1, under 0, order 1, K 19
+turn 4: 28 sentences, gap none, over 0, under 0, order 0, K 21
+turn 5: 34 sentences, gap Matrices at sentence 4, over 1, under 0, order 1, K 21
+turn 6: 23 sentences, gap Matrices at sentence 4, over 1, under 0, order 1, K 21
+turn 7: 30 sentences, gap Token embedding at sentence 18, over 1, under 0, order 1, K 22
+turn 8: 23 sentences, gap Positional embedding at sentence 13, over 1, under 0, order 0, K 23
+turn 9: 28 sentences, gap Positional embedding at sentence 23, over 1, under 0, order 0, K 23
+turn 10: 41 sentences, gap Positional embedding at sentence 38, over 1, under 0, order 0, K 23
+turn 11: 36 sentences, gap none, over 0, under 0, order 0, K 23
+turn 12: 50 sentences, gap Next-token prediction at sentence 6, over 2, under 0, order 0, K 23
+turn 13: 32 sentences, gap none, over 0, under 0, order 0, K 26
+turn 14: 48 sentences, gap Dot product as similarity at sentence 18, over 1, under 0, order 0, K 29
+turn 15: 31 sentences, gap none, over 0, under 0, order 0, K 30
+turn 16: 50 sentences, gap none, over 0, under 1, order 0, K 33
+turn 17: 51 sentences, gap Nonlinearity at sentence 30, over 1, under 0, order 0, K 35
+turn 18: 36 sentences, gap none, over 0, under 0, order 0, K 36
+turn 19: 46 sentences, gap none, over 0, under 0, order 0, K 37
+turn 20: 46 sentences, gap none, over 0, under 0, order 0, K 39
+turn 21: 44 sentences, gap Transformer forward pass at sentence 41, over 0, under 0, order 1, K 40
+turn 22: 40 sentences, gap One-hot vectors at sentence 11, over 1, under 0, order 0, K 40
+turn 23: 37 sentences, gap Positional embedding at sentence 29, over 1, under 0, order 0, K 41
+turn 24: 46 sentences, gap none, over 0, under 0, order 0, K 41
+turn 25: 75 sentences, gap Backpropagation at sentence 52, over 0, under 0, order 3, K 46
+turn 26: 55 sentences, gap Chain rule at sentence 2, over 2, under 0, order 2, K 46
+turn 27: 46 sentences, gap Chain rule at sentence 31, over 3, under 0, order 0, K 47
+turn 28: 63 sentences, gap Chain rule at sentence 10, over 3, under 1, order 0, K 47
+turn 29: 69 sentences, gap Chain rule at sentence 2, over 2, under 1, order 1, K 47
+turn 30: 50 sentences, gap Chain rule at sentence 6, over 4, under 0, order 0, K 47

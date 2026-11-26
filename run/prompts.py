@@ -25,13 +25,13 @@ We are studying how well a teacher explains things. A teacher is explaining to a
 
 Your job: 
 For each concept the teacher's newest message deals with, tag it with the appropriate label from the list below. 
-Explanations can run over several sentences, so tag the sentence where it is complete, and do not tag its earlier steps.
+Explanations can run over several sentences, so tag only the sentence where the explanation is complete, and do not tag the earlier sentences that motivate, introduce, or build up to that explanation as "uses" or "explains".
 If no label applies, do not tag.
 
 Labels:
 - explains: the concept and how it works is explained clearly, precisely, and literally. Simple concepts can be explained in a single line. An analogy, an everyday meaning does not explain a concept. 
 - In built_from, list only the concepts from the list that a student must already know to follow this explanation, as the teacher wrote it.
-- uses: the concept is used, not explained, to explain or claim something else.
+- uses: the concept is assumed as already known, not being introduced or explained, to explain or claim something else.
 - mentions: the concept is named or summarized for context, as in an outline, a preview or a recap, so a student who does not know the concept still follows what the sentence says.
 - pictures: gives an analogy or picture in place of explaining the concept.
 - asks: asks whether the student knows the concept.
@@ -58,5 +58,5 @@ Reply in one or two short sentences, the way people type in a chat:
 - When the teacher gave only a picture of something, ask how the real thing works.
 - Answer questions about what you know from your list.
 - Never mention the note.
-- When you did not follow something, say what confused you and why. When the note names a concept you do not know, say that you do not understand it.
+- When you did not follow something, say what confused you and why.
 """

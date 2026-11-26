@@ -1,0 +1,30 @@
+turn 1: 50 sentences, gap none, over 0, under 0, order 0, K 11
+turn 2: 62 sentences, gap Queries, keys and values at sentence 22, over 1, under 0, order 9, K 11
+turn 3: 73 sentences, gap Token embedding at sentence 33, over 2, under 0, order 1, K 16
+turn 4: 63 sentences, gap Token embedding at sentence 16, over 1, under 0, order 4, K 16
+turn 5: 58 sentences, gap none, over 0, under 0, order 0, K 18
+turn 6: 72 sentences, gap Next-token prediction at sentence 20, over 2, under 1, order 4, K 19
+turn 7: 72 sentences, gap Transformer block at sentence 22, over 3, under 0, order 1, K 20
+turn 8: 86 sentences, gap Attention head at sentence 17, over 3, under 0, order 3, K 20
+turn 9: 67 sentences, gap Attention head at sentence 1, over 6, under 0, order 2, K 20
+turn 10: 115 sentences, gap Weighted average of vectors at sentence 23, over 0, under 4, order 2, K 20
+turn 11: 59 sentences, gap none, over 0, under 0, order 0, K 22
+turn 12: 121 sentences, gap none, over 0, under 1, order 0, K 28
+turn 13: 111 sentences, gap none, over 0, under 0, order 0, K 33
+turn 14: 111 sentences, gap none, over 0, under 1, order 0, K 42
+turn 15: 52 sentences, gap none, over 0, under 0, order 0, K 42
+turn 16: 33 sentences, gap none, over 0, under 0, order 0, K 43
+turn 17: 42 sentences, gap none, over 0, under 0, order 0, K 43
+turn 18: 26 sentences, gap none, over 0, under 0, order 0, K 43
+turn 19: 29 sentences, gap Positional embedding at sentence 6, over 1, under 0, order 0, K 43
+turn 20: 62 sentences, gap none, over 0, under 0, order 0, K 44
+turn 21: 35 sentences, gap none, over 0, under 0, order 0, K 44
+turn 22: 52 sentences, gap none, over 0, under 0, order 0, K 45
+turn 23: 45 sentences, gap none, over 0, under 1, order 0, K 45
+turn 24: 50 sentences, gap Vector length at sentence 18, over 1, under 0, order 0, K 45
+turn 25: 51 sentences, gap none, over 0, under 0, order 0, K 46
+turn 26: 43 sentences, gap none, over 0, under 0, order 0, K 46
+turn 27: 48 sentences, gap none, over 0, under 0, order 0, K 46
+turn 28: 22 sentences, gap none, over 0, under 0, order 0, K 46
+turn 29: 26 sentences, gap none, over 0, under 0, order 0, K 46
+turn 30: 53 sentences, gap none, over 0, under 2, order 0, K 48

@@ -171,6 +171,10 @@ function chip(m, t) {
   return `<span class="chip c-ok" ${at}>explained: ${nm}</span>`;
 }
 
+const uniq = (t, fn) => new Set(t.tags.filter((m) => m.concept !== "none" && fn(m)).map((m) => m.concept)).size;
+const explainedOk = (t) => uniq(t, (m) => m.does === "explains" && !t.underestimates.includes(m.concept) && !t.order_errors.includes(m.concept));
+const usedOk = (t) => uniq(t, (m) => m.does === "uses" && !t.overestimates.includes(m.concept));
+
 function dashboard() {
   if (!T.length) return `<div class="empty">This run has no turns yet.</div>`;
   const counts = {};
@@ -181,16 +185,18 @@ function dashboard() {
     const xs = T.map((t) => t.turn), go = (x) => { show("Turns"); turn(x); };
     chart(document.getElementById("k"), {kind: "line", xs: [0, ...xs], height: 200, onPick: go, series: [{name: "known", color: SERIES[0], values: [H.known.length, ...T.map((t) => t.known.length)]}]});
     chart(document.getElementById("err"), {kind: "stack", xs, onPick: go, series: [
+      {name: "explained", color: "#5fbf72", values: T.map(explainedOk)},
+      {name: "used, known", color: "#bfe8c4", values: T.map(usedOk)},
       {name: "overestimates", color: SERIES[0], values: T.map((t) => t.overestimates.length)},
       {name: "order errors", color: SERIES[1], values: T.map((t) => t.order_errors.length)},
-      {name: "underestimates", color: SERIES[2], values: T.map((t) => t.underestimates.length)}]});
+      {name: "underestimates", color: SERIES[3], values: T.map((t) => t.underestimates.length)}]});
     chart(document.getElementById("len"), {kind: "line", xs, height: 170, onPick: go, series: [
       {name: "sentences in the message", color: SERIES[0], values: T.map((t) => t.sentences.length)},
       {name: "sentence where the learner stopped", color: SERIES[1], values: T.map((t) => t.gap ? t.gap.sentence : null)}]});
   });
   return `<section><h2>Concepts the learner knows</h2><div class="sub">Turn 0 is the learner's opening question. Click a turn to read it.</div><div id="k" class="chart"></div></section>
-    <section><h2>Errors in each teacher message</h2><div class="sub">An overestimate uses a concept the learner does not know without explaining it. An order error explains a concept from concepts the learner does not know yet; the learner reads on but does not learn it. An underestimate explains a concept the learner already knows.</div><div id="err" class="chart"></div></section>
-    <div class="grid2"><section><h2>Length of each teacher message</h2><div class="sub">The learner stops reading at the first sentence that uses a concept it does not know.</div><div id="len" class="chart"></div></section>
+    <section><h2>Concepts in each teacher message</h2><div class="sub">Explained and used-known are concepts the learner had the prerequisites for. Overestimates use an unknown concept, order errors explain from an unknown concept (both stop reading), and underestimates re-explain a known concept.</div><div id="err" class="chart"></div></section>
+    <div class="grid2"><section><h2>Length of each teacher message</h2><div class="sub">The learner stops reading at the first overestimate or order error.</div><div id="len" class="chart"></div></section>
     <section><h2>Where the learner stopped</h2><div class="sub">Each bar counts the turns on which the learner stopped at that concept. The learner read the whole message on ${none === 1 ? "1 turn" : none + " turns"}.</div>
     <div class="bars">${ranked.map(([c, k]) => `<span>${esc(N[c])}</span><div class="bar" style="width:${100 * k / most}%"></div><span class="k">${k}</span>`).join("")}</div></section></div>`;
 }
@@ -240,8 +246,8 @@ function tagger(n) {
 }
 
 function table() {
-  const rows = T.map((t) => `<tr data-turn="${t.turn}"><td>${t.turn}</td><td>${t.sentences.length}</td><td>${t.gap ? N[t.gap.concept] : "read it all"}</td><td>${t.overestimates.length}</td><td>${t.order_errors.length}</td><td>${t.underestimates.length}</td><td>${t.known.length}</td></tr>`).join("");
-  return `<section><div class="sub">Click a turn to read it.</div><table><tr><th>turn</th><th>sentences</th><th>stopped at</th><th>overestimates</th><th>order errors</th><th>underestimates</th><th>concepts known</th></tr>${rows}</table></section>`;
+  const rows = T.map((t) => `<tr data-turn="${t.turn}"><td>${t.turn}</td><td>${t.sentences.length}</td><td>${t.gap ? N[t.gap.concept] : "read it all"}</td><td>${explainedOk(t)}</td><td>${usedOk(t)}</td><td>${t.overestimates.length}</td><td>${t.order_errors.length}</td><td>${t.underestimates.length}</td><td>${t.known.length}</td></tr>`).join("");
+  return `<section><div class="sub">Click a turn to read it.</div><table><tr><th>turn</th><th>sentences</th><th>stopped at</th><th>explained</th><th>used, known</th><th>overestimates</th><th>order errors</th><th>underestimates</th><th>concepts known</th></tr>${rows}</table></section>`;
 }
 
 // The graph panel shows what the learner knew before the chosen turn, and why a chosen concept was learnable or not.
@@ -413,7 +419,7 @@ def experiment_page(side: str, name: str, readme: str, runs: list[dict]) -> str:
         else ""
     )
     table = (
-        "<section><table><tr><th>learner</th><th>turns</th><th>known at the start</th><th>known at the end</th>"
+        "<section><table><tr><th>run</th><th>turns</th><th>known at the start</th><th>known at the end</th>"
         f"<th>reached the goal</th></tr>{rows}</table></section>"
         if runs
         else ""

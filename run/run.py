@@ -3,10 +3,10 @@
 Each turn the teacher writes a message, the tagger (an LLM) tags which graph concepts each sentence explains or uses,
 the scorer (a program) finds the errors and the first gap, K grows by what was taught before the gap, and the learner
 replies (a program from templates, or an LLM told where it got lost). The learner says where it stopped reading and
-names the concepts it lacked there. The run ends when the goal concept joins K, or after the turn limit. The graph's
-task says what the teacher must teach and what the student asks. The persona says which concepts the student knows,
-and nothing about who the student is, so the teacher starts with no prior about the student. The tagger sees each
-concept's description; the learner sees only names.
+names the concepts it lacked there. The run ends when a route of the goal concept is in K, or after the turn limit.
+The graph's task says what the teacher must teach and what the student asks. The persona says which concepts the
+student knows, and nothing about who the student is, so the teacher starts with no prior about the student. The tagger
+sees each concept's description; the learner sees only names.
 
 The run's folder gets turns.jsonl: a header line with the settings, the git commit, the graph and the system prompts,
 then one line per turn with every agent's exact input and output.
@@ -23,13 +23,14 @@ from pathlib import Path
 
 import prompts
 from llm import ask, ask_json
-from scorer import frontier, score
+from scorer import frontier, score, teachable
 
 HERE = Path(__file__).parent
 GRAPH_FILE = HERE.parent / "knowledge-graph" / "transformer.json"
 GRAPH = json.loads(GRAPH_FILE.read_text())
 PERSONAS = GRAPH_FILE.parent / "personas"
 IDS = list(GRAPH["concepts"])
+TAG_IDS = [c for c in IDS if c != GRAPH["goal"]]
 TAGS_SCHEMA = {
     "type": "object",
     "properties": {
@@ -40,9 +41,9 @@ TAGS_SCHEMA = {
                 "properties": {
                     "sentence": {"type": "integer"},
                     "does": {"type": "string", "enum": ["explains", "uses", "mentions", "pictures", "asks"]},
-                    "concept": {"type": "string", "enum": [*IDS, "none"]},
+                    "concept": {"type": "string", "enum": [*TAG_IDS, "none"]},
                     "quote": {"type": "string"},
-                    "built_from": {"type": "array", "items": {"type": "string", "enum": IDS}},
+                    "built_from": {"type": "array", "items": {"type": "string", "enum": TAG_IDS}},
                 },
                 "required": ["sentence", "does", "concept", "quote", "built_from"],
                 "additionalProperties": False,
@@ -77,7 +78,9 @@ def concept_list() -> str:
     """Return the graph's concepts as the tagger reads them: grouped under topic headings, basic to advanced."""
     out = []
     for topic, title in GRAPH["topics"].items():
-        ids = sorted((c for c in IDS if GRAPH["concepts"][c]["topic"] == topic), key=lambda c: (depth(c), IDS.index(c)))
+        ids = sorted(
+            (c for c in TAG_IDS if GRAPH["concepts"][c]["topic"] == topic), key=lambda c: (depth(c), IDS.index(c))
+        )
         out.append(f"## {title}")
         out += [f"{c}: {name(c)}. {GRAPH['concepts'][c]['about']}" for c in ids]
         out.append("")
@@ -151,10 +154,18 @@ def learner_note(s, sents: list[str], known: set[str], done: bool, pictures: lis
         lines.append("You now understand how a transformer works. Say so and thank the teacher.")
     elif s.gap:
         i = s.gap["sentence"]
-        lines.append(
-            f'You stopped reading at sentence {i}: "{sents[i - 1]}". You did not read the rest of the message.'
+        lacked = " and ".join(name(c) for c in s.gap["missing"])
+        why = (
+            f"that sentence explains {name(s.gap['concept'])} using {lacked}"
+            if s.gap["does"] == "explains"
+            else f'"{s.gap["quote"]}" relies on {lacked}'
+            if s.gap["quote"]
+            else f"that sentence relies on {lacked}"
         )
-        lines.append(f"You do not know {' and '.join(name(c) for c in s.gap['missing'])}.")
+        lines.append(
+            f'You stopped reading at sentence {i} ("{sents[i - 1]}") and did not read the rest, '
+            f"because {why}, which you do not know yet."
+        )
     else:
         lines.append("You read the whole message.")
     for c in pictures:
@@ -179,7 +190,7 @@ def main() -> None:
         raise SystemExit(f"persona {a.persona} is for the graph {persona['graph']}, not {GRAPH_FILE.stem}")
     teacher_system = prompts.TEACHER.replace("{task}", GRAPH["task"]["teacher"])
     if a.teacher_sees_concepts:
-        names = "\n".join(f"- {name(c)}" for c in IDS if c != GRAPH["goal"])
+        names = "\n".join(f"- {name(c)}" for c in TAG_IDS)
         teacher_system += prompts.TEACHER_CONCEPTS.replace("{names}", names)
     opening = GRAPH["task"]["student"]
     learner_system = prompts.LEARNER
@@ -216,6 +227,9 @@ def main() -> None:
         before = set(known)
         s = score(before, tags)
         known |= set(s.learned)
+        if GRAPH["goal"] not in known and teachable(GRAPH, GRAPH["goal"], known):
+            s.learned.append(GRAPH["goal"])
+            known.add(GRAPH["goal"])
         done = GRAPH["goal"] in known
         pictures = pictures_only(s, tags, known)
         note = None

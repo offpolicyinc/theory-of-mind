@@ -16,7 +16,7 @@ import random
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from run import GRAPH, PERSONAS, name, tag, tagger_turn
+from run import PERSONAS, name, tag, tagger_turn
 from scorer import score, upgrade
 
 

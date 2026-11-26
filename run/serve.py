@@ -44,18 +44,6 @@ def graph_of(header: dict) -> dict:
     return json.loads(shown) if commit and shown else json.loads((GRAPHS / "transformer.json").read_text())
 
 
-def label(folder: Path) -> str:
-    """Return a run's name for people, such as "LLM learner", read from its settings.
-
-    Runs made before the vagueness levels were removed also name their level.
-    """
-    with open(folder / "turns.jsonl") as f:
-        settings = json.loads(f.readline())["header"]["settings"]
-    if settings["learner"] != "llm":
-        return "Program learner"
-    return f"LLM learner, vagueness {settings['vagueness']}" if "vagueness" in settings else "LLM learner"
-
-
 def experiments() -> list[Path]:
     """Return the experiment folders, sorted by name, so by number."""
     return sorted(p for p in EXPERIMENTS.iterdir() if p.is_dir() and not p.name.startswith("."))
@@ -67,7 +55,7 @@ def side(active: str) -> str:
         {
             "name": e.name,
             "href": f"/{e.name}/",
-            "runs": [{"label": label(r), "href": f"/{e.name}/{r.name}"} for r in run_folders(e)],
+            "runs": [{"label": r.name, "href": f"/{e.name}/{r.name}"} for r in run_folders(e)],
         }
         for e in experiments()
     ]
@@ -82,7 +70,7 @@ def experiment(e: Path) -> str:
         h, turns = lines[0]["header"], lines[1:]
         runs.append(
             {
-                "label": label(r),
+                "label": r.name,
                 "href": f"/{e.name}/{r.name}",
                 "start": len(h["known"]),
                 "k": [len(t["known"]) for t in turns],
@@ -112,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
         elif len(parts) == 2 and (EXPERIMENTS / parts[0] / parts[1] / "turns.jsonl").exists():
             folder = EXPERIMENTS / parts[0] / parts[1]
             lines = read_turns(folder)
-            lines[0]["header"]["label"] = label(folder)
+            lines[0]["header"]["label"] = folder.name
             lines[0]["header"]["graph"] = graph_of(lines[0]["header"])
             for turn in lines[1:]:
                 turn["tags"] = upgrade(turn["tags"])
