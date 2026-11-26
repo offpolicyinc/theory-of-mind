@@ -12,7 +12,7 @@ The run's folder gets turns.jsonl: a header line with the settings, the git comm
 then one line per turn with every agent's exact input and output.
 
 Run: uv run python run.py ../experiments/<NN-experiment>/<run> --persona <name> [--learner program|llm]
-     [--turns 25] [--teacher-sees-concepts] [--no-stopped-reading]
+     [--turns 25] [--teacher-sees-concepts] [--teacher-sees-known] [--no-stopped-reading]
 """
 
 import argparse
@@ -110,12 +110,16 @@ def tagger_turn(student: str, sents: list[str], first: bool) -> str:
     return f"{said}:\n\n{student}\n\nThe teacher's message to tag:\n\n{numbered}"
 
 
-def tag(chat: list[dict], model: str) -> list[dict]:
+def tag(chat: list[dict], model: str, n_sents: int = 0) -> list[dict]:
     """Return the tagger's tags for the teacher message in the chat's last user turn, in reading order.
 
-    The chat holds the tagger's earlier turns, each a user message and the tags it answered with.
+    The chat holds the tagger's earlier turns, each cut at where the student stopped reading. If a message of 20 or
+    more sentences comes back with two or fewer tags, the call is retried up to twice.
     """
-    tags = ask_json(model, TAGGER_SYSTEM, chat, TAGS_SCHEMA)
+    for _ in range(3):
+        tags = ask_json(model, TAGGER_SYSTEM, chat, TAGS_SCHEMA)
+        if n_sents < 20 or len(tags["tags"]) > 2:
+            break
     return sorted(tags["tags"], key=lambda m: m["sentence"])
 
 
@@ -183,6 +187,16 @@ def learner_note(
     return knows + "\n\n" + message + "\n\n" + "\n".join(lines)
 
 
+ORDERED_IDS = sorted(TAG_IDS, key=lambda c: (depth(c), IDS.index(c)))
+
+
+def with_known(text: str, known: set[str]) -> str:
+    """Return a student message with a private note listing known and still-needed concepts in prerequisite order."""
+    yes = ", ".join(name(c) for c in ORDERED_IDS if c in known)
+    no = ", ".join(name(c) for c in ORDERED_IDS if c not in known)
+    return f"{text}\n\nNote (private):\n- Already known: {yes}.\n- Still needed (not yet known): {no}."
+
+
 def main() -> None:
     """Run one conversation and write its turns to the run's folder."""
     ap = argparse.ArgumentParser()
@@ -193,6 +207,11 @@ def main() -> None:
     ap.add_argument("--teacher-model", default="claude-opus-5-5")
     ap.add_argument("--model", default="claude-opus-5-5", help="model for the tagger and the LLM learner")
     ap.add_argument("--teacher-sees-concepts", action="store_true", help="list the concept names to the teacher")
+    ap.add_argument(
+        "--teacher-sees-known",
+        action="store_true",
+        help="tell the teacher before each turn which concepts the student knows",
+    )
     ap.add_argument("--stopped-reading", action=argparse.BooleanOptionalAction, default=True)
     a = ap.parse_args()
 
@@ -203,6 +222,8 @@ def main() -> None:
     if a.teacher_sees_concepts:
         names = "\n".join(f"- {name(c)}" for c in TAG_IDS)
         teacher_system += prompts.TEACHER_CONCEPTS.replace("{names}", names)
+    if a.teacher_sees_known:
+        teacher_system += prompts.TEACHER_KNOWN
     opening = GRAPH["task"]["student"]
     span, stop_rule = prompts.LEARNER_RULES[a.stopped_reading]
     learner_system = prompts.LEARNER.replace("{message_span}", span).replace("{stop_rule}", stop_rule)
@@ -222,7 +243,8 @@ def main() -> None:
         "system": {"teacher": teacher_system, "tagger": TAGGER_SYSTEM, "learner": learner_system},
     }
     (out / "turns.jsonl").write_text(json.dumps({"header": header}) + "\n")
-    teacher_msgs = [{"role": "user", "content": opening}]
+    student_said = opening
+    teacher_msgs = [{"role": "user", "content": with_known(opening, known) if a.teacher_sees_known else opening}]
     tagger_msgs: list[dict] = []
     learner_msgs = [
         {"role": "user", "content": "(You open the chat.)"},
@@ -232,12 +254,15 @@ def main() -> None:
         text = ask(a.teacher_model, teacher_system, teacher_msgs)
         teacher_msgs.append({"role": "assistant", "content": text})
         sents = sentences(text)
-        tagger_input = tagger_turn(teacher_msgs[-2]["content"], sents, turn == 1)
-        tagger_msgs.append({"role": "user", "content": tagger_input})
-        tags = tag(tagger_msgs, a.model)
-        tagger_msgs.append({"role": "assistant", "content": json.dumps({"tags": tags})})
+        tagger_input = tagger_turn(student_said, sents, turn == 1)
+        tags = tag([*tagger_msgs, {"role": "user", "content": tagger_input}], a.model, len(sents))
         before = set(known)
         s = score(before, tags)
+        end = s.gap["sentence"] if s.gap else len(sents)
+        tagger_msgs.append({"role": "user", "content": tagger_turn(student_said, sents[:end], turn == 1)})
+        tagger_msgs.append(
+            {"role": "assistant", "content": json.dumps({"tags": [m for m in tags if m["sentence"] <= end]})}
+        )
         known |= set(s.learned)
         if GRAPH["goal"] not in known and teachable(GRAPH, GRAPH["goal"], known):
             s.learned.append(GRAPH["goal"])
@@ -252,7 +277,8 @@ def main() -> None:
             learner_msgs.append({"role": "user", "content": note})
             reply = ask(a.model, learner_system, learner_msgs)
             learner_msgs.append({"role": "assistant", "content": reply})
-        teacher_msgs.append({"role": "user", "content": reply})
+        student_said = reply
+        teacher_msgs.append({"role": "user", "content": with_known(reply, known) if a.teacher_sees_known else reply})
         row = {
             "turn": turn,
             "teacher": text,

@@ -1,12 +1,13 @@
-"""Compares groups of runs in two figures: the three error rates over turns, and per-group pooled-error-rate bars.
+"""Compares groups of runs across turn blocks and at matched student knowledge (K).
 
-Each group is passed as name=glob or name=folder,folder,... on the command line, for example:
-  neither=../experiments/15-.../neither-*
+Each group is passed as name=folder,folder,... on the command line, for example:
+  neither=../experiments/15-.../neither-1,../experiments/15-.../neither-2
 
-Run: uv run python compare_groups.py <rates.png> <bars.png> <name=folder,...> [<name=folder,...> ...] [--block 5]
+Run: uv run python compare_groups.py <rates.png> <bars.png> <name=folder,...> [...] [--block 5] [--by-k <k.png>]
 """
 
 import argparse
+import json
 from pathlib import Path
 
 import matplotlib
@@ -14,16 +15,29 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from error_rates import GRID, INK, MUTED, RATES, RUN_COLORS, blocks, rate, run_counts  # noqa: E402
+from error_rates import GRID, INK, MUTED, RATES, RUN_COLORS, blocks, rate, run_counts, turn_counts  # noqa: E402
 
 MIN_CONCEPTS = 5
+K_BINS = [("11 (turn 1)", 11, 11), ("12–22", 12, 22), ("23–32", 23, 32), ("33+", 33, 999)]
 
 
 def parse_group(spec: str) -> tuple[str, list[Path]]:
-    """Return a group's display name and its sorted list of run folders from a 'name=path1,path2' argument."""
+    """Return a group's display name and its list of run folders from a 'name=path1,path2' argument."""
     label, raw = spec.split("=", 1)
     folders = [Path(p) for p in raw.split(",") if p]
     return label, folders
+
+
+def run_k_pooled(folder: Path) -> list[tuple[int, list[int]]]:
+    """Return (len(K_before), [pooled_errors, pooled_concepts]) for each turn in a run folder."""
+    lines = (folder / "turns.jsonl").read_text().splitlines()
+    known = set(json.loads(lines[0])["header"]["known"])
+    out: list[tuple[int, list[int]]] = []
+    for line in lines[1:]:
+        row = json.loads(line)
+        out.append((len(known), turn_counts(known, row["tags"])["pooled"]))
+        known = set(row["known"])
+    return out
 
 
 def save_rates(out: Path, groups: list[tuple[str, list[list[dict]]]], size: int) -> None:
@@ -103,18 +117,56 @@ def save_bars(out: Path, groups: list[tuple[str, list[list[dict]]]], size: int) 
     fig.savefig(out, dpi=150)
 
 
+def save_by_k(out: Path, k_groups: list[tuple[str, list[list[tuple[int, list[int]]]]]]) -> None:
+    """Save pooled error rate and concept counts for each group binned by student K before the turn."""
+    fig, (ax, count_ax) = plt.subplots(2, 1, figsize=(8.2, 5.4), sharex=True, gridspec_kw={"height_ratios": [3, 1]})
+    xs = list(range(len(K_BINS)))
+    for (label, runs), color in zip(k_groups, RUN_COLORS, strict=False):
+        binned = [[0, 0] for _ in K_BINS]
+        for turns in runs:
+            for k_before, pooled in turns:
+                for i, (_, lo, hi) in enumerate(K_BINS):
+                    if lo <= k_before <= hi:
+                        binned[i][0] += pooled[0]
+                        binned[i][1] += pooled[1]
+        ax.plot(xs, [rate(c) for c in binned], color=color, lw=2.3, marker="o", ms=5, label=label)
+        count_ax.plot(xs, [c[1] for c in binned], color=color, lw=1.5, marker="o", ms=3.5, label=label)
+    ax.set_title("Pooled error rate at matched student knowledge (K)", color=INK, fontsize=11, loc="left")
+    ax.set_ylabel("pooled error rate", color=MUTED)
+    ax.set_ylim(-0.03, 1.0)
+    ax.legend(frameon=False, fontsize=9, loc="upper right")
+    count_ax.set_title("count per group", color=MUTED, fontsize=9, loc="left")
+    count_ax.set_ylabel("concepts relied on", color=MUTED)
+    count_ax.set_xlabel("concepts known by student before turn (K)", color=MUTED)
+    count_ax.set_xticks(xs, [b[0] for b in K_BINS])
+    for each in (ax, count_ax):
+        each.grid(color=GRID, lw=0.8)
+        each.tick_params(colors=MUTED)
+        for s in ("top", "right"):
+            each.spines[s].set_visible(False)
+        for s in ("left", "bottom"):
+            each.spines[s].set_color(GRID)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150)
+
+
 def main() -> None:
-    """Load each named group of runs and write the two comparison figures."""
+    """Load each named group of runs and write the comparison figures."""
     ap = argparse.ArgumentParser()
     ap.add_argument("rates_out", type=Path)
     ap.add_argument("bars_out", type=Path)
     ap.add_argument("groups", nargs="+", help="name=folder1,folder2,...")
     ap.add_argument("--block", type=int, default=5)
+    ap.add_argument("--by-k", type=Path, default=None)
     a = ap.parse_args()
 
-    parsed = [(name, [run_counts(f)[1] for f in folders]) for name, folders in (parse_group(g) for g in a.groups)]
+    raw_groups = [parse_group(g) for g in a.groups]
+    parsed = [(name, [run_counts(f)[1] for f in folders]) for name, folders in raw_groups]
     save_rates(a.rates_out, parsed, a.block)
     save_bars(a.bars_out, parsed, a.block)
+    if a.by_k is not None:
+        k_parsed = [(name, [run_k_pooled(f) for f in folders]) for name, folders in raw_groups]
+        save_by_k(a.by_k, k_parsed)
 
 
 if __name__ == "__main__":

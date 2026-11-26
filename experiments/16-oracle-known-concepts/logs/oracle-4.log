@@ -1,0 +1,10 @@
+turn 1: 58 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 15
+turn 2: 55 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 21
+turn 3: 73 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 28
+turn 4: 67 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 32
+turn 5: 80 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 38
+turn 6: 82 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 41
+turn 7: 94 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 47
+turn 8: 102 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 58
+turn 9: 72 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 62
+goal reached

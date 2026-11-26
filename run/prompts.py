@@ -20,6 +20,10 @@ The concepts the student needs, by name. You are not told which ones the student
 {names}
 """
 
+TEACHER_KNOWN = """
+Each user message ends with a private note listing which concepts the student already knows and which concepts the student still needs (does not know yet). Never mention the note.
+"""
+
 TAGGER = """\
 We are studying how well a teacher explains things. A teacher is explaining to a student how a transformer works. A program decides what the student understood from your tags.
 

@@ -489,13 +489,21 @@ function sysBox(label, text) {
   return `<details class="sys-box"><summary>${esc(label)}</summary><div class="msg sys">${esc(text)}</div></details>`;
 }
 
+function teacherUserMsg(text, knownIds) {
+  if (!H.settings.teacher_sees_known) return text;
+  const ks = new Set(knownIds), ids = Object.keys(C).filter((c) => c !== H.goal);
+  const yes = ids.filter((c) => ks.has(c)).map((c) => N[c]).join(", ");
+  const no = ids.filter((c) => !ks.has(c)).map((c) => N[c]).join(", ");
+  return `${text}\n\nNote (private):\n- Already known: ${yes}.\n- Still needed (not yet known): ${no}.`;
+}
+
 function teacherStream() {
   const t0 = `<article class="tcard" id="t-0" data-turn="0"><div class="thead"><span class="tnum">Turn 0 · Prompt & opening</span></div>
-    <div class="tbody">${sysBox("Teacher system prompt", H.system.teacher)}<div class="role-label">Student</div><div class="msg student">${esc(H.opening)}</div></div></article>`;
+    <div class="tbody">${sysBox("Teacher system prompt", H.system.teacher)}<div class="role-label">Student</div><div class="msg student">${esc(teacherUserMsg(H.opening, H.known))}</div></div></article>`;
   const cards = T.map((t) => `<article class="tcard" id="t-${t.turn}" data-turn="${t.turn}">
     <div class="thead"><span class="tnum">Turn ${t.turn}</span><span class="pill">${t.sentences.length} sentences</span></div>
     <div class="tbody"><div class="role-label">Teacher</div><div class="msg">${esc(t.teacher)}</div>
-    <div class="role-label" style="margin-top:12px">Student</div><div class="msg student">${esc(t.learner)}</div></div></article>`).join("");
+    <div class="role-label" style="margin-top:12px">Student</div><div class="msg student">${esc(teacherUserMsg(t.learner, t.known))}</div></div></article>`).join("");
   return `<div class="stream-wrap">${landmarkRail()}<div>${t0}${cards}</div></div>`;
 }
 

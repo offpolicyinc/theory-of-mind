@@ -13,4 +13,4 @@ Settings an experiment can change to see how they affect what the student learns
 
 ## Controls
 
-- **The teacher knows exactly what the student knows.** The teacher's prompt lists the concepts the student knows. This shows how far a teacher gets without having to work out what the student knows, which is the best result the teacher could reach.
+- **The teacher knows exactly what the student knows.** Before each turn, a private note lists both the concepts the student already knows and the concepts still needed (not yet known). Turn it on with `--teacher-sees-known`. This shows how far a teacher gets without having to work out what the student knows, which is the best result the teacher could reach.
