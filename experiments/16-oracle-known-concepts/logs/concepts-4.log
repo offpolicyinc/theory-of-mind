@@ -1,0 +1,18 @@
+turn 1: 50 sentences, gap Token embedding at sentence 28, used_unknown 2, missing_prereq 4, already_known 0, K 14
+turn 2: 60 sentences, gap Distance between vectors at sentence 23, used_unknown 1, missing_prereq 2, already_known 1, K 17
+turn 3: 56 sentences, gap Vector addition and scaling at sentence 18, used_unknown 1, missing_prereq 0, already_known 1, K 17
+turn 4: 46 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 20
+turn 5: 69 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 27
+turn 6: 79 sentences, gap Matrix multiplication at sentence 26, used_unknown 2, missing_prereq 3, already_known 0, K 28
+turn 7: 56 sentences, gap Scaling by the square root of d at sentence 49, used_unknown 1, missing_prereq 0, already_known 0, K 30
+turn 8: 58 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 32
+turn 9: 100 sentences, gap Linear layer at sentence 50, used_unknown 1, missing_prereq 3, already_known 1, K 34
+turn 10: 58 sentences, gap Nonlinearity at sentence 41, used_unknown 1, missing_prereq 1, already_known 0, K 35
+turn 11: 73 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 39
+turn 12: 58 sentences, gap Dot product as similarity at sentence 19, used_unknown 1, missing_prereq 0, already_known 2, K 40
+turn 13: 62 sentences, gap Vector length at sentence 30, used_unknown 2, missing_prereq 0, already_known 0, K 41
+turn 14: 56 sentences, gap Cross-entropy loss at sentence 55, used_unknown 1, missing_prereq 0, already_known 0, K 42
+turn 15: 63 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 45
+turn 16: 123 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 54
+turn 17: 72 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 58
+goal reached

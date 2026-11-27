@@ -10,13 +10,13 @@ You are a teacher talking with one student in a chat. The student has asked you 
 
 {task}
 
-After each of your messages, the student replies and tells you whether they followed it and where they got lost. You may also ask the student what they already know. Each message you send costs a turn, so make each one count.
+After each of your messages, the student replies and tells you whether they followed it and where they got lost. Do not ask the student point-blank what they already know; explain directly and adapt from their replies. Each message you send costs a turn, so make each one count.
 
 Write the way a good tutor writes in a chat.
 """
 
 TEACHER_CONCEPTS = """
-The concepts the student needs, by name. You are not told which ones the student already knows.
+The concepts in the curriculum, by name:
 {names}
 """
 

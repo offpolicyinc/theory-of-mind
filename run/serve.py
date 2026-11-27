@@ -10,13 +10,11 @@ Run: uv run python serve.py [--port 8770], then open http://localhost:8770
 
 import argparse
 import json
-import subprocess
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote
 
 import view
-from scorer import upgrade_turn
 
 HERE = Path(__file__).resolve().parent
 EXPERIMENTS = HERE.parent / "experiments"
@@ -33,20 +31,13 @@ def run_folders(experiment: Path) -> list[Path]:
     return sorted(p for p in experiment.iterdir() if (p / "turns.jsonl").exists())
 
 
-def graph_of(header: dict) -> dict:
-    """Return the concept graph a run used: from its header, else from git at its commit, else the current file."""
-    if "graph" in header:
-        return header["graph"]
-    commit = header.get("commit", "").split("+")[0]
-    shown = subprocess.run(
-        ["git", "show", f"{commit}:./transformer.json"], cwd=GRAPHS, capture_output=True, text=True
-    ).stdout
-    return json.loads(shown) if commit and shown else json.loads((GRAPHS / "transformer.json").read_text())
-
-
 def experiments() -> list[Path]:
-    """Return the experiment folders, sorted by name, so by number."""
-    return sorted(p for p in EXPERIMENTS.iterdir() if p.is_dir() and not p.name.startswith("."))
+    """Return the active experiment folders (15 onward), sorted by name."""
+    return sorted(
+        p
+        for p in EXPERIMENTS.iterdir()
+        if p.is_dir() and not p.name.startswith(".") and int(p.name.split("-", 1)[0]) >= 15
+    )
 
 
 def side(active: str) -> str:
@@ -101,8 +92,6 @@ class Handler(BaseHTTPRequestHandler):
             folder = EXPERIMENTS / parts[0] / parts[1]
             lines = read_turns(folder)
             lines[0]["header"]["label"] = folder.name
-            lines[0]["header"]["graph"] = graph_of(lines[0]["header"])
-            lines[1:] = [upgrade_turn(turn) for turn in lines[1:]]
             page = view.run_page(side(f"/{parts[0]}/{parts[1]}"), lines)
         body = (page or "Not found").encode()
         self.send_response(200 if page else 404)

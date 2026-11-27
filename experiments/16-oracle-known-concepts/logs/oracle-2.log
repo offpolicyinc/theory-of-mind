@@ -1,9 +1,25 @@
-turn 1: 55 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 17
-turn 2: 44 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 22
-turn 3: 59 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 30
-turn 4: 58 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 36
-turn 5: 70 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 40
-turn 6: 90 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 48
-turn 7: 101 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
-turn 8: 70 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 62
-goal reached
+turn 1: 60 sentences, gap Distance between vectors at sentence 48, used_unknown 1, missing_prereq 0, already_known 0, K 17
+turn 2: 50 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 23
+turn 3: 59 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 33
+turn 4: 87 sentences, gap MLP at sentence 57, used_unknown 0, missing_prereq 4, already_known 0, K 39
+turn 5: 41 sentences, gap Nonlinearity at sentence 19, used_unknown 1, missing_prereq 1, already_known 0, K 39
+turn 6: 41 sentences, gap Nonlinearity at sentence 11, used_unknown 1, missing_prereq 1, already_known 0, K 39
+turn 7: 35 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 41
+turn 8: 106 sentences, gap Unembedding and logits at sentence 45, used_unknown 2, missing_prereq 0, already_known 0, K 49
+turn 9: 36 sentences, gap Features in a vector at sentence 7, used_unknown 1, missing_prereq 0, already_known 0, K 49
+turn 10: 51 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 50
+turn 11: 82 sentences, gap Transformer block at sentence 69, used_unknown 0, missing_prereq 2, already_known 0, K 56
+turn 12: 61 sentences, gap Transformer block at sentence 51, used_unknown 1, missing_prereq 0, already_known 0, K 57
+turn 13: 47 sentences, gap Transformer forward pass at sentence 41, used_unknown 0, missing_prereq 1, already_known 0, K 58
+turn 14: 52 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+turn 15: 45 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+turn 16: 27 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+turn 17: 8 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+turn 18: 21 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+turn 19: 4 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+turn 20: 4 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+turn 21: 1 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+turn 22: 1 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+turn 23: 1 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+turn 24: 1 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+turn 25: 1 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59

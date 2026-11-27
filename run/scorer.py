@@ -44,43 +44,6 @@ def frontier(graph: dict, known: set[str]) -> list[str]:
     return [c for c in graph["concepts"] if c not in known and teachable(graph, c, known)]
 
 
-def upgrade(tags: list | dict) -> list[dict]:
-    """Return a message's tags as one list of {sentence, does, concept, quote}, also from the older four-list form."""
-    if isinstance(tags, list):
-        return tags
-    does = {"explained": "explains", "used": "uses"}
-    out = [
-        {"sentence": m["sentence"], "does": does[m["status"]], "concept": m["concept"], "quote": m["quote"]}
-        for m in tags["mentions"]
-    ]
-    out += [
-        {"sentence": q["sentence"], "does": "asks", "concept": q["concept"], "quote": ""}
-        for q in tags.get("questions", [])
-    ]
-    out += [
-        {"sentence": a["sentence"], "does": "pictures", "concept": a["concept"], "quote": ""}
-        for a in tags.get("analogies", [])
-    ]
-    out += [
-        {"sentence": m["sentence"], "does": "uses", "concept": "none", "quote": m["idea"]}
-        for m in tags.get("missing", [])
-    ]
-    return sorted(out, key=lambda x: x["sentence"])
-
-
-def upgrade_turn(turn: dict) -> dict:
-    """Return a turn record upgraded to the current field and tag names, also from older runs."""
-    out = {**turn, "tags": upgrade(turn["tags"])}
-    for new, old in (
-        ("used_unknown", "overestimates"),
-        ("explained_missing_prereq", "order_errors"),
-        ("explained_already_known", "underestimates"),
-    ):
-        if new not in out:
-            out[new] = out.pop(old, [])
-    return out
-
-
 def score(known: set[str], tags: list[dict]) -> Score:
     """Return the Score of one message, given K before the message and the tagger's tags in reading order.
 

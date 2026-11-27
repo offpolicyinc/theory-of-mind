@@ -1,8 +1,8 @@
 """Renders the viewer's pages as HTML strings: an experiment comparison page, or a continuous-scroll run page.
 
-The left sidebar lists experiments, collapsing experiments before 15 into expandable titles and keeping 15 onward
-open. Each run page has an Overview dashboard, continuous-scroll tabs (Turns, Teacher, Student, Tagger) beside a
-sticky turn-landmark rail and live-synced knowledge graph, and a summary Table tab.
+The left sidebar lists experiments and their runs. Each run page has an Overview dashboard, continuous-scroll tabs
+(Turns, Teacher, Student, Tagger) beside a sticky turn-landmark rail and live-synced knowledge graph, and a summary
+Table tab.
 
 Not run on its own; the viewer server imports it.
 """
@@ -674,20 +674,12 @@ if (withTurns.length) {
 """
 
 
-def _exp_number(name: str) -> int:
-    """Return the leading integer prefix of an experiment folder name, or 99 when unnumbered."""
-    head = name.split("-", 1)[0]
-    return int(head) if head.isdigit() else 99
-
-
 def sidebar(experiments: list[dict], active: str) -> str:
-    """Return the sidebar HTML: experiments < 15 collapsed by default, >= 15 and active expanded."""
+    """Return the sidebar HTML with each experiment expanded."""
     out = ['<div class="brand">Theory of Mind</div>']
     for e in experiments:
         is_exp = e["href"] == active
         has_active_run = any(r["href"] == active for r in e["runs"])
-        is_open = _exp_number(e["name"]) >= 15 or is_exp or has_active_run
-        open_attr = " open" if is_open else ""
         active_attr = ' data-active="1"' if (is_exp or has_active_run) else ""
         sum_cls = ' class="on"' if is_exp else ""
         runs_html = (
@@ -700,7 +692,7 @@ def sidebar(experiments: list[dict], active: str) -> str:
             else '<div class="none">no runs</div>'
         )
         out.append(
-            f'<details class="eg" data-exp="{html.escape(e["name"])}"{open_attr}{active_attr}>'
+            f'<details class="eg" data-exp="{html.escape(e["name"])}" open{active_attr}>'
             f'<summary{sum_cls}><span class="chev">▸</span>'
             f'<a class="exp-link" href="{html.escape(e["href"])}">{html.escape(e["name"])}</a>'
             f'<span class="cnt">{len(e["runs"])}</span></summary>'

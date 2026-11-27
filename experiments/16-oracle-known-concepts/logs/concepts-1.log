@@ -1,0 +1,7 @@
+turn 1: 65 sentences, gap Token embedding at sentence 43, used_unknown 1, missing_prereq 2, already_known 0, K 14
+turn 2: 56 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 21
+turn 3: 67 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 27
+turn 4: 82 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 33
+turn 5: 100 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 41
+turn 6: 133 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 55
+goal reached

@@ -1,13 +1,11 @@
-turn 1: 64 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 20
-turn 2: 66 sentences, gap Similar contexts, similar vectors at sentence 24, used_unknown 1, missing_prereq 0, already_known 0, K 22
-turn 3: 42 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 24
-turn 4: 18 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 24
-turn 5: 46 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 27
-turn 6: 56 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 33
-turn 7: 70 sentences, gap Matrix multiplication at sentence 44, used_unknown 1, missing_prereq 1, already_known 0, K 37
-turn 8: 48 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 39
-turn 9: 52 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 41
-turn 10: 60 sentences, gap Features as directions at sentence 11, used_unknown 1, missing_prereq 0, already_known 1, K 41
-turn 11: 70 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 46
-turn 12: 84 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+turn 1: 63 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 18
+turn 2: 65 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 23
+turn 3: 74 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 29
+turn 4: 67 sentences, gap Matrix multiplication at sentence 59, used_unknown 1, missing_prereq 1, already_known 1, K 35
+turn 5: 64 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 38
+turn 6: 88 sentences, gap Linear layer at sentence 11, used_unknown 1, missing_prereq 5, already_known 0, K 38
+turn 7: 47 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 41
+turn 8: 65 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 46
+turn 9: 78 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 56
+turn 10: 75 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 61
 goal reached

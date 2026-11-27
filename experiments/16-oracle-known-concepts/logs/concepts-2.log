@@ -1,0 +1,25 @@
+turn 1: 65 sentences, gap Token embedding at sentence 31, used_unknown 1, missing_prereq 3, already_known 0, K 12
+turn 2: 62 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 20
+turn 3: 79 sentences, gap Next-token prediction at sentence 68, used_unknown 1, missing_prereq 0, already_known 3, K 24
+turn 4: 45 sentences, gap Generating text at sentence 35, used_unknown 0, missing_prereq 1, already_known 0, K 25
+turn 5: 77 sentences, gap Next-token prediction at sentence 61, used_unknown 1, missing_prereq 0, already_known 0, K 31
+turn 6: 78 sentences, gap Next-token prediction at sentence 16, used_unknown 2, missing_prereq 4, already_known 1, K 31
+turn 7: 50 sentences, gap Cross-entropy loss at sentence 34, used_unknown 1, missing_prereq 5, already_known 0, K 32
+turn 8: 39 sentences, gap Cross-entropy loss at sentence 2, used_unknown 1, missing_prereq 4, already_known 0, K 32
+turn 9: 38 sentences, gap Language-model loss at sentence 35, used_unknown 0, missing_prereq 1, already_known 0, K 34
+turn 10: 59 sentences, gap Language-model loss at sentence 2, used_unknown 2, missing_prereq 4, already_known 0, K 34
+turn 11: 39 sentences, gap Language-model loss at sentence 15, used_unknown 2, missing_prereq 2, already_known 0, K 34
+turn 12: 37 sentences, gap Language-model loss at sentence 3, used_unknown 3, missing_prereq 1, already_known 0, K 34
+turn 13: 35 sentences, gap Language-model loss at sentence 8, used_unknown 2, missing_prereq 0, already_known 0, K 34
+turn 14: 32 sentences, gap Language-model loss at sentence 10, used_unknown 3, missing_prereq 0, already_known 0, K 34
+turn 15: 40 sentences, gap Language-model loss at sentence 9, used_unknown 2, missing_prereq 3, already_known 0, K 34
+turn 16: 50 sentences, gap Language-model loss at sentence 2, used_unknown 2, missing_prereq 6, already_known 0, K 34
+turn 17: 45 sentences, gap Partial derivatives at sentence 15, used_unknown 1, missing_prereq 3, already_known 0, K 34
+turn 18: 39 sentences, gap Partial derivatives at sentence 4, used_unknown 1, missing_prereq 4, already_known 0, K 34
+turn 19: 40 sentences, gap Partial derivatives at sentence 15, used_unknown 4, missing_prereq 1, already_known 0, K 34
+turn 20: 42 sentences, gap Loss function at sentence 12, used_unknown 2, missing_prereq 3, already_known 0, K 34
+turn 21: 44 sentences, gap Chain rule at sentence 37, used_unknown 0, missing_prereq 2, already_known 0, K 35
+turn 22: 53 sentences, gap Backpropagation at sentence 50, used_unknown 0, missing_prereq 1, already_known 0, K 37
+turn 23: 45 sentences, gap Backpropagation at sentence 30, used_unknown 0, missing_prereq 1, already_known 1, K 37
+turn 24: 40 sentences, gap Backpropagation at sentence 33, used_unknown 0, missing_prereq 1, already_known 0, K 37
+turn 25: 32 sentences, gap Partial derivatives at sentence 2, used_unknown 1, missing_prereq 0, already_known 0, K 37

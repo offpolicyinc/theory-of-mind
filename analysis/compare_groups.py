@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from error_rates import GRID, INK, MUTED, RATES, RUN_COLORS, blocks, rate, run_counts, turn_counts  # noqa: E402
 
 MIN_CONCEPTS = 5
-K_BINS = [("11 (turn 1)", 11, 11), ("12–22", 12, 22), ("23–32", 23, 32), ("33+", 33, 999)]
+K_BINS = [("11", 11, 11), ("12–22", 12, 22), ("23–32", 23, 32), ("33+", 33, 999)]
 
 
 def parse_group(spec: str) -> tuple[str, list[Path]]:

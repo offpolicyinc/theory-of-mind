@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from run import PERSONAS, name, tag, tagger_turn
-from scorer import score, upgrade
+from scorer import score
 
 
 def load(folder: Path) -> list[dict]:
@@ -28,13 +28,13 @@ def load(folder: Path) -> list[dict]:
     """
     lines = [json.loads(x) for x in (folder / "turns.jsonl").read_text().splitlines() if x]
     header = lines[0]["header"]
-    persona = header["settings"].get("persona") or header["settings"]["known"]
+    persona = header["settings"]["persona"]
     start = json.loads((PERSONAS / f"{persona}.json").read_text())["known"]
     known, student, chat, items = sorted(set(header["known"]) | set(start)), header["opening"], [], []
     for t in lines[1:]:
         chat = chat + [{"role": "user", "content": tagger_turn(student, t["sentences"], t["turn"] == 1)}]
         items.append({"run": folder.name, "turn": t["turn"], "chat": chat, "known": known})
-        chat = chat + [{"role": "assistant", "content": json.dumps({"tags": upgrade(t["tags"])})}]
+        chat = chat + [{"role": "assistant", "content": json.dumps({"tags": t["tags"]})}]
         student, known = t["learner"], sorted(set(t["known"]) | set(start))
     return items
 

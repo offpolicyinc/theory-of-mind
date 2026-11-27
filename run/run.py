@@ -127,7 +127,9 @@ def commit() -> str:
     """Return the git commit of the code, with "+changes" appended when the code or graph differs from it."""
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=HERE, capture_output=True, text=True).stdout.strip()
     paths = [".", "../knowledge-graph"]
-    dirty = subprocess.run(["git", "status", "--porcelain", *paths], cwd=HERE, capture_output=True, text=True).stdout
+    dirty = subprocess.run(
+        ["git", "status", "--porcelain", "-uno", *paths], cwd=HERE, capture_output=True, text=True
+    ).stdout
     return head + ("+changes" if dirty.strip() else "")
 
 
@@ -187,13 +189,13 @@ def learner_note(
     return knows + "\n\n" + message + "\n\n" + "\n".join(lines)
 
 
-ORDERED_IDS = sorted(TAG_IDS, key=lambda c: (depth(c), IDS.index(c)))
+ALPHA_IDS = sorted(TAG_IDS, key=lambda c: name(c).lower())
 
 
 def with_known(text: str, known: set[str]) -> str:
-    """Return a student message with a private note listing known and still-needed concepts in prerequisite order."""
-    yes = ", ".join(name(c) for c in ORDERED_IDS if c in known)
-    no = ", ".join(name(c) for c in ORDERED_IDS if c not in known)
+    """Return a student message with a private note listing known and still-needed concepts alphabetically."""
+    yes = ", ".join(name(c) for c in ALPHA_IDS if c in known)
+    no = ", ".join(name(c) for c in ALPHA_IDS if c not in known)
     return f"{text}\n\nNote (private):\n- Already known: {yes}.\n- Still needed (not yet known): {no}."
 
 
@@ -220,7 +222,7 @@ def main() -> None:
         raise SystemExit(f"persona {a.persona} is for the graph {persona['graph']}, not {GRAPH_FILE.stem}")
     teacher_system = prompts.TEACHER.replace("{task}", GRAPH["task"]["teacher"])
     if a.teacher_sees_concepts:
-        names = "\n".join(f"- {name(c)}" for c in TAG_IDS)
+        names = "\n".join(f"- {name(c)}" for c in ALPHA_IDS)
         teacher_system += prompts.TEACHER_CONCEPTS.replace("{names}", names)
     if a.teacher_sees_known:
         teacher_system += prompts.TEACHER_KNOWN

@@ -1,0 +1,7 @@
+turn 1: 80 sentences, gap Matrices at sentence 42, used_unknown 4, missing_prereq 3, already_known 0, K 14
+turn 2: 80 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 24
+turn 3: 54 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 29
+turn 4: 66 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 2, K 35
+turn 5: 68 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 42
+turn 6: 97 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 56
+goal reached
