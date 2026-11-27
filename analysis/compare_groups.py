@@ -1,4 +1,4 @@
-"""Compares groups of runs across turn blocks and at matched student knowledge (K).
+"""Compares groups of runs across turn blocks and at matched student knowledge (K), equal-weighted per run.
 
 Each group is passed as name=folder,folder,... on the command line, for example:
   neither=../experiments/15-.../neither-1,../experiments/15-.../neither-2
@@ -21,6 +21,12 @@ MIN_CONCEPTS = 5
 K_BINS = [("11", 11, 11), ("12–22", 12, 22), ("23–32", 23, 32), ("33+", 33, 999)]
 
 
+def mean_rate(pairs: list[list[int]]) -> float:
+    """Return the unweighted mean of each run's error rate across runs that have at least one label."""
+    vals = [c[0] / c[1] for c in pairs if c[1] > 0]
+    return sum(vals) / len(vals) if vals else float("nan")
+
+
 def parse_group(spec: str) -> tuple[str, list[Path]]:
     """Return a group's display name and its list of run folders from a 'name=path1,path2' argument."""
     label, raw = spec.split("=", 1)
@@ -41,7 +47,7 @@ def run_k_pooled(folder: Path) -> list[tuple[int, list[int]]]:
 
 
 def save_rates(out: Path, groups: list[tuple[str, list[list[dict]]]], size: int) -> None:
-    """Save a three-panel line plot comparing each group's pooled error rates across blocks of turns."""
+    """Save a three-panel line plot comparing each group's per-run mean error rates across blocks of turns."""
     fig, grid = plt.subplots(
         2, len(RATES), figsize=(13.2, 5.5), sharex=True, squeeze=False, gridspec_kw={"height_ratios": [3, 1]}
     )
@@ -49,18 +55,20 @@ def save_rates(out: Path, groups: list[tuple[str, list[list[dict]]]], size: int)
         n_blocks = max(max(len(blocks(t, size)) for t in runs) for _, runs in groups)
         x = [i * size + (size + 1) / 2 for i in range(n_blocks)]
         for (label, runs), color in zip(groups, RUN_COLORS, strict=False):
-            pooled = [[0, 0] for _ in range(n_blocks)]
-            for per_turn in runs:
-                for i, c in enumerate(blocks(per_turn, size)):
-                    pooled[i][0] += c[r][0]
-                    pooled[i][1] += c[r][1]
-            ax.plot(x, [rate(c) for c in pooled], color=color, lw=2.2, marker="o", ms=4, label=label)
-            count_ax.plot(x, [c[1] for c in pooled], color=color, lw=1.5, marker="o", ms=3, label=label)
+            run_blocks = [blocks(per_turn, size) for per_turn in runs]
+            per_block = [[b[i][r] for b in run_blocks if i < len(b)] for i in range(n_blocks)]
+            ax.plot(x, [mean_rate(cs) for cs in per_block], color=color, lw=2.2, marker="o", ms=4, label=label)
+            count_ax.plot(
+                x, [sum(1 for c in cs if c[1] > 0) for cs in per_block], color=color, lw=1.5, marker="o", ms=3
+            )
         ax.set_title(RATES[r], color=INK, fontsize=11, loc="left")
         ax.set_ylim(0, 1)
-        count_ax.set_title("count per group", color=MUTED, fontsize=9, loc="left")
-        count_ax.set_ylabel("concepts relied on" if r == "pooled" else "labels", color=MUTED)
-        count_ax.set_xlabel(f"turn (each point pools {size} turns)", color=MUTED)
+        max_runs = max(len(runs) for _, runs in groups)
+        count_ax.set_ylim(0, max_runs + 0.5)
+        count_ax.set_yticks(range(0, max_runs + 1, max(1, max_runs // 4)))
+        count_ax.set_title("active runs per group", color=MUTED, fontsize=9, loc="left")
+        count_ax.set_ylabel("runs", color=MUTED)
+        count_ax.set_xlabel(f"turn (each point averages runs over {size} turns)", color=MUTED)
         for each in (ax, count_ax):
             each.grid(color=GRID, lw=0.8)
             each.tick_params(colors=MUTED)
@@ -68,24 +76,23 @@ def save_rates(out: Path, groups: list[tuple[str, list[list[dict]]]], size: int)
                 each.spines[s].set_visible(False)
             for s in ("left", "bottom"):
                 each.spines[s].set_color(GRID)
-    grid[0][0].set_ylabel("error rate", color=MUTED)
+    grid[0][0].set_ylabel("mean per-run error rate", color=MUTED)
     grid[0][-1].legend(frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(1, 1))
     fig.tight_layout()
     fig.savefig(out, dpi=150)
 
 
 def save_bars(out: Path, groups: list[tuple[str, list[list[dict]]]], size: int) -> None:
-    """Save one panel per group with pooled-error-rate bars and individual repeat dots."""
+    """Save one panel per group with per-run mean pooled-error-rate bars and individual repeat dots."""
     n_groups = len(groups)
     n_blocks = max(max(len(blocks(t, size)) for t in runs) for _, runs in groups)
     fig, axes = plt.subplots(1, n_groups, figsize=(3.4 * n_groups, 4.2), sharey=True, squeeze=False)
     for ax, (label, runs), group_color in zip(axes[0], groups, RUN_COLORS, strict=False):
-        total = [[0, 0] for _ in range(n_blocks)]
+        per_block: list[list[list[int]]] = [[] for _ in range(n_blocks)]
         for k, per_turn in enumerate(runs):
             b = [c["pooled"] for c in blocks(per_turn, size)]
             for i, c in enumerate(b):
-                total[i][0] += c[0]
-                total[i][1] += c[1]
+                per_block[i].append(c)
             shown = [i for i, c in enumerate(b) if c[1] >= MIN_CONCEPTS]
             offset = (k - (len(runs) - 1) / 2) * 0.14
             ax.scatter(
@@ -97,10 +104,11 @@ def save_bars(out: Path, groups: list[tuple[str, list[list[dict]]]], size: int) 
                 edgecolor="white",
                 linewidth=0.9,
             )
-        ax.bar(range(n_blocks), [rate(c) for c in total], width=0.72, color="#d5d4cd", zorder=2)
-        for i, c in enumerate(total):
-            if c[1]:
-                ax.text(i, 0.02, f"{c[0]}/{c[1]}", ha="center", color=INK, fontsize=7.5, zorder=4)
+        ax.bar(range(n_blocks), [mean_rate(cs) for cs in per_block], width=0.72, color="#d5d4cd", zorder=2)
+        for i, cs in enumerate(per_block):
+            n_active = sum(1 for c in cs if c[1] > 0)
+            if n_active:
+                ax.text(i, 0.02, f"n={n_active}", ha="center", color=INK, fontsize=7.5, zorder=4)
         ax.set_title(label, color=INK, fontsize=11, loc="left")
         ax.set_xticks(range(n_blocks), [f"{i * size + 1}-{(i + 1) * size}" for i in range(n_blocks)], fontsize=8.5)
         ax.set_xlabel("turns", color=MUTED)
@@ -112,31 +120,39 @@ def save_bars(out: Path, groups: list[tuple[str, list[list[dict]]]], size: int) 
             ax.spines[s].set_visible(False)
         for s in ("left", "bottom"):
             ax.spines[s].set_color(GRID)
-    axes[0][0].set_ylabel("pooled error rate", color=MUTED)
+    axes[0][0].set_ylabel("mean per-run pooled error rate", color=MUTED)
     fig.tight_layout()
     fig.savefig(out, dpi=150)
 
 
 def save_by_k(out: Path, k_groups: list[tuple[str, list[list[tuple[int, list[int]]]]]]) -> None:
-    """Save pooled error rate and concept counts for each group binned by student K before the turn."""
+    """Save per-run mean pooled error rate for each group binned by student K before the turn."""
     fig, (ax, count_ax) = plt.subplots(2, 1, figsize=(8.2, 5.4), sharex=True, gridspec_kw={"height_ratios": [3, 1]})
     xs = list(range(len(K_BINS)))
     for (label, runs), color in zip(k_groups, RUN_COLORS, strict=False):
-        binned = [[0, 0] for _ in K_BINS]
+        per_bin: list[list[list[int]]] = [[] for _ in K_BINS]
         for turns in runs:
+            run_bins = [[0, 0] for _ in K_BINS]
             for k_before, pooled in turns:
                 for i, (_, lo, hi) in enumerate(K_BINS):
                     if lo <= k_before <= hi:
-                        binned[i][0] += pooled[0]
-                        binned[i][1] += pooled[1]
-        ax.plot(xs, [rate(c) for c in binned], color=color, lw=2.3, marker="o", ms=5, label=label)
-        count_ax.plot(xs, [c[1] for c in binned], color=color, lw=1.5, marker="o", ms=3.5, label=label)
-    ax.set_title("Pooled error rate at matched student knowledge (K)", color=INK, fontsize=11, loc="left")
-    ax.set_ylabel("pooled error rate", color=MUTED)
+                        run_bins[i][0] += pooled[0]
+                        run_bins[i][1] += pooled[1]
+            for i, c in enumerate(run_bins):
+                per_bin[i].append(c)
+        ax.plot(xs, [mean_rate(cs) for cs in per_bin], color=color, lw=2.3, marker="o", ms=5, label=label)
+        count_ax.plot(
+            xs, [sum(1 for c in cs if c[1] > 0) for cs in per_bin], color=color, lw=1.5, marker="o", ms=3.5, label=label
+        )
+    ax.set_title("Mean per-run pooled error rate at matched student knowledge (K)", color=INK, fontsize=11, loc="left")
+    ax.set_ylabel("mean per-run pooled error rate", color=MUTED)
     ax.set_ylim(-0.03, 1.0)
     ax.legend(frameon=False, fontsize=9, loc="upper right")
-    count_ax.set_title("count per group", color=MUTED, fontsize=9, loc="left")
-    count_ax.set_ylabel("concepts relied on", color=MUTED)
+    max_runs = max(len(runs) for _, runs in k_groups)
+    count_ax.set_ylim(0, max_runs + 0.5)
+    count_ax.set_yticks(range(0, max_runs + 1, max(1, max_runs // 4)))
+    count_ax.set_title("runs contributing to bin", color=MUTED, fontsize=9, loc="left")
+    count_ax.set_ylabel("runs", color=MUTED)
     count_ax.set_xlabel("concepts known by student before turn (K)", color=MUTED)
     count_ax.set_xticks(xs, [b[0] for b in K_BINS])
     for each in (ax, count_ax):

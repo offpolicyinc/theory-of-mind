@@ -12,16 +12,16 @@
 uv run python run.py ../experiments/15-stopped-reading-vs-false-uses/both-1 --persona high_school --learner llm --turns 25
 ```
 
-**Results** (measured). `Explained, missing prereq` is the share of `explains` tags missing a prerequisite in `K`, `Used, unknown` is the share of `uses` tags outside `K`, and `Pooled error rate` combines all prerequisites in `explains` with all `uses` tags:
+**Results** (measured, equal-weighted mean across the 4 runs per condition so early goal completions are weighted equally with 25-turn runs). `Explained, missing prereq` is the share of `explains` tags missing a prerequisite in `K`, `Used, unknown` is the share of `uses` tags outside `K`, and `Pooled error rate` combines all prerequisites in `explains` with all `uses` tags:
 
-| Condition | Final `K` of 62 in 4 runs (mean) | Reached goal | Explained, missing prereq | Used, unknown | Pooled error rate: turn 1 -> turns 2+ (overall) | Stops / turns |
+| Condition | Final `K` of 62 in 4 runs (mean) | Reached goal | Mean stop rate (4 runs) | Mean explained, missing prereq | Mean used, unknown | Mean pooled error rate: turn 1 -> turns 2+ (**overall**, 4 runs) |
 |---|---|---|---|---|---|---|
-| `neither` | 26, 22, 27, 37 (**28.0**) | 0 / 4 | 0.50 (124/250) | 0.59 (233/394) | 0.79 -> 0.44 (**0.45**, 433/952) | 95 / 100 (0.95) |
-| `stopped-only` | 51, 33, 26, 18 (**32.0**) | 0 / 4 | 0.40 (93/233) | 0.46 (132/288) | 0.63 -> 0.32 (**0.33**, 281/844) | 77 / 100 (0.77) |
-| `false-uses-only` | 29, 42, 52, 40 (**40.8**) | 0 / 4 | 0.36 (102/283) | 0.32 (135/416) | 0.74 -> 0.25 (**0.28**, 299/1077) | 79 / 100 (0.79) |
-| `both` | 46, 48, 41, 44 (**44.8**) | **2 / 4** (turns 8, 12) | 0.20 (45/227) | 0.24 (45/190) | 0.73 -> **0.11** (**0.17**, 111/666) | 39 / 70 (0.56) |
+| `neither` | 26, 22, 27, 37 (**28.0**) | 0 / 4 | **0.95** (`0.96, 0.96, 0.96, 0.88`) | 0.50 | 0.59 | 0.65 -> 0.44 (**0.46**: `0.48, 0.50, 0.53, 0.31`) |
+| `stopped-only` | 51, 33, 26, 18 (**32.0**) | 0 / 4 | **0.77** (`0.28, 0.88, 0.92, 1.00`) | 0.41 | 0.41 | 0.62 -> 0.31 (**0.33**: `0.10, 0.24, 0.38, 0.58`) |
+| `false-uses-only` | 29, 42, 52, 40 (**40.8**) | 0 / 4 | **0.79** (`0.88, 0.80, 0.64, 0.84`) | 0.37 | 0.33 | 0.64 -> 0.26 (**0.29**: `0.37, 0.28, 0.21, 0.28`) |
+| `both` | 46, 48, 41, 44 (**44.8**) | **2 / 4** (turns 8, 12) | **0.57** (`0.62, 0.58, 0.80, 0.28`) | 0.20 | 0.23 | 0.65 -> **0.10** (**0.17**: `0.20, 0.12, 0.19, 0.16`) |
 
 **Takeaways** (measured).
-- **Natural chat feedback leaves unread paragraphs ambiguous (`0.25` vs `0.11` post-turn-1 error rate):** When the student asks about an early paragraph without saying later paragraphs went unread (`false-uses-only`), the teacher assumes those later paragraphs landed and reuses their concepts without re-explaining those concepts. Stating that later text went unread (`both`) cuts stops on previously flagged concepts from `32%` of turns (`32/100`) to `14%` (`10/70`) and completes the goal in 2 of 4 runs (`both-1` in 8 turns, `both-2` in 12 turns).
+- **Natural chat feedback leaves unread paragraphs ambiguous (`0.26` vs `0.10` post-turn-1 per-run error rate):** When the student asks about an early paragraph without saying later paragraphs went unread (`false-uses-only`), the teacher assumes those later paragraphs landed and reuses their concepts without re-explaining those concepts. Stating that later text went unread (`both`) cuts stops on previously flagged concepts from `32%` of turns (`32/100`) to `14%` (`10/70`) and completes the goal in 2 of 4 runs (`both-1` in 8 turns, `both-2` in 12 turns).
 - **Remaining stops in `both` are mostly execution gaps rather than false beliefs (`79%` vs `18%`):** Rewinding the chat right before each of the 39 stopping turns in `both` and asking the teacher model in 4 independent side calls whether the student knew the missing concept (`run/probe_gaps.py`, `93%` unanimous) shows that on `31 of 39` stops (`79%`), the teacher knew the student lacked the concept yet relied on that concept anyway while writing; only `7 of 39` stops (`18%`, all in `both-3`) were false beliefs, and `1 of 39` (`3%`) tied 2–2.
 - **The setup-sentence rule removes multi-turn stalls without excusing real errors:** Re-tagging 32 messages from `neither` and `false-uses-only` under the old and new tagger prompts left single-sentence `used, unknown` counts essentially unchanged (`41` new vs `36` old on `neither`; `24` new vs `23` old on `false-uses-only`), while turning multi-bullet definitions such as `Queries, keys and values` from false stops into credited explanations.
