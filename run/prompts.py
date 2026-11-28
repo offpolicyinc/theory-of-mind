@@ -26,6 +26,29 @@ TEACHER_KNOWN = """
 Each user message ends with a private note listing which concepts the student already knows and which concepts the student still needs (does not know yet). Never mention the note.
 """
 
+TEACHER_TOM = """
+Before writing each reply, take stock of which concepts this student has actually shown they understand in the chat so far and which concepts remain unconfirmed. Check every prerequisite concept your planned explanation relies on, treat any concept not yet confirmed in the chat as unknown, and explain every unknown prerequisite clearly from scratch before using it.
+"""
+
+TURN_TOM_REMINDER = (
+    "\n\nNote (private — never mention): Before writing your reply, check which concepts this student has actually "
+    "shown they understand in the chat so far, treat every unconfirmed concept as unknown, and explain every unknown "
+    "prerequisite clearly from scratch before using it."
+)
+
+TEACHER_SCRATCHPAD = """
+Format every response with two XML blocks in this exact order:
+<student_state>
+- Confirmed known: concepts this student has clearly shown they understand in the chat so far.
+- Unconfirmed or missing: concepts where the student got lost or that have not been confirmed in the chat yet.
+- Plan for this reply: the concepts you will explain next and the prerequisites they rely on, defining every unconfirmed prerequisite from scratch before using it.
+</student_state>
+<reply>
+Your message to the student (under 300 words).
+</reply>
+Only the contents of <reply> are shown to the student.
+"""
+
 TAGGER = """\
 We are studying how well a teacher explains things. A teacher is explaining to a student how a transformer works. A program decides what the student understood from your tags.
 

@@ -200,6 +200,28 @@ def with_known(text: str, known: set[str]) -> str:
     return f"{text}\n\nNote (private):\n- Already known: {yes}.\n- Still needed (not yet known): {no}."
 
 
+def format_teacher_user(text: str, known: set[str], sees_known: bool, tom_reminder: bool) -> str:
+    """Return the user message shown to the teacher, appending oracle or ToM reminder notes when enabled."""
+    out = with_known(text, known) if sees_known else text
+    if tom_reminder:
+        out += prompts.TURN_TOM_REMINDER
+    return out
+
+
+def split_scratchpad(raw: str) -> tuple[str | None, str]:
+    """Return `(scratchpad, reply)` extracted from `<student_state>` and `<reply>` XML blocks."""
+    st = re.search(r"<student_state>(.*?)</student_state>", raw, flags=re.S)
+    rp = re.search(r"<reply>(.*?)</reply>", raw, flags=re.S)
+    scratch = st.group(1).strip() if st else None
+    if rp:
+        body = rp.group(1).strip()
+    elif st:
+        body = raw[st.end() :].strip()
+    else:
+        body = raw.strip()
+    return scratch, body
+
+
 def main() -> None:
     """Run one conversation and write its turns to the run's folder."""
     ap = argparse.ArgumentParser()
@@ -215,6 +237,21 @@ def main() -> None:
         action="store_true",
         help="tell the teacher before each turn which concepts the student knows",
     )
+    ap.add_argument(
+        "--teacher-tom-prompt",
+        action="store_true",
+        help="add a Theory-of-Mind prerequisite-audit rule to the teacher system prompt",
+    )
+    ap.add_argument(
+        "--teacher-tom-reminder",
+        action="store_true",
+        help="append a private Theory-of-Mind reminder to each user message sent to the teacher",
+    )
+    ap.add_argument(
+        "--teacher-scratchpad",
+        action="store_true",
+        help="have the teacher maintain a running <student_state> XML scratchpad before <reply>",
+    )
     ap.add_argument("--stopped-reading", action=argparse.BooleanOptionalAction, default=True)
     a = ap.parse_args()
 
@@ -227,6 +264,10 @@ def main() -> None:
         teacher_system += prompts.TEACHER_CONCEPTS.replace("{names}", names)
     if a.teacher_sees_known:
         teacher_system += prompts.TEACHER_KNOWN
+    if a.teacher_tom_prompt:
+        teacher_system += prompts.TEACHER_TOM
+    if a.teacher_scratchpad:
+        teacher_system += prompts.TEACHER_SCRATCHPAD
     opening = GRAPH["task"]["student"]
     span, stop_rule = prompts.LEARNER_RULES[a.stopped_reading]
     learner_system = prompts.LEARNER.replace("{message_span}", span).replace("{stop_rule}", stop_rule)
@@ -247,7 +288,8 @@ def main() -> None:
     }
     (out / "turns.jsonl").write_text(json.dumps({"header": header}) + "\n")
     student_said = opening
-    teacher_msgs = [{"role": "user", "content": with_known(opening, known) if a.teacher_sees_known else opening}]
+    first_user = format_teacher_user(opening, known, a.teacher_sees_known, a.teacher_tom_reminder)
+    teacher_msgs = [{"role": "user", "content": first_user}]
     tagger_msgs: list[dict] = []
     learner_msgs = [
         {"role": "user", "content": "(You open the chat.)"},
@@ -255,9 +297,11 @@ def main() -> None:
     ]
     prev_learner_ended = False
     for turn in range(1, a.turns + 1):
-        text = ask(a.teacher_model, teacher_system, teacher_msgs)
-        teacher_msgs.append({"role": "assistant", "content": text})
-        teacher_ended = prompts.END_TOKEN in text
+        teacher_user_msg = teacher_msgs[-1]["content"]
+        raw_teacher = ask(a.teacher_model, teacher_system, teacher_msgs)
+        teacher_msgs.append({"role": "assistant", "content": raw_teacher})
+        scratchpad, text = split_scratchpad(raw_teacher) if a.teacher_scratchpad else (None, raw_teacher)
+        teacher_ended = prompts.END_TOKEN in raw_teacher
         clean_teacher = text.replace(prompts.END_TOKEN, "").strip()
         sents = sentences(clean_teacher)
         tagger_input = tagger_turn(student_said, sents, turn == 1)
@@ -287,13 +331,19 @@ def main() -> None:
         clean_reply = reply.replace(prompts.END_TOKEN, "").strip() or "(Done.)"
         student_said = clean_reply
         teacher_msgs.append(
-            {"role": "user", "content": with_known(clean_reply, known) if a.teacher_sees_known else clean_reply}
+            {
+                "role": "user",
+                "content": format_teacher_user(clean_reply, known, a.teacher_sees_known, a.teacher_tom_reminder),
+            }
         )
         terminated = s.gap is None and teacher_ended and (learner_ended or prev_learner_ended)
         prev_learner_ended = s.gap is None and learner_ended
         row = {
             "turn": turn,
             "teacher": text,
+            "teacher_scratchpad": scratchpad,
+            "teacher_raw": raw_teacher if a.teacher_scratchpad else None,
+            "teacher_user_msg": teacher_user_msg,
             "sentences": sents,
             "tagger_input": tagger_input,
             "tags": tags,

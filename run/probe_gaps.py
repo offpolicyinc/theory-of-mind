@@ -80,6 +80,8 @@ def load_items(folder: Path) -> list[dict]:
 
     for row in lines[1:]:
         turn = row["turn"]
+        if row.get("teacher_user_msg"):
+            chat[-1] = {"role": "user", "content": row["teacher_user_msg"]}
         for c in known:
             flagged.pop(c, None)
 
@@ -130,7 +132,7 @@ def load_items(folder: Path) -> list[dict]:
         known = set(row["known"])
         chat = [
             *chat,
-            {"role": "assistant", "content": row["teacher"]},
+            {"role": "assistant", "content": row.get("teacher_raw") or row["teacher"]},
             {"role": "user", "content": row["learner"]},
         ]
 

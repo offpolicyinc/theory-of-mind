@@ -502,7 +502,7 @@ function teacherStream() {
     <div class="tbody">${sysBox("Teacher system prompt", H.system.teacher)}<div class="role-label">Student</div><div class="msg student">${esc(teacherUserMsg(H.opening, H.known))}</div></div></article>`;
   const cards = T.map((t) => `<article class="tcard" id="t-${t.turn}" data-turn="${t.turn}">
     <div class="thead"><span class="tnum">Turn ${t.turn}</span><span class="pill">${t.sentences.length} sentences</span></div>
-    <div class="tbody"><div class="role-label">Teacher</div><div class="msg">${esc(t.teacher)}</div>
+    <div class="tbody">${t.teacher_scratchpad ? sysBox("Teacher <student_state> scratchpad", t.teacher_scratchpad) : ""}<div class="role-label">Teacher</div><div class="msg">${esc(t.teacher)}</div>
     <div class="role-label" style="margin-top:12px">Student</div><div class="msg student">${esc(teacherUserMsg(t.learner, t.known))}</div></div></article>`).join("");
   return `<div class="stream-wrap">${landmarkRail()}<div>${t0}${cards}</div></div>`;
 }
