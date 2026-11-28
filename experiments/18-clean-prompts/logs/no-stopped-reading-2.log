@@ -1,0 +1,25 @@
+turn 1: 24 sentences, gap Token embedding at sentence 4, used_unknown 0, missing_prereq 7, already_known 0, K 12
+turn 2: 32 sentences, gap Next-token prediction at sentence 19, used_unknown 1, missing_prereq 2, already_known 0, K 16
+turn 3: 27 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 21
+turn 4: 30 sentences, gap Residual connections at sentence 3, used_unknown 3, missing_prereq 9, already_known 0, K 21
+turn 5: 34 sentences, gap Attention head at sentence 18, used_unknown 2, missing_prereq 0, already_known 0, K 23
+turn 6: 34 sentences, gap Backpropagation at sentence 30, used_unknown 1, missing_prereq 0, already_known 0, K 25
+turn 7: 34 sentences, gap Partial derivatives at sentence 2, used_unknown 2, missing_prereq 4, already_known 0, K 25
+turn 8: 33 sentences, gap Next-token prediction at sentence 15, used_unknown 2, missing_prereq 2, already_known 0, K 27
+turn 9: 37 sentences, gap Language-model loss at sentence 17, used_unknown 0, missing_prereq 2, already_known 0, K 28
+turn 10: 36 sentences, gap Language-model loss at sentence 10, used_unknown 3, missing_prereq 3, already_known 0, K 28
+turn 11: 30 sentences, gap Training a transformer at sentence 10, used_unknown 1, missing_prereq 3, already_known 0, K 28
+turn 12: 34 sentences, gap Training a transformer at sentence 9, used_unknown 0, missing_prereq 3, already_known 0, K 28
+turn 13: 26 sentences, gap Parameters at sentence 3, used_unknown 5, missing_prereq 1, already_known 0, K 28
+turn 14: 30 sentences, gap Derivatives at sentence 13, used_unknown 1, missing_prereq 2, already_known 0, K 29
+turn 15: 36 sentences, gap Derivatives at sentence 7, used_unknown 1, missing_prereq 3, already_known 0, K 29
+turn 16: 30 sentences, gap Backpropagation at sentence 30, used_unknown 0, missing_prereq 1, already_known 0, K 30
+turn 17: 25 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 34
+turn 18: 40 sentences, gap Generating text at sentence 14, used_unknown 0, missing_prereq 1, already_known 0, K 34
+turn 19: 22 sentences, gap Generating text at sentence 17, used_unknown 1, missing_prereq 0, already_known 0, K 34
+turn 20: 35 sentences, gap Next-token prediction at sentence 1, used_unknown 1, missing_prereq 2, already_known 0, K 34
+turn 21: 29 sentences, gap Greedy decoding at sentence 17, used_unknown 0, missing_prereq 2, already_known 0, K 34
+turn 22: 29 sentences, gap Greedy decoding at sentence 2, used_unknown 0, missing_prereq 2, already_known 0, K 34
+turn 23: 31 sentences, gap Greedy decoding at sentence 3, used_unknown 0, missing_prereq 2, already_known 0, K 34
+turn 24: 23 sentences, gap Greedy decoding at sentence 4, used_unknown 0, missing_prereq 2, already_known 0, K 34
+turn 25: 28 sentences, gap Greedy decoding at sentence 5, used_unknown 0, missing_prereq 2, already_known 0, K 34

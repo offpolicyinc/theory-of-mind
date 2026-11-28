@@ -1,0 +1,21 @@
+turn 1: 29 sentences, gap Token embedding at sentence 6, used_unknown 1, missing_prereq 7, already_known 0, K 12
+turn 2: 24 sentences, gap Next-token prediction at sentence 17, used_unknown 1, missing_prereq 0, already_known 0, K 17
+turn 3: 32 sentences, gap Unembedding and logits at sentence 17, used_unknown 0, missing_prereq 4, already_known 0, K 17
+turn 4: 28 sentences, gap Matrix times vector at sentence 16, used_unknown 0, missing_prereq 2, already_known 0, K 18
+turn 5: 26 sentences, gap Matrix times vector at sentence 3, used_unknown 0, missing_prereq 2, already_known 1, K 18
+turn 6: 24 sentences, gap Unembedding and logits at sentence 4, used_unknown 0, missing_prereq 2, already_known 1, K 18
+turn 7: 21 sentences, gap Vector length at sentence 3, used_unknown 3, missing_prereq 2, already_known 1, K 18
+turn 8: 22 sentences, gap Unembedding and logits at sentence 13, used_unknown 3, missing_prereq 0, already_known 0, K 19
+turn 9: 22 sentences, gap Unembedding and logits at sentence 13, used_unknown 0, missing_prereq 3, already_known 1, K 19
+turn 10: 20 sentences, gap Matrix times vector at sentence 1, used_unknown 0, missing_prereq 2, already_known 1, K 19
+turn 11: 22 sentences, gap Unembedding and logits at sentence 13, used_unknown 2, missing_prereq 1, already_known 1, K 22
+turn 12: 23 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 25
+turn 13: 37 sentences, gap Loss function at sentence 6, used_unknown 3, missing_prereq 5, already_known 0, K 25
+turn 14: 27 sentences, gap Derivatives at sentence 14, used_unknown 1, missing_prereq 1, already_known 0, K 27
+turn 15: 27 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 29
+turn 16: 33 sentences, gap Dot product as similarity at sentence 12, used_unknown 3, missing_prereq 3, already_known 0, K 31
+turn 17: 29 sentences, gap Vector addition and scaling at sentence 18, used_unknown 1, missing_prereq 1, already_known 0, K 31
+turn 18: 31 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 33
+turn 19: 36 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 37
+turn 20: 20 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 37
+conversation terminated

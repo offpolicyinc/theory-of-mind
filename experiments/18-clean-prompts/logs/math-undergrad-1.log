@@ -1,0 +1,16 @@
+turn 1: 25 sentences, gap Token embedding at sentence 7, used_unknown 0, missing_prereq 7, already_known 0, K 27
+turn 2: 27 sentences, gap Next-token prediction at sentence 6, used_unknown 2, missing_prereq 4, already_known 0, K 29
+turn 3: 27 sentences, gap Loss function at sentence 19, used_unknown 1, missing_prereq 0, already_known 0, K 33
+turn 4: 23 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 2, K 39
+turn 5: 27 sentences, gap MLP at sentence 20, used_unknown 1, missing_prereq 2, already_known 0, K 44
+turn 6: 24 sentences, gap Features as directions at sentence 14, used_unknown 1, missing_prereq 0, already_known 0, K 45
+turn 7: 23 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 3, K 48
+turn 8: 32 sentences, gap Transformer forward pass at sentence 1, used_unknown 1, missing_prereq 0, already_known 0, K 48
+turn 9: 33 sentences, gap Transformer forward pass at sentence 10, used_unknown 0, missing_prereq 2, already_known 0, K 48
+turn 10: 21 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 51
+turn 11: 33 sentences, gap Transformer forward pass at sentence 1, used_unknown 1, missing_prereq 1, already_known 0, K 51
+turn 12: 31 sentences, gap Transformer forward pass at sentence 15, used_unknown 0, missing_prereq 2, already_known 0, K 51
+turn 13: 24 sentences, gap Transformer forward pass at sentence 20, used_unknown 1, missing_prereq 0, already_known 0, K 52
+turn 14: 30 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 54
+turn 15: 7 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 54
+conversation terminated

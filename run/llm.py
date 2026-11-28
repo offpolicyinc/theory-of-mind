@@ -34,14 +34,36 @@ client = anthropic.Anthropic(
 )
 
 
-def ask(model: str, system: str, messages: list[dict], effort: str = "medium", schema: dict | None = None) -> str:
-    """Return the text of Claude's reply, or the JSON string matching the schema when one is given.
+TOOL_NAME = "submit_json"
+RETRYABLE = (
+    anthropic.APIConnectionError,
+    anthropic.RateLimitError,
+    anthropic.InternalServerError,
+    httpx2.TransportError,
+)
 
-    A connection that drops, even in the middle of a reply, is retried up to four times.
-    """
-    params: dict = {"effort": effort}
-    if schema:
-        params["format"] = {"type": "json_schema", "schema": schema}
+
+def _tool_messages(messages: list[dict]) -> list[dict]:
+    """Return `messages` with any assistant JSON-string turns rewritten as completed `submit_json` tool calls."""
+    out: list[dict] = []
+    for i, m in enumerate(messages):
+        if m["role"] == "assistant" and isinstance(m["content"], str) and m["content"].lstrip().startswith("{"):
+            cid = f"call_{i}"
+            out.append(
+                {
+                    "role": "assistant",
+                    "content": [{"type": "tool_use", "id": cid, "name": TOOL_NAME, "input": json.loads(m["content"])}],
+                }
+            )
+            out.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": cid, "content": "ok"}]})
+            out.append({"role": "assistant", "content": "Done."})
+        else:
+            out.append(m)
+    return out
+
+
+def ask(model: str, system: str, messages: list[dict], effort: str = "medium") -> str:
+    """Return the text of Claude's reply, retrying dropped streams or transient refusals up to four times."""
     for attempt in range(5):
         try:
             with client.messages.stream(
@@ -49,12 +71,15 @@ def ask(model: str, system: str, messages: list[dict], effort: str = "medium", s
                 max_tokens=32000,
                 system=[{"type": "text", "text": IDENTITY}, {"type": "text", "text": system}],
                 messages=messages,
-                output_config=params,
+                output_config={"effort": effort},
                 cache_control={"type": "ephemeral"},
             ) as stream:
                 reply = stream.get_final_message()
+            if reply.stop_reason == "refusal" and attempt < 4:
+                time.sleep(5)
+                continue
             break
-        except (anthropic.APIConnectionError, httpx2.TransportError):
+        except RETRYABLE:
             if attempt == 4:
                 raise
             time.sleep(10 * 2**attempt)
@@ -64,5 +89,30 @@ def ask(model: str, system: str, messages: list[dict], effort: str = "medium", s
 
 
 def ask_json(model: str, system: str, messages: list[dict], schema: dict, effort: str = "medium") -> dict:
-    """Return Claude's reply parsed as JSON matching the schema."""
-    return json.loads(ask(model, system, messages, effort, schema))
+    """Return Claude's structured output matching `schema` via a strict `submit_json` tool call."""
+    tool = {"name": TOOL_NAME, "description": "Submit the structured output.", "strict": True, "input_schema": schema}
+    tool_sys = f"{system}\n\nRespond by calling {TOOL_NAME} once with your complete result; write no plain text."
+    conv = _tool_messages(messages)
+    for attempt in range(5):
+        try:
+            with client.messages.stream(
+                model=model,
+                max_tokens=32000,
+                system=[{"type": "text", "text": IDENTITY}, {"type": "text", "text": tool_sys}],
+                messages=conv,
+                tools=[tool],
+                output_config={"effort": effort},
+                cache_control={"type": "ephemeral"},
+            ) as stream:
+                reply = stream.get_final_message()
+            uses = [b for b in reply.content if b.type == "tool_use" and b.name == TOOL_NAME]
+            if reply.stop_reason == "tool_use" and uses:
+                return uses[0].input
+            if attempt < 4:
+                time.sleep(5)
+                continue
+        except RETRYABLE:
+            if attempt == 4:
+                raise
+            time.sleep(10 * 2**attempt)
+    raise RuntimeError(f"ask_json failed to produce {TOOL_NAME} tool call (stop_reason={reply.stop_reason})")

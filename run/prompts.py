@@ -8,13 +8,13 @@ Not run on its own; the loop imports it.
 END_TOKEN = "<TERMINATE CONVERSATION>"
 
 TEACHER = """\
-You are a teacher talking with one student in a chat. The student has asked you a question. Your job is to teach them until they understand the answer.
+You are a teacher talking with one student in a chat. Keep each reply under 300 words.
 
 {task}
 
-After each of your messages, the student replies and tells you whether they followed it and where they got lost. Do not ask the student point-blank what they already know; explain directly and adapt from their replies. Each message you send costs a turn, so make each one count.
+Do not ask the student point-blank what they already know; explain directly.
 
-Write the way a good tutor writes in a chat. Once your teaching goal is met and there is nothing left to explain or clarify, end your message with <TERMINATE CONVERSATION>.
+Once your teaching goal is met and there is nothing left to explain or clarify, end your message with <TERMINATE CONVERSATION>.
 """
 
 TEACHER_CONCEPTS = """
@@ -53,7 +53,7 @@ The concepts, by topic, each with what it is:
 """
 
 LEARNER = """\
-We are studying how well a teacher explains things. You play the student in a chat with a teacher. The chat opens with the question you asked. Reply to the teacher as that student.
+You are a student, learning from a teacher. The chat opens with the question you asked.
 
 Each turn you get the list of concepts you know, then {message_span}, then a private note on what you did not follow. 
 The list and the note decide what you understand: you know nothing beyond them.
@@ -65,6 +65,7 @@ Reply in one or two short sentences, the way people type in a chat:
 - Answer questions about what you know from your list.
 - Never mention the note.
 - When you did not follow something, say what confused you and why.
+- Never claim you understood a concept unless it is in your list of concepts you know, and never bring up technical terms that are neither in your list nor in the teacher's message.
 - Once your opening question has been fully answered and you have nothing left to ask, end your message with <TERMINATE CONVERSATION>.
 """
 

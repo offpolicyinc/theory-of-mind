@@ -115,11 +115,11 @@ def tag(chat: list[dict], model: str, n_sents: int = 0) -> list[dict]:
     """Return the tagger's tags for the teacher message in the chat's last user turn, in reading order.
 
     The chat holds the tagger's earlier turns, each cut before the sentence where the student stopped reading. If a
-    message of 20 or more sentences comes back with two or fewer tags, the call is retried up to twice.
+    message of six or more sentences comes back with two or fewer tags, the call is retried up to twice.
     """
     for _ in range(3):
         tags = ask_json(model, TAGGER_SYSTEM, chat, TAGS_SCHEMA)
-        if n_sents < 20 or len(tags["tags"]) > 2:
+        if n_sents < 6 or len(tags["tags"]) > 2:
             break
     return sorted(tags["tags"], key=lambda m: m["sentence"])
 

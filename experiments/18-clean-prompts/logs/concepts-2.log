@@ -1,0 +1,20 @@
+turn 1: 31 sentences, gap Token embedding at sentence 12, used_unknown 1, missing_prereq 2, already_known 0, K 13
+turn 2: 30 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 18
+turn 3: 27 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 19
+turn 4: 32 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 22
+turn 5: 28 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 27
+turn 6: 31 sentences, gap Residual connections at sentence 3, used_unknown 1, missing_prereq 0, already_known 1, K 27
+turn 7: 29 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 28
+turn 8: 31 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 29
+turn 9: 41 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 3, K 30
+turn 10: 45 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 32
+turn 11: 45 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 33
+turn 12: 41 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 37
+turn 13: 28 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 38
+turn 14: 35 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 40
+turn 15: 34 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 42
+turn 16: 36 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 44
+turn 17: 34 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 48
+turn 18: 34 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 54
+turn 19: 44 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 59
+goal reached

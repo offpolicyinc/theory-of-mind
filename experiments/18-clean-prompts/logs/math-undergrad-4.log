@@ -1,0 +1,25 @@
+turn 1: 28 sentences, gap Softmax at sentence 17, used_unknown 1, missing_prereq 2, already_known 0, K 30
+turn 2: 29 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 33
+turn 3: 21 sentences, gap Next-token prediction at sentence 5, used_unknown 1, missing_prereq 0, already_known 0, K 34
+turn 4: 25 sentences, gap Transformer forward pass at sentence 10, used_unknown 2, missing_prereq 3, already_known 0, K 34
+turn 5: 23 sentences, gap Transformer forward pass at sentence 1, used_unknown 0, missing_prereq 1, already_known 0, K 34
+turn 6: 28 sentences, gap Nonlinearity at sentence 9, used_unknown 2, missing_prereq 2, already_known 0, K 34
+turn 7: 26 sentences, gap Features as directions at sentence 19, used_unknown 1, missing_prereq 1, already_known 0, K 35
+turn 8: 27 sentences, gap Backpropagation at sentence 23, used_unknown 1, missing_prereq 0, already_known 2, K 37
+turn 9: 21 sentences, gap Loss function at sentence 1, used_unknown 1, missing_prereq 2, already_known 2, K 37
+turn 10: 32 sentences, gap Language-model loss at sentence 27, used_unknown 1, missing_prereq 1, already_known 0, K 39
+turn 11: 25 sentences, gap Next-token prediction at sentence 1, used_unknown 2, missing_prereq 0, already_known 0, K 39
+turn 12: 22 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 40
+turn 13: 34 sentences, gap Transformer forward pass at sentence 1, used_unknown 3, missing_prereq 2, already_known 0, K 40
+turn 14: 33 sentences, gap Transformer block at sentence 13, used_unknown 1, missing_prereq 3, already_known 0, K 40
+turn 15: 23 sentences, gap Parameters at sentence 9, used_unknown 1, missing_prereq 1, already_known 0, K 41
+turn 16: 29 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 43
+turn 17: 26 sentences, gap Residual connections at sentence 16, used_unknown 1, missing_prereq 1, already_known 0, K 45
+turn 18: 21 sentences, gap Backpropagation at sentence 13, used_unknown 1, missing_prereq 0, already_known 0, K 46
+turn 19: 33 sentences, gap Backpropagation at sentence 20, used_unknown 0, missing_prereq 1, already_known 0, K 46
+turn 20: 27 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 47
+turn 21: 25 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 47
+turn 22: 43 sentences, gap Transformer forward pass at sentence 6, used_unknown 2, missing_prereq 5, already_known 0, K 47
+turn 23: 26 sentences, gap Transformer forward pass at sentence 16, used_unknown 1, missing_prereq 1, already_known 0, K 47
+turn 24: 23 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 48
+turn 25: 37 sentences, gap Language-model loss at sentence 9, used_unknown 1, missing_prereq 3, already_known 0, K 48

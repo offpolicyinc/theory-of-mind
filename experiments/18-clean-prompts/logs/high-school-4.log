@@ -1,0 +1,22 @@
+turn 1: 26 sentences, gap Token embedding at sentence 6, used_unknown 3, missing_prereq 8, already_known 0, K 12
+turn 2: 27 sentences, gap Token embedding at sentence 6, used_unknown 2, missing_prereq 3, already_known 0, K 13
+turn 3: 28 sentences, gap Distance between vectors at sentence 21, used_unknown 1, missing_prereq 0, already_known 0, K 17
+turn 4: 28 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 20
+turn 5: 32 sentences, gap Softmax at sentence 20, used_unknown 1, missing_prereq 2, already_known 0, K 23
+turn 6: 29 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 24
+turn 7: 30 sentences, gap Residual connections at sentence 12, used_unknown 1, missing_prereq 0, already_known 0, K 25
+turn 8: 26 sentences, gap Residual connections at sentence 6, used_unknown 0, missing_prereq 1, already_known 0, K 25
+turn 9: 30 sentences, gap Vector addition and scaling at sentence 10, used_unknown 1, missing_prereq 2, already_known 0, K 25
+turn 10: 34 sentences, gap Residual connections at sentence 19, used_unknown 1, missing_prereq 0, already_known 0, K 27
+turn 11: 25 sentences, gap Transformer block at sentence 9, used_unknown 1, missing_prereq 2, already_known 0, K 27
+turn 12: 32 sentences, gap Transformer block at sentence 13, used_unknown 0, missing_prereq 1, already_known 0, K 27
+turn 13: 36 sentences, gap Causal mask at sentence 9, used_unknown 3, missing_prereq 1, already_known 0, K 27
+turn 14: 27 sentences, gap Next-token prediction at sentence 22, used_unknown 1, missing_prereq 0, already_known 0, K 28
+turn 15: 31 sentences, gap Matrix multiplication at sentence 24, used_unknown 1, missing_prereq 0, already_known 0, K 30
+turn 16: 30 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 31
+turn 17: 40 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 34
+turn 18: 41 sentences, gap Chain rule at sentence 15, used_unknown 2, missing_prereq 3, already_known 0, K 36
+turn 19: 32 sentences, gap Derivatives at sentence 9, used_unknown 2, missing_prereq 3, already_known 0, K 36
+turn 20: 32 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 37
+turn 21: 34 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 39
+conversation terminated

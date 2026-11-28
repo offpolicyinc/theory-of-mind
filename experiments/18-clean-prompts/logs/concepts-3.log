@@ -1,0 +1,16 @@
+turn 1: 23 sentences, gap Token embedding at sentence 10, used_unknown 2, missing_prereq 3, already_known 0, K 13
+turn 2: 32 sentences, gap Matrices at sentence 11, used_unknown 0, missing_prereq 2, already_known 0, K 13
+turn 3: 28 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 20
+turn 4: 25 sentences, gap Random starting values at sentence 9, used_unknown 1, missing_prereq 0, already_known 0, K 21
+turn 5: 24 sentences, gap Vector addition and scaling at sentence 17, used_unknown 1, missing_prereq 1, already_known 0, K 23
+turn 6: 24 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 25
+turn 7: 38 sentences, gap Causal mask at sentence 24, used_unknown 1, missing_prereq 0, already_known 0, K 26
+turn 8: 30 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 27
+turn 9: 39 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 2, K 30
+turn 10: 41 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 2, K 33
+turn 11: 33 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 37
+turn 12: 36 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 2, K 39
+turn 13: 34 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 41
+turn 14: 34 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 51
+turn 15: 33 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 54
+goal reached

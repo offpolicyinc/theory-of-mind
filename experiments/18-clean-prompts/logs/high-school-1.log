@@ -1,0 +1,15 @@
+turn 1: 35 sentences, gap Token embedding at sentence 10, used_unknown 3, missing_prereq 8, already_known 0, K 12
+turn 2: 33 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 18
+turn 3: 25 sentences, gap Matrix times vector at sentence 11, used_unknown 2, missing_prereq 4, already_known 0, K 20
+turn 4: 32 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 23
+turn 5: 32 sentences, gap Residual connections at sentence 24, used_unknown 1, missing_prereq 0, already_known 1, K 27
+turn 6: 31 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 28
+turn 7: 34 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 34
+turn 8: 32 sentences, gap Chain rule at sentence 18, used_unknown 2, missing_prereq 3, already_known 0, K 37
+turn 9: 33 sentences, gap Derivatives at sentence 9, used_unknown 1, missing_prereq 2, already_known 0, K 37
+turn 10: 31 sentences, gap Partial derivatives at sentence 28, used_unknown 1, missing_prereq 0, already_known 0, K 38
+turn 11: 25 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 39
+turn 12: 45 sentences, gap Training loop at sentence 43, used_unknown 0, missing_prereq 2, already_known 0, K 43
+turn 13: 30 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 46
+turn 14: 41 sentences, gap Causal mask at sentence 34, used_unknown 1, missing_prereq 0, already_known 0, K 49
+goal reached

@@ -1,0 +1,16 @@
+turn 1: 31 sentences, gap Token embedding at sentence 6, used_unknown 1, missing_prereq 9, already_known 0, K 12
+turn 2: 26 sentences, gap Positional embedding at sentence 24, used_unknown 0, missing_prereq 1, already_known 0, K 17
+turn 3: 24 sentences, gap Weighted average of vectors at sentence 11, used_unknown 4, missing_prereq 1, already_known 0, K 18
+turn 4: 33 sentences, gap Matrix times vector at sentence 15, used_unknown 1, missing_prereq 4, already_known 0, K 19
+turn 5: 29 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 23
+turn 6: 35 sentences, gap Dot product as similarity at sentence 20, used_unknown 2, missing_prereq 0, already_known 0, K 26
+turn 7: 27 sentences, gap Vector length at sentence 10, used_unknown 1, missing_prereq 1, already_known 0, K 26
+turn 8: 30 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 28
+turn 9: 36 sentences, gap MLP at sentence 20, used_unknown 1, missing_prereq 2, already_known 0, K 28
+turn 10: 32 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 29
+turn 11: 29 sentences, gap Next-token prediction at sentence 2, used_unknown 3, missing_prereq 7, already_known 0, K 29
+turn 12: 30 sentences, gap Causal mask at sentence 20, used_unknown 1, missing_prereq 0, already_known 0, K 31
+turn 13: 29 sentences, gap Loss function at sentence 27, used_unknown 1, missing_prereq 0, already_known 0, K 32
+turn 14: 36 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 34
+turn 15: 31 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 36
+conversation terminated

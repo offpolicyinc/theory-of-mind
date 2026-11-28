@@ -1,0 +1,11 @@
+turn 1: 32 sentences, gap Token embedding at sentence 7, used_unknown 3, missing_prereq 6, already_known 0, K 12
+turn 2: 24 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 17
+turn 3: 27 sentences, gap Weighted average of vectors at sentence 23, used_unknown 0, missing_prereq 2, already_known 0, K 23
+turn 4: 28 sentences, gap Next-token prediction at sentence 25, used_unknown 1, missing_prereq 1, already_known 0, K 26
+turn 5: 27 sentences, gap Unembedding and logits at sentence 14, used_unknown 1, missing_prereq 2, already_known 0, K 26
+turn 6: 28 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 28
+turn 7: 27 sentences, gap Features as directions at sentence 7, used_unknown 1, missing_prereq 1, already_known 0, K 28
+turn 8: 25 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 32
+turn 9: 23 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 39
+turn 10: 36 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 41
+conversation terminated

@@ -1,0 +1,21 @@
+turn 1: 33 sentences, gap Softmax at sentence 20, used_unknown 1, missing_prereq 5, already_known 0, K 31
+turn 2: 30 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 33
+turn 3: 32 sentences, gap Nonlinearity at sentence 21, used_unknown 2, missing_prereq 2, already_known 0, K 36
+turn 4: 27 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 40
+turn 5: 31 sentences, gap Next-token prediction at sentence 6, used_unknown 2, missing_prereq 2, already_known 1, K 41
+turn 6: 27 sentences, gap Transformer block at sentence 4, used_unknown 2, missing_prereq 2, already_known 0, K 41
+turn 7: 26 sentences, gap Transformer block at sentence 4, used_unknown 0, missing_prereq 2, already_known 0, K 41
+turn 8: 26 sentences, gap Layer norm at sentence 16, used_unknown 2, missing_prereq 1, already_known 0, K 41
+turn 9: 19 sentences, gap Parameters at sentence 1, used_unknown 2, missing_prereq 1, already_known 0, K 41
+turn 10: 34 sentences, gap Transformer forward pass at sentence 7, used_unknown 3, missing_prereq 2, already_known 0, K 42
+turn 11: 35 sentences, gap Transformer forward pass at sentence 2, used_unknown 0, missing_prereq 4, already_known 1, K 42
+turn 12: 26 sentences, gap Language-model loss at sentence 23, used_unknown 0, missing_prereq 2, already_known 0, K 43
+turn 13: 38 sentences, gap Next-token prediction at sentence 3, used_unknown 2, missing_prereq 3, already_known 0, K 43
+turn 14: 42 sentences, gap Next-token prediction at sentence 6, used_unknown 2, missing_prereq 2, already_known 0, K 43
+turn 15: 33 sentences, gap Loss function at sentence 17, used_unknown 2, missing_prereq 3, already_known 0, K 43
+turn 16: 35 sentences, gap Language-model loss at sentence 2, used_unknown 1, missing_prereq 3, already_known 1, K 45
+turn 17: 32 sentences, gap Language-model loss at sentence 7, used_unknown 1, missing_prereq 3, already_known 3, K 45
+turn 18: 34 sentences, gap Transformer forward pass at sentence 27, used_unknown 1, missing_prereq 1, already_known 0, K 47
+turn 19: 33 sentences, gap Generating text at sentence 21, used_unknown 0, missing_prereq 1, already_known 0, K 49
+turn 20: 33 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 49
+conversation terminated

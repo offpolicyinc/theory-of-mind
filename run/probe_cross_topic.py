@@ -242,7 +242,7 @@ def main() -> None:
     ap.add_argument("runs", nargs="+", type=Path, help="run folders to probe")
     ap.add_argument("--out", required=True, type=Path, help="output JSONL file")
     ap.add_argument("--repeats", type=int, default=4, help="probe repeats per checkpoint")
-    ap.add_argument("--workers", type=int, default=6, help="parallel checkpoints to probe at once")
+    ap.add_argument("--workers", type=int, default=16, help="parallel checkpoints to probe at once")
     args = ap.parse_args()
 
     items = [item for folder in args.runs for item in load_checkpoints(folder)]

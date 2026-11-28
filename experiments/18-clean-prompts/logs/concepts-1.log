@@ -1,0 +1,25 @@
+turn 1: 22 sentences, gap Token embedding at sentence 8, used_unknown 2, missing_prereq 3, already_known 0, K 13
+turn 2: 28 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 16
+turn 3: 33 sentences, gap Weighted average of vectors at sentence 27, used_unknown 0, missing_prereq 2, already_known 0, K 21
+turn 4: 37 sentences, gap Softmax at sentence 16, used_unknown 1, missing_prereq 1, already_known 0, K 22
+turn 5: 41 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 2, K 25
+turn 6: 37 sentences, gap Nonlinearity at sentence 35, used_unknown 0, missing_prereq 1, already_known 0, K 32
+turn 7: 35 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 34
+turn 8: 25 sentences, gap Transformer forward pass at sentence 22, used_unknown 0, missing_prereq 1, already_known 0, K 36
+turn 9: 27 sentences, gap Random starting values at sentence 9, used_unknown 1, missing_prereq 0, already_known 0, K 36
+turn 10: 34 sentences, gap Random starting values at sentence 10, used_unknown 2, missing_prereq 6, already_known 0, K 36
+turn 11: 29 sentences, gap Loss function at sentence 10, used_unknown 2, missing_prereq 3, already_known 0, K 37
+turn 12: 35 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 41
+turn 13: 38 sentences, gap Transformer forward pass at sentence 4, used_unknown 1, missing_prereq 1, already_known 0, K 41
+turn 14: 33 sentences, gap Transformer forward pass at sentence 19, used_unknown 0, missing_prereq 3, already_known 0, K 41
+turn 15: 27 sentences, gap Backpropagation at sentence 6, used_unknown 1, missing_prereq 1, already_known 0, K 41
+turn 16: 34 sentences, gap Positional embedding at sentence 32, used_unknown 0, missing_prereq 1, already_known 0, K 43
+turn 17: 26 sentences, gap Features as directions at sentence 7, used_unknown 1, missing_prereq 0, already_known 0, K 43
+turn 18: 31 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 45
+turn 19: 35 sentences, gap Transformer forward pass at sentence 8, used_unknown 1, missing_prereq 1, already_known 0, K 45
+turn 20: 31 sentences, gap Generating text at sentence 31, used_unknown 0, missing_prereq 1, already_known 0, K 45
+turn 21: 36 sentences, gap Positional embedding at sentence 12, used_unknown 1, missing_prereq 0, already_known 0, K 45
+turn 22: 33 sentences, gap Random starting values at sentence 12, used_unknown 1, missing_prereq 0, already_known 0, K 45
+turn 23: 22 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 46
+turn 24: 35 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 49
+conversation terminated

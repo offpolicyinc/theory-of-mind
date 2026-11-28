@@ -1,0 +1,15 @@
+turn 1: 29 sentences, gap Token embedding at sentence 7, used_unknown 0, missing_prereq 6, already_known 0, K 12
+turn 2: 32 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 17
+turn 3: 26 sentences, gap Vector addition and scaling at sentence 17, used_unknown 1, missing_prereq 0, already_known 0, K 18
+turn 4: 24 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 19
+turn 5: 32 sentences, gap Queries, keys and values at sentence 18, used_unknown 2, missing_prereq 3, already_known 0, K 21
+turn 6: 32 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 23
+turn 7: 37 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 27
+turn 8: 38 sentences, gap Next-token prediction at sentence 3, used_unknown 1, missing_prereq 1, already_known 0, K 27
+turn 9: 34 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 30
+turn 10: 39 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 36
+turn 11: 41 sentences, gap Training loop at sentence 22, used_unknown 0, missing_prereq 2, already_known 0, K 41
+turn 12: 35 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 44
+turn 13: 33 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 48
+turn 14: 22 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 48
+conversation terminated

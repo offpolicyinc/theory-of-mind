@@ -1,0 +1,14 @@
+turn 1: 28 sentences, gap Token embedding at sentence 7, used_unknown 1, missing_prereq 5, already_known 0, K 12
+turn 2: 28 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 18
+turn 3: 16 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 23
+turn 4: 26 sentences, gap Attention head at sentence 21, used_unknown 1, missing_prereq 1, already_known 0, K 29
+turn 5: 28 sentences, gap Next-token prediction at sentence 23, used_unknown 1, missing_prereq 0, already_known 2, K 31
+turn 6: 28 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 32
+turn 7: 30 sentences, gap Attention head at sentence 4, used_unknown 1, missing_prereq 2, already_known 0, K 32
+turn 8: 30 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 34
+turn 9: 34 sentences, gap Transformer block at sentence 32, used_unknown 0, missing_prereq 1, already_known 0, K 37
+turn 10: 36 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 39
+turn 11: 32 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 41
+turn 12: 30 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 50
+turn 13: 35 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 53
+goal reached

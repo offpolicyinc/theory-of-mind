@@ -1,0 +1,11 @@
+turn 1: 25 sentences, gap Token embedding at sentence 6, used_unknown 2, missing_prereq 12, already_known 0, K 12
+turn 2: 20 sentences, gap Matrices at sentence 4, used_unknown 2, missing_prereq 4, already_known 0, K 13
+turn 3: 27 sentences, gap Distance between vectors at sentence 19, used_unknown 1, missing_prereq 0, already_known 0, K 17
+turn 4: 30 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 20
+turn 5: 26 sentences, gap Weighted average of vectors at sentence 21, used_unknown 1, missing_prereq 2, already_known 0, K 23
+turn 6: 29 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 27
+turn 7: 31 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 32
+turn 8: 36 sentences, gap Next-token prediction at sentence 7, used_unknown 1, missing_prereq 2, already_known 0, K 32
+turn 9: 29 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 38
+turn 10: 30 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 38
+conversation terminated

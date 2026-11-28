@@ -1,0 +1,25 @@
+turn 1: 25 sentences, gap Token embedding at sentence 6, used_unknown 1, missing_prereq 7, already_known 0, K 27
+turn 2: 28 sentences, gap Next-token prediction at sentence 11, used_unknown 1, missing_prereq 2, already_known 0, K 29
+turn 3: 29 sentences, gap Loss function at sentence 22, used_unknown 2, missing_prereq 1, already_known 1, K 32
+turn 4: 27 sentences, gap Training loop at sentence 26, used_unknown 0, missing_prereq 1, already_known 0, K 36
+turn 5: 22 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 38
+turn 6: 33 sentences, gap Queries, keys and values at sentence 7, used_unknown 0, missing_prereq 6, already_known 0, K 38
+turn 7: 33 sentences, gap Queries, keys and values at sentence 2, used_unknown 3, missing_prereq 2, already_known 1, K 38
+turn 8: 32 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 42
+turn 9: 35 sentences, gap Transformer forward pass at sentence 3, used_unknown 2, missing_prereq 0, already_known 0, K 42
+turn 10: 30 sentences, gap MLP at sentence 14, used_unknown 0, missing_prereq 4, already_known 0, K 43
+turn 11: 26 sentences, gap MLP at sentence 12, used_unknown 0, missing_prereq 3, already_known 0, K 44
+turn 12: 22 sentences, gap MLP at sentence 20, used_unknown 1, missing_prereq 0, already_known 0, K 45
+turn 13: 21 sentences, gap Features as directions at sentence 12, used_unknown 1, missing_prereq 0, already_known 0, K 45
+turn 14: 21 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 46
+turn 15: 31 sentences, gap Transformer block at sentence 4, used_unknown 1, missing_prereq 3, already_known 0, K 46
+turn 16: 25 sentences, gap Layer norm at sentence 9, used_unknown 0, missing_prereq 3, already_known 0, K 46
+turn 17: 24 sentences, gap Layer norm at sentence 9, used_unknown 1, missing_prereq 3, already_known 0, K 46
+turn 18: 24 sentences, gap Layer norm at sentence 23, used_unknown 0, missing_prereq 1, already_known 0, K 46
+turn 19: 30 sentences, gap Transformer block at sentence 26, used_unknown 0, missing_prereq 3, already_known 0, K 47
+turn 20: 29 sentences, gap Transformer forward pass at sentence 22, used_unknown 0, missing_prereq 1, already_known 0, K 50
+turn 21: 24 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 51
+turn 22: 23 sentences, gap Generating text at sentence 22, used_unknown 0, missing_prereq 1, already_known 0, K 52
+turn 23: 31 sentences, gap Causal mask at sentence 2, used_unknown 1, missing_prereq 0, already_known 0, K 52
+turn 24: 27 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 53
+conversation terminated

@@ -1,0 +1,23 @@
+turn 1: 19 sentences, gap Token embedding at sentence 4, used_unknown 1, missing_prereq 9, already_known 0, K 12
+turn 2: 25 sentences, gap Distance between vectors at sentence 15, used_unknown 1, missing_prereq 0, already_known 0, K 18
+turn 3: 25 sentences, gap Vector length at sentence 18, used_unknown 1, missing_prereq 1, already_known 0, K 21
+turn 4: 25 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 22
+turn 5: 28 sentences, gap Weighted average of vectors at sentence 21, used_unknown 0, missing_prereq 4, already_known 0, K 26
+turn 6: 27 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 30
+turn 7: 32 sentences, gap Next-token prediction at sentence 14, used_unknown 2, missing_prereq 4, already_known 0, K 32
+turn 8: 30 sentences, gap Transformer forward pass at sentence 15, used_unknown 1, missing_prereq 0, already_known 0, K 34
+turn 9: 41 sentences, gap Transformer forward pass at sentence 21, used_unknown 0, missing_prereq 2, already_known 0, K 35
+turn 10: 18 sentences, gap Causal mask at sentence 7, used_unknown 1, missing_prereq 0, already_known 0, K 35
+turn 11: 28 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 37
+turn 12: 40 sentences, gap Loss function at sentence 2, used_unknown 2, missing_prereq 7, already_known 0, K 37
+turn 13: 27 sentences, gap Loss function at sentence 1, used_unknown 2, missing_prereq 0, already_known 1, K 37
+turn 14: 28 sentences, gap Cross-entropy loss at sentence 4, used_unknown 1, missing_prereq 1, already_known 1, K 37
+turn 15: 32 sentences, gap Gradient at sentence 2, used_unknown 3, missing_prereq 1, already_known 0, K 38
+turn 16: 24 sentences, gap Gradient at sentence 2, used_unknown 1, missing_prereq 5, already_known 0, K 38
+turn 17: 28 sentences, gap Chain rule at sentence 22, used_unknown 2, missing_prereq 2, already_known 0, K 39
+turn 18: 26 sentences, gap Backpropagation at sentence 26, used_unknown 0, missing_prereq 1, already_known 0, K 40
+turn 19: 31 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 44
+turn 20: 32 sentences, gap Cross-entropy loss at sentence 9, used_unknown 1, missing_prereq 1, already_known 0, K 44
+turn 21: 31 sentences, gap Cross-entropy loss at sentence 1, used_unknown 1, missing_prereq 0, already_known 0, K 44
+turn 22: 31 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 46
+conversation terminated

@@ -1,0 +1,19 @@
+turn 1: 24 sentences, gap Token embedding at sentence 6, used_unknown 1, missing_prereq 9, already_known 0, K 12
+turn 2: 27 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 19
+turn 3: 30 sentences, gap Weighted average of vectors at sentence 20, used_unknown 0, missing_prereq 5, already_known 0, K 24
+turn 4: 25 sentences, gap Attention head at sentence 19, used_unknown 0, missing_prereq 1, already_known 0, K 26
+turn 5: 29 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 2, K 30
+turn 6: 27 sentences, gap Next-token prediction at sentence 5, used_unknown 1, missing_prereq 1, already_known 0, K 31
+turn 7: 29 sentences, gap Transformer block at sentence 2, used_unknown 2, missing_prereq 0, already_known 0, K 31
+turn 8: 34 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 36
+turn 9: 27 sentences, gap Matrix multiplication at sentence 16, used_unknown 1, missing_prereq 0, already_known 0, K 38
+turn 10: 31 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 40
+turn 11: 33 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 41
+turn 12: 29 sentences, gap Transformer forward pass at sentence 4, used_unknown 2, missing_prereq 2, already_known 0, K 41
+turn 13: 33 sentences, gap Backpropagation at sentence 32, used_unknown 1, missing_prereq 2, already_known 0, K 46
+turn 14: 34 sentences, gap Chain rule at sentence 6, used_unknown 1, missing_prereq 4, already_known 0, K 46
+turn 15: 27 sentences, gap Backpropagation at sentence 25, used_unknown 0, missing_prereq 1, already_known 0, K 48
+turn 16: 25 sentences, gap Partial derivatives at sentence 8, used_unknown 1, missing_prereq 1, already_known 1, K 49
+turn 17: 20 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 52
+turn 18: 23 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 52
+conversation terminated

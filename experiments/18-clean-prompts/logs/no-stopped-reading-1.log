@@ -1,0 +1,25 @@
+turn 1: 21 sentences, gap Token embedding at sentence 4, used_unknown 1, missing_prereq 6, already_known 0, K 12
+turn 2: 37 sentences, gap Matrices at sentence 8, used_unknown 3, missing_prereq 5, already_known 0, K 13
+turn 3: 38 sentences, gap Matrices at sentence 11, used_unknown 2, missing_prereq 2, already_known 0, K 13
+turn 4: 30 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 16
+turn 5: 31 sentences, gap Positional embedding at sentence 3, used_unknown 0, missing_prereq 8, already_known 0, K 16
+turn 6: 32 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 19
+turn 7: 36 sentences, gap Dot product as similarity at sentence 23, used_unknown 2, missing_prereq 0, already_known 0, K 23
+turn 8: 25 sentences, gap Backpropagation at sentence 21, used_unknown 1, missing_prereq 0, already_known 0, K 24
+turn 9: 25 sentences, gap Chain rule at sentence 8, used_unknown 2, missing_prereq 2, already_known 0, K 27
+turn 10: 31 sentences, gap Chain rule at sentence 2, used_unknown 2, missing_prereq 2, already_known 0, K 27
+turn 11: 30 sentences, gap Derivatives at sentence 19, used_unknown 1, missing_prereq 0, already_known 0, K 28
+turn 12: 27 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 30
+turn 13: 31 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 1, K 34
+turn 14: 32 sentences, gap Features as directions at sentence 16, used_unknown 1, missing_prereq 0, already_known 0, K 35
+turn 15: 23 sentences, gap Features as directions at sentence 17, used_unknown 0, missing_prereq 1, already_known 0, K 35
+turn 16: 29 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 36
+turn 17: 31 sentences, gap none, used_unknown 0, missing_prereq 0, already_known 0, K 38
+turn 18: 29 sentences, gap Generating text at sentence 26, used_unknown 0, missing_prereq 1, already_known 0, K 41
+turn 19: 31 sentences, gap Greedy decoding at sentence 20, used_unknown 0, missing_prereq 2, already_known 0, K 42
+turn 20: 31 sentences, gap Greedy decoding at sentence 1, used_unknown 0, missing_prereq 2, already_known 0, K 42
+turn 21: 33 sentences, gap Greedy decoding at sentence 20, used_unknown 0, missing_prereq 1, already_known 0, K 42
+turn 22: 27 sentences, gap Greedy decoding at sentence 3, used_unknown 1, missing_prereq 1, already_known 0, K 42
+turn 23: 34 sentences, gap Greedy decoding at sentence 12, used_unknown 0, missing_prereq 2, already_known 0, K 42
+turn 24: 35 sentences, gap Greedy decoding at sentence 5, used_unknown 1, missing_prereq 1, already_known 0, K 42
+turn 25: 27 sentences, gap Greedy decoding at sentence 5, used_unknown 0, missing_prereq 2, already_known 0, K 42
