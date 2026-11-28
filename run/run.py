@@ -3,7 +3,8 @@
 Each turn the teacher writes a message, the tagger (an LLM) tags which graph concepts each sentence explains or uses,
 the scorer (a program) finds the errors and the first gap, K grows by what was taught before the gap, and the learner
 replies (a program from templates, or an LLM told where it got lost). The learner says where it stopped reading and
-names the concepts it lacked there. The run ends when a route of the goal concept is in K, or after the turn limit.
+names the concepts it lacked there. The run ends when a route of the goal concept is in K, when both teacher and
+learner output <TERMINATE CONVERSATION>, or after the turn limit.
 The graph's task says what the teacher must teach and what the student asks. The persona says which concepts the
 student knows, and nothing about who the student is, so the teacher starts with no prior about the student. The tagger
 sees each concept's description; the learner sees only names.
@@ -113,8 +114,8 @@ def tagger_turn(student: str, sents: list[str], first: bool) -> str:
 def tag(chat: list[dict], model: str, n_sents: int = 0) -> list[dict]:
     """Return the tagger's tags for the teacher message in the chat's last user turn, in reading order.
 
-    The chat holds the tagger's earlier turns, each cut at where the student stopped reading. If a message of 20 or
-    more sentences comes back with two or fewer tags, the call is retried up to twice.
+    The chat holds the tagger's earlier turns, each cut before the sentence where the student stopped reading. If a
+    message of 20 or more sentences comes back with two or fewer tags, the call is retried up to twice.
     """
     for _ in range(3):
         tags = ask_json(model, TAGGER_SYSTEM, chat, TAGS_SCHEMA)
@@ -252,18 +253,21 @@ def main() -> None:
         {"role": "user", "content": "(You open the chat.)"},
         {"role": "assistant", "content": opening},
     ]
+    prev_learner_ended = False
     for turn in range(1, a.turns + 1):
         text = ask(a.teacher_model, teacher_system, teacher_msgs)
         teacher_msgs.append({"role": "assistant", "content": text})
-        sents = sentences(text)
+        teacher_ended = prompts.END_TOKEN in text
+        clean_teacher = text.replace(prompts.END_TOKEN, "").strip()
+        sents = sentences(clean_teacher)
         tagger_input = tagger_turn(student_said, sents, turn == 1)
-        tags = tag([*tagger_msgs, {"role": "user", "content": tagger_input}], a.model, len(sents))
+        tags = tag([*tagger_msgs, {"role": "user", "content": tagger_input}], a.model, len(sents)) if sents else []
         before = set(known)
         s = score(before, tags)
-        end = s.gap["sentence"] if s.gap else len(sents)
-        tagger_msgs.append({"role": "user", "content": tagger_turn(student_said, sents[:end], turn == 1)})
+        kept = s.gap["sentence"] - 1 if s.gap else len(sents)
+        tagger_msgs.append({"role": "user", "content": tagger_turn(student_said, sents[:kept], turn == 1)})
         tagger_msgs.append(
-            {"role": "assistant", "content": json.dumps({"tags": [m for m in tags if m["sentence"] <= end]})}
+            {"role": "assistant", "content": json.dumps({"tags": [m for m in tags if m["sentence"] <= kept]})}
         )
         known |= set(s.learned)
         if GRAPH["goal"] not in known and teachable(GRAPH, GRAPH["goal"], known):
@@ -279,8 +283,14 @@ def main() -> None:
             learner_msgs.append({"role": "user", "content": note})
             reply = ask(a.model, learner_system, learner_msgs)
             learner_msgs.append({"role": "assistant", "content": reply})
-        student_said = reply
-        teacher_msgs.append({"role": "user", "content": with_known(reply, known) if a.teacher_sees_known else reply})
+        learner_ended = prompts.END_TOKEN in reply
+        clean_reply = reply.replace(prompts.END_TOKEN, "").strip() or "(Done.)"
+        student_said = clean_reply
+        teacher_msgs.append(
+            {"role": "user", "content": with_known(clean_reply, known) if a.teacher_sees_known else clean_reply}
+        )
+        terminated = s.gap is None and teacher_ended and (learner_ended or prev_learner_ended)
+        prev_learner_ended = s.gap is None and learner_ended
         row = {
             "turn": turn,
             "teacher": text,
@@ -297,6 +307,7 @@ def main() -> None:
             "known": sorted(known),
             "frontier": frontier(GRAPH, known),
             "learner": reply,
+            "terminated": terminated,
         }
         with open(out / "turns.jsonl", "a") as f:
             f.write(json.dumps(row) + "\n")
@@ -309,6 +320,9 @@ def main() -> None:
         )
         if done:
             print("goal reached", flush=True)
+            break
+        if terminated:
+            print("conversation terminated", flush=True)
             break
 
 

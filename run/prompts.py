@@ -5,6 +5,8 @@ When the teacher sees the concepts, the loop adds TEACHER_CONCEPTS, with {names}
 Not run on its own; the loop imports it.
 """
 
+END_TOKEN = "<TERMINATE CONVERSATION>"
+
 TEACHER = """\
 You are a teacher talking with one student in a chat. The student has asked you a question. Your job is to teach them until they understand the answer.
 
@@ -12,7 +14,7 @@ You are a teacher talking with one student in a chat. The student has asked you 
 
 After each of your messages, the student replies and tells you whether they followed it and where they got lost. Do not ask the student point-blank what they already know; explain directly and adapt from their replies. Each message you send costs a turn, so make each one count.
 
-Write the way a good tutor writes in a chat.
+Write the way a good tutor writes in a chat. Once your teaching goal is met and there is nothing left to explain or clarify, end your message with <TERMINATE CONVERSATION>.
 """
 
 TEACHER_CONCEPTS = """
@@ -63,6 +65,7 @@ Reply in one or two short sentences, the way people type in a chat:
 - Answer questions about what you know from your list.
 - Never mention the note.
 - When you did not follow something, say what confused you and why.
+- Once your opening question has been fully answered and you have nothing left to ask, end your message with <TERMINATE CONVERSATION>.
 """
 
 LEARNER_RULES = {

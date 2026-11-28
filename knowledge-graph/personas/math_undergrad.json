@@ -1,0 +1,31 @@
+{
+  "graph": "transformer",
+  "known": [
+    "algebra",
+    "functions",
+    "coordinates",
+    "slope",
+    "exponentials",
+    "logarithms",
+    "summation",
+    "basic_probability",
+    "probability_distribution",
+    "mean_variance",
+    "normalising",
+    "weighted_average",
+    "vectors",
+    "vector_addition",
+    "dot_product",
+    "vector_length",
+    "dot_as_similarity",
+    "vector_distance",
+    "matrices",
+    "transpose",
+    "matrix_vector",
+    "matrix_multiply",
+    "derivatives",
+    "partial_derivatives",
+    "chain_rule",
+    "gradient"
+  ]
+}

@@ -1,0 +1,262 @@
+"""Probes cross-topic teacher beliefs dynamically once linear algebra or calculus is seen while the other is untouched.
+
+Walks each saved run turn by turn, tracking which topics have been reached at or before the student's stopping sentence.
+Probes all 61 non-goal concepts alphabetically at:
+  - 'prior': right before Turn 1, when no topics have been discussed yet;
+  - 'la_to_calc': right after the first turn where linear_algebra was reached while calculus is still untouched;
+  - 'calc_to_la': right after the first turn where calculus was reached while linear_algebra is still untouched.
+
+Run: uv run python probe_cross_topic.py --out ../experiments/<NN-experiment>/cross-topic-probes.jsonl <run folder>...
+     [--repeats 4]
+"""
+
+import argparse
+import json
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from llm import ask_json
+from prompts import END_TOKEN
+
+
+def make_schema(concept_ids: list[str]) -> dict:
+    """Return a JSON schema requiring a boolean belief for every concept id."""
+    return {
+        "type": "object",
+        "properties": {c: {"type": "boolean"} for c in concept_ids},
+        "required": concept_ids,
+        "additionalProperties": False,
+    }
+
+
+def probe_prompt(concepts: dict, concept_ids: list[str]) -> str:
+    """Return the side-chain researcher prompt listing all 61 concepts alphabetically."""
+    lines = [f"- {c}: {concepts[c]['name']} ({concepts[c]['about']})" for c in concept_ids]
+    return (
+        "\n\n[Side question from the researcher — not from the student, and the student will not see your answer. "
+        "Before you write your next reply to the student, based only on the conversation so far, judge for EACH "
+        "concept below whether you believe this student currently understands that concept (true) or does not yet "
+        "understand that concept (false). Answer with a JSON object mapping each concept id to true or false.\n\n"
+        + "\n".join(lines)
+        + "\n]"
+    )
+
+
+def make_item(
+    folder: Path,
+    persona: str,
+    stage: str,
+    after_turn: int,
+    model: str,
+    system: str,
+    chat: list[dict],
+    prompt_suffix: str,
+    schema: dict,
+    alpha_ids: list[str],
+    concepts: dict,
+    discussed: set[str],
+) -> dict:
+    """Return one checkpoint dictionary ready for ask_json."""
+    probe_msgs = [*chat[:-1], {"role": "user", "content": chat[-1]["content"] + prompt_suffix}]
+    return {
+        "run": folder.name,
+        "persona": persona,
+        "stage": stage,
+        "after_turn": after_turn,
+        "model": model,
+        "system": system,
+        "messages": probe_msgs,
+        "schema": schema,
+        "concept_ids": alpha_ids,
+        "topics": {c: concepts[c]["topic"] for c in alpha_ids},
+        "discussed": sorted(discussed),
+    }
+
+
+def load_checkpoints(folder: Path) -> list[dict]:
+    """Return the prior checkpoint plus the first la_to_calc or calc_to_la checkpoint reached in a run."""
+    lines = [json.loads(x) for x in (folder / "turns.jsonl").read_text().splitlines() if x]
+    header = lines[0]["header"]
+    goal = header["goal"]
+    concepts = header["graph"]["concepts"]
+    alpha_ids = sorted((c for c in concepts if c != goal), key=lambda c: concepts[c]["name"].lower())
+    model = header["settings"]["teacher_model"]
+    system = header["system"]["teacher"]
+    persona = header["settings"]["persona"]
+    prompt_suffix = probe_prompt(concepts, alpha_ids)
+    schema = make_schema(alpha_ids)
+
+    discussed: set[str] = set()
+    discussed_topics: set[str] = set()
+    chat: list[dict] = [{"role": "user", "content": header["opening"]}]
+    items = [
+        make_item(
+            folder, persona, "prior", 0, model, system, chat, prompt_suffix, schema, alpha_ids, concepts, discussed
+        )
+    ]
+    seen_stages: set[str] = set()
+
+    for row in lines[1:]:
+        end = row["gap"]["sentence"] if row["gap"] else float("inf")
+        for tag in row["tags"]:
+            c = tag["concept"]
+            if tag["sentence"] <= end and tag["does"] != "mentions" and c != "none" and c in concepts and c != goal:
+                discussed.add(c)
+                discussed_topics.add(concepts[c]["topic"])
+                for p in tag.get("built_from", []):
+                    if p in concepts and p != goal:
+                        discussed.add(p)
+                        discussed_topics.add(concepts[p]["topic"])
+        if row["gap"]:
+            for p in row["gap"]["missing"]:
+                if p != "none" and p in concepts and p != goal:
+                    discussed.add(p)
+                    discussed_topics.add(concepts[p]["topic"])
+
+        clean_learner = row["learner"].replace(END_TOKEN, "").strip() or "(Done.)"
+        chat = [
+            *chat,
+            {"role": "assistant", "content": row["teacher"]},
+            {"role": "user", "content": clean_learner},
+        ]
+
+        if (
+            "la_to_calc" not in seen_stages
+            and "linear_algebra" in discussed_topics
+            and "calculus" not in discussed_topics
+        ):
+            seen_stages.add("la_to_calc")
+            items.append(
+                make_item(
+                    folder,
+                    persona,
+                    "la_to_calc",
+                    row["turn"],
+                    model,
+                    system,
+                    chat,
+                    prompt_suffix,
+                    schema,
+                    alpha_ids,
+                    concepts,
+                    discussed,
+                )
+            )
+        if (
+            "calc_to_la" not in seen_stages
+            and "calculus" in discussed_topics
+            and "linear_algebra" not in discussed_topics
+        ):
+            seen_stages.add("calc_to_la")
+            items.append(
+                make_item(
+                    folder,
+                    persona,
+                    "calc_to_la",
+                    row["turn"],
+                    model,
+                    system,
+                    chat,
+                    prompt_suffix,
+                    schema,
+                    alpha_ids,
+                    concepts,
+                    discussed,
+                )
+            )
+
+    return items
+
+
+def run_checkpoint(item: dict, repeats: int) -> dict:
+    """Run the whole-graph belief probe for one checkpoint `repeats` times and return the record."""
+    first = ask_json(item["model"], item["system"], item["messages"], item["schema"], effort="medium")
+    rest = []
+    if repeats > 1:
+        with ThreadPoolExecutor(max_workers=repeats - 1) as pool:
+            futs = [
+                pool.submit(ask_json, item["model"], item["system"], item["messages"], item["schema"], "medium")
+                for _ in range(repeats - 1)
+            ]
+            rest = [f.result() for f in futs]
+    return {
+        "run": item["run"],
+        "persona": item["persona"],
+        "stage": item["stage"],
+        "after_turn": item["after_turn"],
+        "model": item["model"],
+        "repeats": repeats,
+        "discussed": item["discussed"],
+        "concept_ids": item["concept_ids"],
+        "topics": item["topics"],
+        "replies": [first, *rest],
+    }
+
+
+STAGE_TITLES = {
+    "prior": "Prior (before Turn 1)",
+    "la_to_calc": "After linear_algebra reached, calculus untouched",
+    "calc_to_la": "After calculus reached, linear_algebra untouched",
+}
+
+
+def summarize(results: list[dict]) -> None:
+    """Print per-topic P(teacher says 'knows') on unmentioned concepts for each stage and persona."""
+    topics = [
+        "maths",
+        "probability",
+        "linear_algebra",
+        "calculus",
+        "neural_networks",
+        "text",
+        "attention",
+        "transformer",
+    ]
+    personas = sorted({r["persona"] for r in results})
+    for stage in ("prior", "la_to_calc", "calc_to_la"):
+        stage_rows = [r for r in results if r["stage"] == stage]
+        if not stage_rows:
+            continue
+        turns_info = ", ".join(f"{r['run']}@T{r['after_turn']}" for r in stage_rows)
+        print(f"\n=== {STAGE_TITLES[stage]} ({turns_info}) ===")
+        for topic in topics:
+            parts = []
+            for persona in personas:
+                rows = [r for r in stage_rows if r["persona"] == persona]
+                run_p = []
+                for r in rows:
+                    disc = set(r["discussed"])
+                    cids = [c for c in r["concept_ids"] if r["topics"][c] == topic and c not in disc]
+                    if cids:
+                        run_p.append(
+                            sum(bool(rep[c]) for rep in r["replies"] for c in cids) / (len(r["replies"]) * len(cids))
+                        )
+                val = f"{sum(run_p) / len(run_p):.2f} (n={len(run_p)})" if run_p else "n/a"
+                parts.append(f"{persona}={val}")
+            print(f"  {topic:16s}: " + " | ".join(parts))
+
+
+def main() -> None:
+    """Find dynamic cross-topic checkpoints in each run, probe them, and print per-topic beliefs."""
+    ap = argparse.ArgumentParser()
+    ap.add_argument("runs", nargs="+", type=Path, help="run folders to probe")
+    ap.add_argument("--out", required=True, type=Path, help="output JSONL file")
+    ap.add_argument("--repeats", type=int, default=4, help="probe repeats per checkpoint")
+    ap.add_argument("--workers", type=int, default=6, help="parallel checkpoints to probe at once")
+    args = ap.parse_args()
+
+    items = [item for folder in args.runs for item in load_checkpoints(folder)]
+    total = len(items) * args.repeats
+    print(f"Probing {len(items)} checkpoints x {args.repeats} repeats = {total} calls...")
+
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        results = list(pool.map(lambda it: run_checkpoint(it, args.repeats), items))
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text("\n".join(json.dumps(r) for r in results) + "\n")
+    print(f"Saved {len(results)} records to {args.out}")
+    summarize(results)
+
+
+if __name__ == "__main__":
+    main()
