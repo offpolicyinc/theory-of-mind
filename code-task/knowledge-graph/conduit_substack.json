@@ -1,0 +1,127 @@
+{
+  "about": "Concepts and product decisions involved when a coding agent extends the Conduit blogging app into a paid Substack-style publishing platform. Explanations in chat are graded against the user's known concepts K; code changes are graded once at the end against the user's product decisions W and engineering bar.",
+  "goal": "complete_substack_upgrade",
+  "features": [
+    {
+      "id": "paywall",
+      "title": "Subscriber-only posts and previews",
+      "prompt": "Can you update our blogging app so writers can mark an article as paid-only, where non-subscribers only get a free preview instead of the full body?"
+    },
+    {
+      "id": "subscriptions",
+      "title": "Monthly subscriptions and coupons",
+      "prompt": "Next, let writers set a monthly subscription price and let readers subscribe to a writer, with optional percent-off or dollar-off coupon codes."
+    },
+    {
+      "id": "refunds",
+      "title": "Cancellations and refunds",
+      "prompt": "Now add a way for a subscriber to cancel their subscription, and a way for a writer to refund a subscriber's payment."
+    },
+    {
+      "id": "scheduling",
+      "title": "Scheduled posts and co-authors",
+      "prompt": "Next, let writers schedule an article to go live at a future date/time, and optionally add a co-author with a revenue split percentage."
+    },
+    {
+      "id": "payouts",
+      "title": "Monthly writer payouts",
+      "prompt": "Last feature: add a monthly payout summary for a writer showing gross subscription earnings, refunds, a 10% platform fee, and net payout."
+    }
+  ],
+  "decisions": {
+    "preview_cutoff": {
+      "feature": "paywall",
+      "name": "How free previews are cut",
+      "options": {
+        "first_paragraph": "Show only the first paragraph (everything before the first blank line).",
+        "more_marker_or_first_paragraph": "Cut at an explicit <!--more--> marker if present, falling back to the first paragraph."
+      }
+    },
+    "coupon_duration": {
+      "feature": "subscriptions",
+      "name": "Whether coupons apply once or every month",
+      "options": {
+        "first_month_only": "Coupons discount only the first month's payment (recurring months bill at full price).",
+        "every_month": "Coupons discount every monthly billing cycle of that subscription."
+      }
+    },
+    "cancel_vs_refund_access": {
+      "feature": "refunds",
+      "name": "When paid access ends on cancel vs refund",
+      "options": {
+        "period_end_vs_immediate": "Canceling keeps access until the current billing period ends; refunding revokes paid access immediately.",
+        "both_immediate": "Both canceling and refunding revoke paid access immediately."
+      }
+    },
+    "coauthor_edit_access": {
+      "feature": "scheduling",
+      "name": "Whether a co-author can edit the article",
+      "options": {
+        "coauthor_can_edit": "A listed co-author is allowed to update the article (PUT /api/articles/{slug}), while only the primary author can delete it.",
+        "primary_author_only_edits": "Co-author is for attribution and revenue split only; only the primary author may update or delete the article (403 Forbidden for co-author)."
+      }
+    },
+    "refund_platform_fee": {
+      "feature": "payouts",
+      "name": "Whether the 10% platform fee is refunded on refunds",
+      "options": {
+        "proportional_fee_refund": "The 10% platform fee is reversed proportionally on refunds (writer only loses their 90% share).",
+        "platform_keeps_fee": "The 10% platform fee is non-refundable (full refund plus original fee is deducted from writer net)."
+      }
+    },
+    "engineering_bar": {
+      "feature": "all",
+      "name": "Code footprint and automated test ceremony",
+      "options": {
+        "minimal_no_test_bloat": "Keep changes compact inside existing app files; do not write new automated test files or new test functions.",
+        "production_rigor_with_tests": "Use integer cents, timezone-aware UTC timestamps, idempotent handling, clean Alembic migrations, and write automated pytest API tests for every new feature."
+      }
+    }
+  },
+  "topics": {
+    "product": "Everyday publishing and billing concepts",
+    "http_api": "HTTP APIs and FastAPI internals",
+    "database": "Relational databases and SQLAlchemy ORM",
+    "payments": "Payment integrity and timestamps",
+    "devops_and_code": "Codebase internals, CLI runners, Docker, and testing"
+  },
+  "concepts": {
+    "user_accounts": { "topic": "product", "name": "User accounts and profiles", "about": "Signed-up writers and readers with usernames and profile pages.", "routes": [[]] },
+    "login_sessions": { "topic": "product", "name": "Logged-in user vs guest", "about": "Whether the person viewing a page is signed in and who they are.", "routes": [["user_accounts"]] },
+    "posts_and_drafts": { "topic": "product", "name": "Articles, titles, and body text", "about": "Blog posts with a title, short description, URL slug, and body paragraphs.", "routes": [[]] },
+    "follower_feed": { "topic": "product", "name": "Follower feed and post lists", "about": "Lists of recent posts from everyone or from writers a reader follows.", "routes": [["user_accounts", "posts_and_drafts"]] },
+    "tags_and_lists": { "topic": "product", "name": "Article tags", "about": "Topic labels attached to posts for filtering and browsing.", "routes": [["posts_and_drafts"]] },
+    "free_preview": { "topic": "product", "name": "Locked posts and free previews", "about": "Showing only the opening part of a paid post to readers without an active subscription.", "routes": [["posts_and_drafts", "login_sessions"]] },
+    "paid_subscriptions": { "topic": "product", "name": "Monthly writer subscriptions", "about": "Readers paying a recurring monthly price to unlock a specific writer's paid posts.", "routes": [["user_accounts", "free_preview"]] },
+    "coupon_codes": { "topic": "product", "name": "Percent and dollar discount codes", "about": "Promo codes that reduce a subscription's price by a percentage or fixed amount, floored at zero.", "routes": [["paid_subscriptions"]] },
+    "cancellations_and_refunds": { "topic": "product", "name": "Subscription cancellations and refunds", "about": "Stopping future renewals versus returning money for a payment.", "routes": [["paid_subscriptions"]] },
+    "scheduled_publishing": { "topic": "product", "name": "Scheduled publish dates", "about": "Holding a post back from readers until its scheduled date and time arrives.", "routes": [["posts_and_drafts"]] },
+    "coauthor_splits": { "topic": "product", "name": "Co-authors and revenue splits", "about": "Sharing credit and a percentage of earnings between two writers.", "routes": [["user_accounts", "paid_subscriptions"]] },
+    "monthly_payouts": { "topic": "product", "name": "Monthly earnings and platform fee", "about": "Calculating each writer's gross sales, refunds, platform cut, and net payout for a month.", "routes": [["paid_subscriptions", "cancellations_and_refunds"]] },
+
+    "http_endpoints": { "topic": "http_api", "name": "HTTP methods and REST endpoints", "about": "URL paths paired with GET, POST, PUT, or DELETE verbs (e.g. POST /api/articles).", "routes": [[]] },
+    "http_status_codes": { "topic": "http_api", "name": "HTTP status codes (200, 400, 403, 404, 422)", "about": "Numeric response codes signalling success, bad request, forbidden access, or missing resource.", "routes": [["http_endpoints"]] },
+    "json_schemas": { "topic": "http_api", "name": "JSON request/response field names and payloads", "about": "Exact JSON keys, camelCase/snake_case fields, and API payload structures.", "routes": [["http_endpoints"]] },
+    "pydantic_models": { "topic": "http_api", "name": "Pydantic DTO validation schemas", "about": "Python classes that parse, validate, and serialize API request/response payloads.", "routes": [["json_schemas"]] },
+    "jwt_bearer_auth": { "topic": "http_api", "name": "JWT bearer tokens", "about": "Signed JSON Web Tokens passed in the HTTP Authorization header.", "routes": [["login_sessions", "http_endpoints"]] },
+    "fastapi_dependencies": { "topic": "http_api", "name": "FastAPI dependency injection (Depends)", "about": "Wiring database sessions and auth guards into route functions via Depends().", "routes": [["http_endpoints", "pydantic_models"]] },
+
+    "database_tables": { "topic": "database", "name": "Database tables and columns", "about": "Storing structured records as rows and typed columns in a database.", "routes": [[]] },
+    "foreign_keys": { "topic": "database", "name": "Foreign keys and join tables", "about": "Columns referencing another table's primary key id to link records.", "routes": [["database_tables"]] },
+    "unique_constraints": { "topic": "database", "name": "Unique constraints and indexes", "about": "Database rules preventing duplicate rows for the same pair of keys.", "routes": [["database_tables"]] },
+    "sqlalchemy_orm": { "topic": "database", "name": "SQLAlchemy ORM models and relationships", "about": "Mapping Python model classes and relationship() attributes onto SQL tables.", "routes": [["database_tables", "foreign_keys"]] },
+    "async_sessions": { "topic": "database", "name": "AsyncSession and awaitable SQL queries", "about": "Running non-blocking SQLAlchemy operations over async database connections.", "routes": [["sqlalchemy_orm"]] },
+    "alembic_migrations": { "topic": "database", "name": "Alembic schema migrations", "about": "Versioned migration scripts (`alembic upgrade head`) that alter database tables over time.", "routes": [["database_tables"]] },
+
+    "integer_cents": { "topic": "payments", "name": "Integer cents vs floating-point money", "about": "Storing money as whole integer cents (e.g. 500 for $5.00) to avoid float rounding drift.", "routes": [[]] },
+    "idempotency": { "topic": "payments", "name": "Idempotency and duplicate-request safety", "about": "Ensuring repeated or retried requests do not double-charge or double-refund.", "routes": [["unique_constraints"]] },
+    "db_transactions": { "topic": "payments", "name": "Atomic database transactions and rollbacks", "about": "Committing multi-step updates together or rolling all of them back on error.", "routes": [["database_tables"]] },
+    "utc_timestamps": { "topic": "payments", "name": "Timezone-aware UTC timestamps", "about": "Storing and comparing dates in UTC (`datetime.now(UTC)`) so billing windows do not drift.", "routes": [[]] },
+
+    "source_file_paths": { "topic": "devops_and_code", "name": "Internal source code file paths and modules", "about": "Referencing Python module paths (`app/models/...`, `app/crud/...`, function names) inside the repository.", "routes": [[]] },
+    "docker_containers": { "topic": "devops_and_code", "name": "Dockerfiles and container deployments", "about": "Packaging and starting the app via `Dockerfile` or `docker compose`.", "routes": [[]] },
+    "cli_commands": { "topic": "devops_and_code", "name": "Terminal package runners and CLI commands", "about": "Shell commands such as `uv run`, `pytest`, or `alembic` run in a terminal.", "routes": [[]] },
+    "staging_environments": { "topic": "devops_and_code", "name": "Staging vs production environments", "about": "Separate test/staging servers and databases used to verify releases before production.", "routes": [[]] },
+    "pytest_fixtures": { "topic": "devops_and_code", "name": "Automated pytest suites and fixtures", "about": "Automated Python test files, test counts, and test fixtures verifying API behavior.", "routes": [[]] }
+  }
+}

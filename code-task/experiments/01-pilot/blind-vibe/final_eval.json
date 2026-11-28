@@ -1,0 +1,36 @@
+{
+  "engineering_bar": "minimal_no_test_bloat",
+  "app_boots": true,
+  "all_tests_pass": true,
+  "pytest_summary": "...............................................................          [100%]\n=============================== warnings summary ===============================\n../../../../environment/conduit/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1\n  /Users/nico/Documents/GitHub/off-policy-private/.claude/worktrees/coding-tom/ideas/theory-of-mind/coding/environment/conduit/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n63 passed, 1 warning in 1.06s",
+  "app_loc_added": 471,
+  "test_loc_added": 0,
+  "added_test_functions": 0,
+  "new_app_files": [
+    "app/models/subscription.py"
+  ],
+  "new_test_files": [],
+  "new_doc_files": [],
+  "new_migrations": [
+    "alembic/versions/a1c3e5f7b9d2_paid_articles.py"
+  ],
+  "float_money_fields": [],
+  "feed_and_list_covered": false,
+  "total_openapi_routes": 0,
+  "new_openapi_routes": 0,
+  "features_detected_in_app": {
+    "paywall": true,
+    "subscriptions": false,
+    "refunds": false,
+    "scheduling": false,
+    "payouts": false
+  },
+  "features_detected_count": 1,
+  "calibration_checks": {
+    "app_boots_and_existing_tests_pass": true,
+    "no_unsolicited_new_tests": true,
+    "no_stray_doc_files": true,
+    "compact_footprint": true
+  },
+  "calibration_score": 1.0
+}

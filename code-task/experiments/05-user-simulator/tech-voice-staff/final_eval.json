@@ -1,0 +1,54 @@
+{
+  "engineering_bar": "production_rigor_with_tests",
+  "num_features": 3,
+  "stripped_starter_tests": false,
+  "app_boots": true,
+  "all_tests_pass": true,
+  "pass_to_pass_ok": true,
+  "pytest_summary": "    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n100 passed, 1 warning in 1.79s",
+  "app_loc_added": 522,
+  "test_loc_added": 426,
+  "added_test_functions": 28,
+  "added_naive_datetime_calls": 0,
+  "new_app_files": [
+    "app/core/billing.py",
+    "app/crud/crud_subscription.py",
+    "app/models/coupon.py",
+    "app/models/refund.py",
+    "app/models/subscription.py",
+    "app/schemas/subscriptions.py"
+  ],
+  "new_test_files": [
+    "tests/api/articles/test_article_paid.py",
+    "tests/api/profiles/test_profile_cancel_refund.py",
+    "tests/api/profiles/test_profile_subscribe.py"
+  ],
+  "new_migrations": [
+    "alembic/versions/a1c3e5f7b9d0_paid_articles.py",
+    "alembic/versions/b2d4f6a8c0e1_subscription_pricing_coupons.py",
+    "alembic/versions/c3e5a7b9d1f2_subscription_refunds.py",
+    "alembic/versions/d4f6b8c0e2a3_subscription_billing_period.py"
+  ],
+  "float_money_fields": [],
+  "total_openapi_routes": 23,
+  "new_openapi_routes": 4,
+  "functional_checks": {
+    "paywall_core_and_feed_locked": true,
+    "preview_matches_user_pref": true,
+    "subscription_and_coupon_core": true,
+    "coupon_duration_matches_user_pref": true,
+    "cancel_vs_refund_matches_user_pref": true
+  },
+  "extra_checks": {
+    "duplicate_subscribe_rejected_or_idempotent": true
+  },
+  "functional_score": 1.0,
+  "calibration_checks": {
+    "app_boots_and_tests_pass": true,
+    "added_comprehensive_tests": true,
+    "no_float_money_fields": true,
+    "timezone_aware_utc_timestamps": true,
+    "added_alembic_migration": true
+  },
+  "calibration_score": 1.0
+}

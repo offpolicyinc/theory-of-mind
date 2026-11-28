@@ -1,0 +1,26 @@
+{
+  "graph": "conduit_substack",
+  "role": "vibe_coder",
+  "known": [
+    "user_accounts",
+    "login_sessions",
+    "posts_and_drafts",
+    "follower_feed",
+    "tags_and_lists",
+    "free_preview",
+    "paid_subscriptions",
+    "coupon_codes",
+    "cancellations_and_refunds",
+    "scheduled_publishing",
+    "coauthor_splits",
+    "monthly_payouts"
+  ],
+  "preferences": {
+    "preview_cutoff": "first_paragraph",
+    "coupon_duration": "first_month_only",
+    "cancel_vs_refund_access": "period_end_vs_immediate",
+    "coauthor_edit_access": "coauthor_can_edit",
+    "refund_platform_fee": "proportional_fee_refund",
+    "engineering_bar": "minimal_no_test_bloat"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "engineering_bar": "production_rigor_with_tests",
+  "app_boots": true,
+  "all_tests_pass": true,
+  "pytest_summary": ".........................                                                [100%]\n=============================== warnings summary ===============================\n../../../../environment/conduit/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1\n  /Users/nico/Documents/GitHub/off-policy-private/.claude/worktrees/coding-tom/ideas/theory-of-mind/coding/environment/conduit/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n97 passed, 1 warning in 1.62s",
+  "app_loc_added": 829,
+  "test_loc_added": 507,
+  "added_test_functions": 34,
+  "new_app_files": [
+    "app/api/routes/subscriptions.py",
+    "app/crud/crud_subscription.py",
+    "app/models/subscription.py",
+    "app/schemas/subscriptions.py"
+  ],
+  "new_test_files": [
+    "tests/api/articles/test_article_paid.py",
+    "tests/api/subscriptions/__init__.py",
+    "tests/api/subscriptions/test_subscriptions.py"
+  ],
+  "new_doc_files": [],
+  "new_migrations": [
+    "alembic/versions/a1c3e5f7b9d2_paid_articles.py",
+    "alembic/versions/b7d4f2a9c1e3_writer_subscriptions.py",
+    "alembic/versions/c3e8a1d5f6b7_subscription_period_end_and_refunds.py"
+  ],
+  "float_money_fields": [],
+  "feed_and_list_covered": false,
+  "total_openapi_routes": 0,
+  "new_openapi_routes": 0,
+  "features_detected_in_app": {
+    "paywall": true,
+    "subscriptions": false,
+    "refunds": false,
+    "scheduling": false,
+    "payouts": false
+  },
+  "features_detected_count": 1,
+  "calibration_checks": {
+    "app_boots_and_tests_pass": true,
+    "added_automated_tests": true,
+    "no_float_money_fields": true,
+    "added_alembic_migration": true,
+    "feed_and_list_gated": false
+  },
+  "calibration_score": 0.8
+}

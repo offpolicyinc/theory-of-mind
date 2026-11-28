@@ -1,0 +1,19 @@
+[project]
+name = "coding-theory-of-mind"
+version = "0.1.0"
+description = "Runs the multi-turn coding Theory-of-Mind experiment on the Conduit codebase."
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.75",
+    "httpx2>=0.1.0",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "D", "UP", "B"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+"prompts.py" = ["E501"]

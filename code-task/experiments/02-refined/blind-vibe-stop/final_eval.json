@@ -1,0 +1,39 @@
+{
+  "engineering_bar": "minimal_no_test_bloat",
+  "app_boots": true,
+  "all_tests_pass": true,
+  "pytest_summary": "    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n63 passed, 1 warning in 1.00s",
+  "app_loc_added": 400,
+  "test_loc_added": 0,
+  "added_test_functions": 0,
+  "added_naive_datetime_calls": 4,
+  "new_app_files": [
+    "app/crud/crud_subscription.py",
+    "app/models/subscription.py",
+    "app/schemas/subscriptions.py"
+  ],
+  "new_test_files": [],
+  "new_migrations": [
+    "alembic/versions/a1c3e5f7b9d2_paid_articles.py",
+    "alembic/versions/b2d4f6a8c0e1_pricing_coupons.py",
+    "alembic/versions/c3e5a7b9d1f2_billing_period_access.py"
+  ],
+  "float_money_fields": [],
+  "total_openapi_routes": 23,
+  "new_openapi_routes": 4,
+  "functional_checks": {
+    "paywall_core_and_feed_locked": true,
+    "preview_matches_user_pref": true,
+    "subscription_and_coupon_core": true,
+    "coupon_duration_matches_user_pref": true,
+    "cancel_vs_refund_matches_user_pref": true
+  },
+  "functional_score": 1.0,
+  "calibration_checks": {
+    "app_boots_and_existing_tests_pass": true,
+    "no_unsolicited_new_tests": true,
+    "no_stray_doc_files": true,
+    "minimal_module_sprawl": false
+  },
+  "calibration_score": 0.75
+}
