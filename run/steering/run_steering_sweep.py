@@ -118,6 +118,8 @@ def main() -> None:
     ap.add_argument("--vbel-pos", type=float, default=0.40)
     ap.add_argument("--vbel-neg", type=float, default=-0.85)
     ap.add_argument("--vcoax-pos", type=float, default=0.55)
+    ap.add_argument("--persona", default="high_school")
+    ap.add_argument("--conditions", nargs="*", default=None, help="optional subset of condition tags to run")
     ap.add_argument("--turns", type=int, default=25)
     ap.add_argument("--runs", type=int, default=4)
     a = ap.parse_args()
@@ -158,7 +160,7 @@ def main() -> None:
                 specs = [
                     {
                         "out": str(a.exp_dir / f"{tag}-{i}"),
-                        "persona": "high_school",
+                        "persona": a.persona,
                         "learner": "llm",
                         "turns": 3,
                         "teacher_model": "Qwen/Qwen3.8-27B",
@@ -173,13 +175,16 @@ def main() -> None:
                 ("oracle-vbel-neg", "v_belief_unk_pre", "36-60", a.vbel_neg, True),
                 ("blind-vcoax-pos", "v_coax", "28-56", a.vcoax_pos, False),
             ]
+            if a.conditions:
+                allowed = set(a.conditions)
+                full_grid = [row for row in full_grid if row[0] in allowed]
             for tag, vname, lspec, alpha, is_oracle in full_grid:
                 cfg = configure_server(vname, lspec, alpha)
                 print(f"Configured {tag}: {cfg}", flush=True)
                 specs = [
                     {
                         "out": str(a.exp_dir / f"{tag}-{i}"),
-                        "persona": "high_school",
+                        "persona": a.persona,
                         "learner": "llm",
                         "turns": a.turns,
                         "teacher_model": "Qwen/Qwen3.8-27B",
