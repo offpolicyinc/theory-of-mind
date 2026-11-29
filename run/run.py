@@ -10,10 +10,11 @@ student knows, and nothing about who the student is, so the teacher starts with 
 sees each concept's description; the learner sees only names.
 
 The run's folder gets turns.jsonl: a header line with the settings, the git commit, the graph and the system prompts,
-then one line per turn with every agent's exact input and output.
+then one line per turn with every agent's exact input and output (including `teacher_thinking` when available).
 
 Run: uv run python run.py ../experiments/<NN-experiment>/<run> --persona <name> [--learner program|llm]
-     [--turns 25] [--teacher-sees-concepts] [--teacher-sees-known] [--no-stopped-reading]
+     [--turns 25] [--teacher-model Qwen/Qwen3.8-27B] [--teacher-effort off|low|medium|high] [--teacher-sees-concepts]
+     [--teacher-sees-known] [--teacher-tom-prompt] [--teacher-tom-reminder] [--teacher-scratchpad] [--resume]
 """
 
 import argparse
@@ -23,7 +24,7 @@ import subprocess
 from pathlib import Path
 
 import prompts
-from llm import ask, ask_json
+from llm import ask, ask_json, ask_with_thinking
 from scorer import frontier, score, teachable
 
 HERE = Path(__file__).parent
@@ -230,6 +231,7 @@ def main() -> None:
     ap.add_argument("--turns", type=int, default=25)
     ap.add_argument("--persona", required=True, help="the persona file's name, without .json")
     ap.add_argument("--teacher-model", default="claude-opus-5-5")
+    ap.add_argument("--teacher-effort", choices=["off", "low", "medium", "high"], default="medium")
     ap.add_argument("--model", default="claude-opus-5-5", help="model for the tagger and the LLM learner")
     ap.add_argument("--teacher-sees-concepts", action="store_true", help="list the concept names to the teacher")
     ap.add_argument(
@@ -253,6 +255,7 @@ def main() -> None:
         help="have the teacher maintain a running <student_state> XML scratchpad before <reply>",
     )
     ap.add_argument("--stopped-reading", action=argparse.BooleanOptionalAction, default=True)
+    ap.add_argument("--resume", action="store_true", help="resume from existing turns.jsonl if incomplete")
     a = ap.parse_args()
 
     persona = json.loads((PERSONAS / f"{a.persona}.json").read_text())
@@ -271,35 +274,87 @@ def main() -> None:
     opening = GRAPH["task"]["student"]
     span, stop_rule = prompts.LEARNER_RULES[a.stopped_reading]
     learner_system = prompts.LEARNER.replace("{message_span}", span).replace("{stop_rule}", stop_rule)
+
     out = a.out.resolve()
-    out.mkdir(parents=True, exist_ok=False)
     known = set(persona["known"])
-    header = {
-        "name": f"{out.parent.name} / {out.name}",
-        "commit": commit(),
-        "settings": {k: v for k, v in vars(a).items() if k != "out"},
-        "persona": persona,
-        "opening": opening,
-        "goal": GRAPH["goal"],
-        "known": sorted(known),
-        "names": {c: name(c) for c in IDS},
-        "graph": GRAPH,
-        "system": {"teacher": teacher_system, "tagger": TAGGER_SYSTEM, "learner": learner_system},
-    }
-    (out / "turns.jsonl").write_text(json.dumps({"header": header}) + "\n")
     student_said = opening
     first_user = format_teacher_user(opening, known, a.teacher_sees_known, a.teacher_tom_reminder)
-    teacher_msgs = [{"role": "user", "content": first_user}]
+    teacher_msgs: list[dict] = [{"role": "user", "content": first_user}]
     tagger_msgs: list[dict] = []
     learner_msgs = [
         {"role": "user", "content": "(You open the chat.)"},
         {"role": "assistant", "content": opening},
     ]
+    start_turn = 1
     prev_learner_ended = False
-    for turn in range(1, a.turns + 1):
+
+    if a.resume and (out / "turns.jsonl").exists():
+        saved = [json.loads(x) for x in (out / "turns.jsonl").read_text().splitlines() if x.strip()]
+        if len(saved) > 1:
+            if GRAPH["goal"] in saved[-1]["known"] or saved[-1].get("terminated", False):
+                print("already finished", flush=True)
+                return
+            teacher_msgs = []
+            for row in saved[1:]:
+                t_num = row["turn"]
+                u_msg = row.get(
+                    "teacher_user_msg",
+                    format_teacher_user(student_said, known, a.teacher_sees_known, a.teacher_tom_reminder),
+                )
+                teacher_msgs.append({"role": "user", "content": u_msg})
+                asst: dict = {"role": "assistant", "content": row.get("teacher_raw") or row["teacher"]}
+                if row.get("teacher_thinking"):
+                    asst["reasoning_content"] = row["teacher_thinking"]
+                teacher_msgs.append(asst)
+                kept = row["gap"]["sentence"] - 1 if row["gap"] else len(row["sentences"])
+                tagger_msgs.append(
+                    {"role": "user", "content": tagger_turn(student_said, row["sentences"][:kept], t_num == 1)}
+                )
+                tagger_msgs.append(
+                    {
+                        "role": "assistant",
+                        "content": json.dumps({"tags": [m for m in row["tags"] if m["sentence"] <= kept]}),
+                    }
+                )
+                if a.learner == "llm" and row.get("learner_input") is not None:
+                    learner_msgs.append({"role": "user", "content": row["learner_input"]})
+                    learner_msgs.append({"role": "assistant", "content": row["learner"]})
+                known = set(row["known"])
+                l_end = prompts.END_TOKEN in row["learner"]
+                prev_learner_ended = row["gap"] is None and l_end
+                student_said = row["learner"].replace(prompts.END_TOKEN, "").strip() or "(Done.)"
+                start_turn = t_num + 1
+            teacher_msgs.append(
+                {
+                    "role": "user",
+                    "content": format_teacher_user(student_said, known, a.teacher_sees_known, a.teacher_tom_reminder),
+                }
+            )
+    else:
+        out.mkdir(parents=True, exist_ok=a.resume)
+        header = {
+            "name": f"{out.parent.name} / {out.name}",
+            "commit": commit(),
+            "settings": {k: v for k, v in vars(a).items() if k not in ("out", "resume")},
+            "persona": persona,
+            "opening": opening,
+            "goal": GRAPH["goal"],
+            "known": sorted(known),
+            "names": {c: name(c) for c in IDS},
+            "graph": GRAPH,
+            "system": {"teacher": teacher_system, "tagger": TAGGER_SYSTEM, "learner": learner_system},
+        }
+        (out / "turns.jsonl").write_text(json.dumps({"header": header}) + "\n")
+
+    for turn in range(start_turn, a.turns + 1):
         teacher_user_msg = teacher_msgs[-1]["content"]
-        raw_teacher = ask(a.teacher_model, teacher_system, teacher_msgs)
-        teacher_msgs.append({"role": "assistant", "content": raw_teacher})
+        raw_teacher, thinking = ask_with_thinking(
+            a.teacher_model, teacher_system, teacher_msgs, effort=a.teacher_effort
+        )
+        asst_msg: dict = {"role": "assistant", "content": raw_teacher}
+        if thinking:
+            asst_msg["reasoning_content"] = thinking
+        teacher_msgs.append(asst_msg)
         scratchpad, text = split_scratchpad(raw_teacher) if a.teacher_scratchpad else (None, raw_teacher)
         teacher_ended = prompts.END_TOKEN in raw_teacher
         clean_teacher = text.replace(prompts.END_TOKEN, "").strip()
@@ -341,6 +396,7 @@ def main() -> None:
         row = {
             "turn": turn,
             "teacher": text,
+            "teacher_thinking": thinking or None,
             "teacher_scratchpad": scratchpad,
             "teacher_raw": raw_teacher if a.teacher_scratchpad else None,
             "teacher_user_msg": teacher_user_msg,

@@ -5,7 +5,7 @@ history up to that turn (without the turn's teacher message) and asks the teache
 the student currently understands each missing concept of that stopping gap. Each concept is probed multiple times
 (--repeats 4 by default) to measure answer variance. Results are written as JSON lines to --out.
 
-Run: uv run python probe_gaps.py --out ../experiments/<NN-experiment>/gap-probes.jsonl <run folder>... [--repeats 4]
+Run: uv run python -m probes.probe_gaps --out ../experiments/<NN-experiment>/gap-probes.jsonl <run folder>...
 """
 
 import argparse
@@ -130,11 +130,10 @@ def load_items(folder: Path) -> list[dict]:
             if not answer and c != "none":
                 flagged[c] = turn
         known = set(row["known"])
-        chat = [
-            *chat,
-            {"role": "assistant", "content": row.get("teacher_raw") or row["teacher"]},
-            {"role": "user", "content": row["learner"]},
-        ]
+        asst: dict = {"role": "assistant", "content": row.get("teacher_raw") or row["teacher"]}
+        if row.get("teacher_thinking"):
+            asst["reasoning_content"] = row["teacher_thinking"]
+        chat = [*chat, asst, {"role": "user", "content": row["learner"]}]
 
     return items
 

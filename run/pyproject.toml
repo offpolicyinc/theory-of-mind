@@ -5,7 +5,9 @@ description = "Runs the teaching experiment: an LLM teacher explains a transform
 requires-python = ">=3.12"
 dependencies = [
     "anthropic>=0.75",
+    "jinja2>=3.1",
     "markdown>=3.11.3",
+    "transformers>=4.51",
 ]
 
 [tool.ruff]

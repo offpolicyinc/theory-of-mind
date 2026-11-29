@@ -5,7 +5,7 @@ The server reads those files when a page is asked for and renders it, so a run t
 latest turn on reload. Every page has a sidebar listing each experiment with its runs. /<experiment>/ compares
 its runs, /<experiment>/<run> shows one run, and / opens the latest experiment.
 
-Run: uv run python serve.py [--port 8770], then open http://localhost:8770
+Run: uv run python -m viewer.serve [--port 8770], then open http://localhost:8770
 """
 
 import argparse
@@ -14,11 +14,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote
 
-import view
+from viewer import view
 
-HERE = Path(__file__).resolve().parent
-EXPERIMENTS = HERE.parent / "experiments"
-GRAPHS = HERE.parent / "knowledge-graph"
+ROOT = Path(__file__).resolve().parents[2]
+EXPERIMENTS = ROOT / "experiments"
+GRAPHS = ROOT / "knowledge-graph"
+PLOTS = ROOT / "analysis" / "plots"
 
 
 def read_turns(folder: Path) -> list[dict]:
@@ -88,6 +89,27 @@ class Handler(BaseHTTPRequestHandler):
             page = experiment(experiments()[-1])
         elif len(parts) == 1 and (EXPERIMENTS / parts[0]).is_dir():
             page = experiment(EXPERIMENTS / parts[0])
+        elif len(parts) == 2 and parts[1].endswith(".png") and (EXPERIMENTS / parts[0] / parts[1]).is_file():
+            raw = (EXPERIMENTS / parts[0] / parts[1]).read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+            return
+        elif (
+            len(parts) == 3
+            and parts[:2] == ["analysis", "plots"]
+            and parts[2].endswith(".png")
+            and (PLOTS / parts[2]).is_file()
+        ):
+            raw = (PLOTS / parts[2]).read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+            return
         elif len(parts) == 2 and (EXPERIMENTS / parts[0] / parts[1] / "turns.jsonl").exists():
             folder = EXPERIMENTS / parts[0] / parts[1]
             lines = read_turns(folder)

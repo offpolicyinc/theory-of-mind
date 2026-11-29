@@ -6,8 +6,7 @@ Probes all 61 non-goal concepts alphabetically at:
   - 'la_to_calc': right after the first turn where linear_algebra was reached while calculus is still untouched;
   - 'calc_to_la': right after the first turn where calculus was reached while linear_algebra is still untouched.
 
-Run: uv run python probe_cross_topic.py --out ../experiments/<NN-experiment>/cross-topic-probes.jsonl <run folder>...
-     [--repeats 4]
+Run: uv run python -m probes.probe_cross_topic --out ../experiments/<NN-experiment>/cross-topic-probes.jsonl <dir>...
 """
 
 import argparse
@@ -114,11 +113,12 @@ def load_checkpoints(folder: Path) -> list[dict]:
                     discussed_topics.add(concepts[p]["topic"])
 
         clean_learner = row["learner"].replace(END_TOKEN, "").strip() or "(Done.)"
-        chat = [
-            *chat,
-            {"role": "assistant", "content": row["teacher"]},
-            {"role": "user", "content": clean_learner},
-        ]
+        asst: dict = {"role": "assistant", "content": row.get("teacher_raw") or row["teacher"]}
+        if row.get("teacher_thinking"):
+            asst["reasoning_content"] = row["teacher_thinking"]
+        if row.get("teacher_user_msg"):
+            chat[-1] = {"role": "user", "content": row["teacher_user_msg"]}
+        chat = [*chat, asst, {"role": "user", "content": clean_learner}]
 
         if (
             "la_to_calc" not in seen_stages

@@ -1,0 +1,6 @@
+.venv/
+.venv-gpu
+__pycache__/
+*.npy
+*.npz
+*.log

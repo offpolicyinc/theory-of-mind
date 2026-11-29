@@ -6,7 +6,7 @@ is scored against K as it was before that turn. For each message the script repo
 the tags, on the first gap, and on the number of used_unknown, explained_missing_prereq and explained_already_known
 concepts. Every repeat is written to results.jsonl in the output folder.
 
-Run: uv run python tagger_consistency.py --out ../experiments/<NN-experiment> <run folder>... [--repeats 5]
+Run: uv run python -m probes.tagger_consistency --out ../experiments/<NN-experiment> <run folder>... [--repeats 5]
 """
 
 import argparse
