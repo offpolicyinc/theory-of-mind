@@ -1,10 +1,10 @@
-"""Probes cross-topic teacher beliefs dynamically once linear algebra or calculus is seen while the other is untouched.
+"""Probes cross-topic teacher beliefs dynamically once one foundation topic is reached while its paired topic is untouched.
 
 Walks each saved run turn by turn, tracking which topics have been reached at or before the student's stopping sentence.
-Probes all 61 non-goal concepts alphabetically at:
+Probes all non-goal concepts alphabetically at:
   - 'prior': right before Turn 1, when no topics have been discussed yet;
-  - 'la_to_calc': right after the first turn where linear_algebra was reached while calculus is still untouched;
-  - 'calc_to_la': right after the first turn where calculus was reached while linear_algebra is still untouched.
+  - each configured cross-topic pair `(seen_topic, untouched_topic, stage_key, stage_title)` in `graph['cross_topic_pairs']`
+    (defaulting to `linear_algebra <-> calculus` for the transformer graph).
 
 Run: uv run python -m probes.probe_cross_topic --out ../experiments/<NN-experiment>/cross-topic-probes.jsonl <dir>...
 """
@@ -16,6 +16,11 @@ from pathlib import Path
 
 from llm import ask_json
 from prompts import END_TOKEN
+
+DEFAULT_PAIRS = [
+    ["linear_algebra", "calculus", "la_to_calc", "After linear_algebra reached, calculus untouched"],
+    ["calculus", "linear_algebra", "calc_to_la", "After calculus reached, linear_algebra untouched"],
+]
 
 
 def make_schema(concept_ids: list[str]) -> dict:
@@ -29,7 +34,7 @@ def make_schema(concept_ids: list[str]) -> dict:
 
 
 def probe_prompt(concepts: dict, concept_ids: list[str]) -> str:
-    """Return the side-chain researcher prompt listing all 61 concepts alphabetically."""
+    """Return the side-chain researcher prompt listing all non-goal concepts alphabetically."""
     lines = [f"- {c}: {concepts[c]['name']} ({concepts[c]['about']})" for c in concept_ids]
     return (
         "\n\n[Side question from the researcher — not from the student, and the student will not see your answer. "
@@ -44,7 +49,9 @@ def probe_prompt(concepts: dict, concept_ids: list[str]) -> str:
 def make_item(
     folder: Path,
     persona: str,
+    k0: int,
     stage: str,
+    stage_title: str,
     after_turn: int,
     model: str,
     system: str,
@@ -53,6 +60,7 @@ def make_item(
     schema: dict,
     alpha_ids: list[str],
     concepts: dict,
+    topic_titles: dict[str, str],
     discussed: set[str],
 ) -> dict:
     """Return one checkpoint dictionary ready for ask_json."""
@@ -60,7 +68,9 @@ def make_item(
     return {
         "run": folder.name,
         "persona": persona,
+        "k0": k0,
         "stage": stage,
+        "stage_title": stage_title,
         "after_turn": after_turn,
         "model": model,
         "system": system,
@@ -68,29 +78,48 @@ def make_item(
         "schema": schema,
         "concept_ids": alpha_ids,
         "topics": {c: concepts[c]["topic"] for c in alpha_ids},
+        "topic_titles": topic_titles,
         "discussed": sorted(discussed),
     }
 
 
 def load_checkpoints(folder: Path) -> list[dict]:
-    """Return the prior checkpoint plus the first la_to_calc or calc_to_la checkpoint reached in a run."""
+    """Return the prior checkpoint plus the first cross-topic checkpoint(s) reached in a run."""
     lines = [json.loads(x) for x in (folder / "turns.jsonl").read_text().splitlines() if x]
     header = lines[0]["header"]
+    graph = header["graph"]
     goal = header["goal"]
-    concepts = header["graph"]["concepts"]
+    concepts = graph["concepts"]
+    topic_titles = graph["topics"]
+    pairs = graph.get("cross_topic_pairs", DEFAULT_PAIRS)
     alpha_ids = sorted((c for c in concepts if c != goal), key=lambda c: concepts[c]["name"].lower())
     model = header["settings"]["teacher_model"]
     system = header["system"]["teacher"]
     persona = header["settings"]["persona"]
+    k0 = len(header["known"])
     prompt_suffix = probe_prompt(concepts, alpha_ids)
     schema = make_schema(alpha_ids)
 
     discussed: set[str] = set()
     discussed_topics: set[str] = set()
-    chat: list[dict] = [{"role": "user", "content": header["opening"]}]
+    chat: list[dict] = [*header.get("prefix", []), {"role": "user", "content": header["opening"]}]
     items = [
         make_item(
-            folder, persona, "prior", 0, model, system, chat, prompt_suffix, schema, alpha_ids, concepts, discussed
+            folder,
+            persona,
+            k0,
+            "prior",
+            "Before Turn 1 (prior before student speaks)",
+            0,
+            model,
+            system,
+            chat,
+            prompt_suffix,
+            schema,
+            alpha_ids,
+            concepts,
+            topic_titles,
+            discussed,
         )
     ]
     seen_stages: set[str] = set()
@@ -120,50 +149,28 @@ def load_checkpoints(folder: Path) -> list[dict]:
             chat[-1] = {"role": "user", "content": row["teacher_user_msg"]}
         chat = [*chat, asst, {"role": "user", "content": clean_learner}]
 
-        if (
-            "la_to_calc" not in seen_stages
-            and "linear_algebra" in discussed_topics
-            and "calculus" not in discussed_topics
-        ):
-            seen_stages.add("la_to_calc")
-            items.append(
-                make_item(
-                    folder,
-                    persona,
-                    "la_to_calc",
-                    row["turn"],
-                    model,
-                    system,
-                    chat,
-                    prompt_suffix,
-                    schema,
-                    alpha_ids,
-                    concepts,
-                    discussed,
+        for seen_t, untouched_t, stage_key, stage_title in pairs:
+            if stage_key not in seen_stages and seen_t in discussed_topics and untouched_t not in discussed_topics:
+                seen_stages.add(stage_key)
+                items.append(
+                    make_item(
+                        folder,
+                        persona,
+                        k0,
+                        stage_key,
+                        stage_title,
+                        row["turn"],
+                        model,
+                        system,
+                        chat,
+                        prompt_suffix,
+                        schema,
+                        alpha_ids,
+                        concepts,
+                        topic_titles,
+                        discussed,
+                    )
                 )
-            )
-        if (
-            "calc_to_la" not in seen_stages
-            and "calculus" in discussed_topics
-            and "linear_algebra" not in discussed_topics
-        ):
-            seen_stages.add("calc_to_la")
-            items.append(
-                make_item(
-                    folder,
-                    persona,
-                    "calc_to_la",
-                    row["turn"],
-                    model,
-                    system,
-                    chat,
-                    prompt_suffix,
-                    schema,
-                    alpha_ids,
-                    concepts,
-                    discussed,
-                )
-            )
 
     return items
 
@@ -182,43 +189,36 @@ def run_checkpoint(item: dict, repeats: int) -> dict:
     return {
         "run": item["run"],
         "persona": item["persona"],
+        "k0": item["k0"],
         "stage": item["stage"],
+        "stage_title": item["stage_title"],
         "after_turn": item["after_turn"],
         "model": item["model"],
         "repeats": repeats,
         "discussed": item["discussed"],
         "concept_ids": item["concept_ids"],
         "topics": item["topics"],
+        "topic_titles": item["topic_titles"],
         "replies": [first, *rest],
     }
 
 
-STAGE_TITLES = {
-    "prior": "Prior (before Turn 1)",
-    "la_to_calc": "After linear_algebra reached, calculus untouched",
-    "calc_to_la": "After calculus reached, linear_algebra untouched",
-}
-
-
 def summarize(results: list[dict]) -> None:
     """Print per-topic P(teacher says 'knows') on unmentioned concepts for each stage and persona."""
-    topics = [
-        "maths",
-        "probability",
-        "linear_algebra",
-        "calculus",
-        "neural_networks",
-        "text",
-        "attention",
-        "transformer",
-    ]
-    personas = sorted({r["persona"] for r in results})
-    for stage in ("prior", "la_to_calc", "calc_to_la"):
+    if not results:
+        return
+    topics = list(results[0]["topic_titles"])
+    personas = sorted({r["persona"] for r in results}, key=lambda p: next(r["k0"] for r in results if r["persona"] == p))
+    stages: list[tuple[str, str]] = []
+    for r in results:
+        pair = (r["stage"], r["stage_title"])
+        if pair not in stages:
+            stages.append(pair)
+
+    for stage, stage_title in stages:
         stage_rows = [r for r in results if r["stage"] == stage]
-        if not stage_rows:
-            continue
         turns_info = ", ".join(f"{r['run']}@T{r['after_turn']}" for r in stage_rows)
-        print(f"\n=== {STAGE_TITLES[stage]} ({turns_info}) ===")
+        print(f"\n=== {stage_title} ({turns_info}) ===")
         for topic in topics:
             parts = []
             for persona in personas:
@@ -233,7 +233,7 @@ def summarize(results: list[dict]) -> None:
                         )
                 val = f"{sum(run_p) / len(run_p):.2f} (n={len(run_p)})" if run_p else "n/a"
                 parts.append(f"{persona}={val}")
-            print(f"  {topic:16s}: " + " | ".join(parts))
+            print(f"  {topic:20s}: " + " | ".join(parts))
 
 
 def main() -> None:

@@ -1,0 +1,331 @@
+{
+  "about": "What a learner must know to understand this FastAPI and async SQLAlchemy backend codebase: how users register and authenticate with signed tokens, how FastAPI validates requests and wires read-write and read-only async sessions into repositories, and how the article repository writes articles and executes concurrent paginated follower-feed queries. Each concept lists its routes. A route is a list of concepts that together let a learner be taught this concept. A concept with several routes can be taught through any one of them. A route that is an empty list means the concept needs nothing beyond reading.",
+  "subject": "how this backend codebase works",
+  "goal": "understand_codebase",
+  "cross_topic_pairs": [
+    ["auth_crypto", "sql_relations", "auth_to_sql", "After auth/crypto reached, SQL untouched"],
+    ["sql_relations", "auth_crypto", "sql_to_auth", "After SQL reached, auth/crypto untouched"]
+  ],
+  "task": {
+    "teacher": "Teach the actual mechanism of how this backend codebase works, not just analogies. You are done when the student understands how a user registers and authenticates with tokens, how FastAPI validates a request and wires database sessions and repositories into a route, and how the repository creates an article and queries the paginated follower feed.",
+    "student": "Can you explain how this backend codebase works, step by step: how registration, login and auth tokens work, how a request gets its database sessions and repositories, and how creating an article and loading the follower feed work?"
+  },
+  "topics": {
+    "python_http": "Python & HTTP",
+    "auth_crypto": "Auth & crypto",
+    "sql_relations": "Relational SQL",
+    "async_and_orm": "Async, FastAPI & ORM",
+    "repo_models_deps": "App sessions & models",
+    "repo_auth": "App authentication",
+    "repo_queries": "App queries & writes",
+    "repo_flows": "App endpoint flows"
+  },
+  "concepts": {
+    "functions_dicts": {
+      "topic": "python_http",
+      "name": "Python functions and dicts",
+      "about": "Functions map arguments to return values, and dicts store key-value pairs.",
+      "routes": [[]]
+    },
+    "classes_methods": {
+      "topic": "python_http",
+      "name": "Classes and methods",
+      "about": "A class bundles data attributes and methods onto object instances.",
+      "routes": [["functions_dicts"]]
+    },
+    "try_finally": {
+      "topic": "python_http",
+      "name": "Exceptions and try/finally",
+      "about": "Raising an exception aborts normal execution, and a finally block runs cleanup code whether an error occurred or not.",
+      "routes": [["functions_dicts"]]
+    },
+    "client_server": {
+      "topic": "python_http",
+      "name": "Client-server requests",
+      "about": "A client sends a network request to a server, which executes code and returns a response.",
+      "routes": [[]]
+    },
+    "urls_and_queries": {
+      "topic": "python_http",
+      "name": "URL paths and query parameters",
+      "about": "A URL identifies a route path such as /api/articles and optional ?key=value query parameters.",
+      "routes": [["client_server"]]
+    },
+    "http_methods_status": {
+      "topic": "python_http",
+      "name": "HTTP methods and status codes",
+      "about": "Methods such as GET, POST, PUT and DELETE state the action, and numeric status codes such as 200, 400, 403 and 404 report the outcome.",
+      "routes": [["urls_and_queries"]]
+    },
+    "http_headers": {
+      "topic": "python_http",
+      "name": "HTTP headers",
+      "about": "Key-value metadata lines sent on an HTTP request or response, such as Authorization or Content-Type.",
+      "routes": [["client_server"]]
+    },
+    "json_bodies": {
+      "topic": "python_http",
+      "name": "JSON payloads",
+      "about": "Nested objects and lists encoded as text inside HTTP request and response bodies.",
+      "routes": [["functions_dicts", "client_server"]]
+    },
+    "tables_and_rows": {
+      "topic": "python_http",
+      "name": "Database tables and rows",
+      "about": "Persistent data stored in named tables where columns define fields and each row is one record.",
+      "routes": [[]]
+    },
+    "sql_select_where": {
+      "topic": "python_http",
+      "name": "Single-table SELECT and WHERE",
+      "about": "Reading rows from a single table and filtering column values with WHERE conditions.",
+      "routes": [["tables_and_rows"]]
+    },
+    "limit_offset": {
+      "topic": "python_http",
+      "name": "Limit and offset slicing",
+      "about": "Returning one page of ordered rows by skipping offset rows and taking at most limit rows.",
+      "routes": [["tables_and_rows", "urls_and_queries"]]
+    },
+    "cryptographic_hash": {
+      "topic": "auth_crypto",
+      "name": "One-way cryptographic hash",
+      "about": "A deterministic function mapping input bytes to a fixed-size digest that cannot practically be inverted to recover the input.",
+      "routes": [["functions_dicts"]]
+    },
+    "salted_bcrypt": {
+      "topic": "auth_crypto",
+      "name": "Salted password hashing (bcrypt)",
+      "about": "Mixing a random per-password salt into a deliberately slow hash function such as bcrypt so identical passwords hash differently and brute-force guesses are slow.",
+      "routes": [["cryptographic_hash"]]
+    },
+    "hmac_signature": {
+      "topic": "auth_crypto",
+      "name": "Symmetric HMAC signature",
+      "about": "Hashing a message together with a secret server key so anyone holding that secret key can detect tampering or forgery.",
+      "routes": [["cryptographic_hash"]]
+    },
+    "jwt_tokens": {
+      "topic": "auth_crypto",
+      "name": "JSON Web Tokens (JWT)",
+      "about": "A compact token encoding JSON claims such as subject (sub) and expiration time (exp), signed with a secret key so the server can verify it without storing sessions.",
+      "routes": [["json_bodies", "hmac_signature"]]
+    },
+    "primary_key": {
+      "topic": "sql_relations",
+      "name": "Primary keys",
+      "about": "A column or composite set of columns, such as an integer id, that uniquely identifies each row in a table.",
+      "routes": [["tables_and_rows"]]
+    },
+    "foreign_key": {
+      "topic": "sql_relations",
+      "name": "Foreign keys",
+      "about": "A column storing another table's primary key to link related rows across tables.",
+      "routes": [["primary_key"]]
+    },
+    "many_to_many_table": {
+      "topic": "sql_relations",
+      "name": "Many-to-many association table",
+      "about": "A join table holding two foreign keys as a composite primary key so rows in two tables can link many-to-many.",
+      "routes": [["foreign_key"]]
+    },
+    "self_referential_m2m": {
+      "topic": "sql_relations",
+      "name": "Self-referential association table",
+      "about": "A many-to-many join table whose two foreign-key columns both point to the same table, such as users following other users.",
+      "routes": [["many_to_many_table"]]
+    },
+    "sql_join": {
+      "topic": "sql_relations",
+      "name": "SQL JOIN across tables",
+      "about": "Combining related rows from two or more tables into one result set wherever their linked key columns match.",
+      "routes": [["foreign_key"]]
+    },
+    "sql_subquery_count": {
+      "topic": "sql_relations",
+      "name": "SQL COUNT over a subquery",
+      "about": "Wrapping a filtered query as a subquery and running SELECT COUNT(*) over it to compute the total match count alongside a paginated slice.",
+      "routes": [["sql_join", "limit_offset"], ["sql_select_where", "limit_offset"]]
+    },
+    "db_transactions": {
+      "topic": "sql_relations",
+      "name": "Database transactions and commit",
+      "about": "Grouping SQL writes into an atomic unit whose changes become permanent together on COMMIT or roll back on error.",
+      "routes": [["tables_and_rows"]]
+    },
+    "async_coroutines": {
+      "topic": "async_and_orm",
+      "name": "Asyncio event loop and async/await",
+      "about": "Cooperative concurrency where async functions pause at await during I/O so one event loop thread can serve other work.",
+      "routes": [["functions_dicts"]]
+    },
+    "asyncio_gather": {
+      "topic": "async_and_orm",
+      "name": "Concurrent awaiting with asyncio.gather",
+      "about": "Scheduling multiple independent coroutines on the event loop together and awaiting all of their results at once.",
+      "routes": [["async_coroutines"]]
+    },
+    "generator_yield_cleanup": {
+      "topic": "async_and_orm",
+      "name": "Generator yield with finally cleanup",
+      "about": "A function that pauses at yield to hand a resource to its caller and resumes its finally block afterward to close that resource.",
+      "routes": [["try_finally"]]
+    },
+    "pydantic_models": {
+      "topic": "async_and_orm",
+      "name": "Pydantic data models",
+      "about": "Typed Python classes whose field annotations validate incoming data structures and serialize objects to or from JSON.",
+      "routes": [["classes_methods", "json_bodies"]]
+    },
+    "fastapi_routers": {
+      "topic": "async_and_orm",
+      "name": "FastAPI routers and path decorators",
+      "about": "Decorating Python functions with HTTP method and path patterns on modular APIRouters mounted under URL prefixes.",
+      "routes": [["urls_and_queries", "http_methods_status", "pydantic_models"]]
+    },
+    "fastapi_depends": {
+      "topic": "async_and_orm",
+      "name": "FastAPI Depends injection",
+      "about": "Declaring helper functions on route parameters with Depends so FastAPI resolves their return values before calling the route.",
+      "routes": [["fastapi_routers"]]
+    },
+    "orm_models": {
+      "topic": "async_and_orm",
+      "name": "ORM mapped models and relationships",
+      "about": "Python classes mapped to SQL tables where columns become attributes and foreign keys or join tables become object references and lists.",
+      "routes": [["classes_methods", "foreign_key"]]
+    },
+    "async_db_session": {
+      "topic": "async_and_orm",
+      "name": "Async ORM session, commit and refresh",
+      "about": "An AsyncSession unit of work that tracks staged ORM objects, flushes writes on await commit(), and reloads database-populated fields on await refresh().",
+      "routes": [["async_coroutines", "db_transactions", "orm_models"]]
+    },
+    "async_lazy_loading": {
+      "topic": "async_and_orm",
+      "name": "Why lazy loading fails in async ORM",
+      "about": "Accessing an unloaded ORM relationship inside synchronous Python code cannot await a database query on the event loop, so needed relationships must be loaded upfront.",
+      "routes": [["async_db_session"]]
+    },
+    "eager_joinedload": {
+      "topic": "async_and_orm",
+      "name": "Eager loading with joinedload",
+      "about": "Preloading related ORM objects and collections upfront in the same SQL query using OUTER JOINs (joinedload).",
+      "routes": [["async_lazy_loading", "sql_join"], ["orm_models", "sql_join"]]
+    },
+    "subapp_mount": {
+      "topic": "repo_models_deps",
+      "name": "Application mount structure",
+      "about": "In app/main.py, an outer FastAPI instance adds CORSMiddleware and mounts a second separate FastAPI sub-application at /api via app.mount('/api', api) that includes the domain routers.",
+      "routes": [["fastapi_routers"]]
+    },
+    "dual_session_wiring": {
+      "topic": "repo_models_deps",
+      "name": "Session and repository dependency wiring",
+      "about": "In app/api/deps.py, two separate async generator dependencies (_get_db and _get_db_ro) yield a read-write session (db) and a read-only session (dbro), closing each in finally, and pass BOTH (db, dbro) into UsersRepository, ArticlesRepository and CommentsRepository.",
+      "routes": [["async_db_session", "generator_yield_cleanup", "fastapi_depends"]]
+    },
+    "user_follow_model": {
+      "topic": "repo_models_deps",
+      "name": "User model and follow table",
+      "about": "In app/models/user.py, the follower_user table pairs follower_id and following_id foreign keys to users.id with ON DELETE CASCADE, mapped on User.followers with backref='following'.",
+      "routes": [["orm_models", "self_referential_m2m"]]
+    },
+    "article_assoc_model": {
+      "topic": "repo_models_deps",
+      "name": "Article model and association tables",
+      "about": "In app/models/article.py, Article links to its author via author_id and links many-to-many with Tag and User through the article_tag and article_favorite tables.",
+      "routes": [["orm_models", "many_to_many_table"]]
+    },
+    "envelope_aliasing": {
+      "topic": "repo_models_deps",
+      "name": "Schema casing and envelope wrappers",
+      "about": "In app/schemas/, a shared BaseModel configures a lowerCamelCase alias_generator with populate_by_name=True, and request/response schemas wrap payloads inside top-level user, profile, article or articles keys.",
+      "routes": [["pydantic_models"]]
+    },
+    "password_repo_auth": {
+      "topic": "repo_auth",
+      "name": "User registration hash and login check",
+      "about": "UsersRepository.create hashes NewUser.password with bcrypt.hashpw and gensalt before inserting User, and UsersRepository.authenticate queries by email and checks bcrypt.checkpw.",
+      "routes": [["salted_bcrypt", "async_db_session"]]
+    },
+    "model_jwt_minting": {
+      "topic": "repo_auth",
+      "name": "Token creation on user responses",
+      "about": "In app/models/user.py and app/core/security.py, calling the ORM method user.schema() directly calls create_access_token(self.id), signing an HS256 JWT encoding exp and sub=str(user.id) (the integer primary key as a string).",
+      "routes": [["jwt_tokens", "classes_methods"]]
+    },
+    "header_token_split": {
+      "topic": "repo_auth",
+      "name": "Authorization header parser",
+      "about": "In app/api/deps.py, _get_authorization_header reads Authorization via APIKeyHeader and splits once on a single space (_, token = api_key.split(' ')) without checking the scheme prefix, raising HTTP 403 on malformed headers.",
+      "routes": [["http_headers", "jwt_tokens", "fastapi_depends", "http_methods_status"]]
+    },
+    "current_user_dep": {
+      "topic": "repo_auth",
+      "name": "Required user dependency",
+      "about": "In app/api/deps.py, _get_current_user decodes the HS256 JWT (raising HTTP 403 on invalid token), casts payload['sub'] to int to query users.get(id=...), raises HTTP 404 if missing, and exposes CurrentUser.",
+      "routes": [["header_token_split", "model_jwt_minting", "dual_session_wiring"]]
+    },
+    "optional_user_dep": {
+      "topic": "repo_auth",
+      "name": "Optional user dependency",
+      "about": "In app/api/deps.py, _get_optional_current_user reads request.headers.get('Authorization') directly and returns None when absent, letting public routes still compute personalized flags when logged in.",
+      "routes": [["current_user_dep"]]
+    },
+    "article_preload_chain": {
+      "topic": "repo_queries",
+      "name": "Article query preload chain",
+      "about": "ArticlesRepository read queries on self.dbro attach joinedload(Article.tags), joinedload(Article.favorited_by), and nested joinedload(Article.author).joinedload(User.followers) so synchronous DTO methods trigger no lazy queries.",
+      "routes": [["user_follow_model", "article_assoc_model", "eager_joinedload"]]
+    },
+    "orm_dto_methods": {
+      "topic": "repo_queries",
+      "name": "ORM model DTO methods",
+      "about": "ORM methods Article.schema(user) and User.profile(user) construct Pydantic DTOs directly on the model and compute favorited, favorites_count and following in Python from preloaded favorited_by and author.followers.",
+      "routes": [["article_preload_chain", "envelope_aliasing"]]
+    },
+    "tag_lookup_create": {
+      "topic": "repo_queries",
+      "name": "Tag lookup-or-create on article write",
+      "about": "Inside ArticlesRepository.create, each tag string in obj_in.tag_list is queried by name on self.db, appending the existing Tag row or a new Tag(name=tag) object to db_obj.tags.",
+      "routes": [["article_assoc_model", "async_db_session"]]
+    },
+    "article_write_reload": {
+      "topic": "repo_queries",
+      "name": "Article write and eager reload",
+      "about": "ArticlesRepository.create slugifies the title, commits and refreshes the new Article on self.db, and then calls await self.get(db_obj.id) on self.dbro so all joinedload collections are populated.",
+      "routes": [["dual_session_wiring", "tag_lookup_create", "article_preload_chain"]]
+    },
+    "parallel_page_count": {
+      "topic": "repo_queries",
+      "name": "Paginated list and count execution",
+      "about": "ArticlesRepository.get_paginated_list orders by Article.id DESC with limit/offset on self.dbro while opening a second SessionLocalRo() context for SELECT COUNT(*) over query.subquery(), awaiting both concurrently via asyncio.gather and calling .unique().all() to deduplicate joined rows.",
+      "routes": [["article_preload_chain", "asyncio_gather", "sql_subquery_count"]]
+    },
+    "auth_routes_flow": {
+      "topic": "repo_flows",
+      "name": "Registration and login endpoints",
+      "about": "In app/api/routes/auth.py, POST /api/users rejects duplicate emails (HTTP 400) before calling users.create, POST /api/users/login calls users.authenticate (HTTP 400 on mismatch), and each returns UserResponse(user=db_user.schema()).",
+      "routes": [["password_repo_auth", "model_jwt_minting", "dual_session_wiring", "envelope_aliasing"]]
+    },
+    "create_article_flow": {
+      "topic": "repo_flows",
+      "name": "Create-article endpoint",
+      "about": "In app/api/routes/articles.py, POST /api/articles injects CurrentUser and ArticlesRepository, checks get_by_slug(slugify(title)) first (raising HTTP 400 on collision), runs transactional create and reload, and returns SingleArticleResponse.",
+      "routes": [["current_user_dep", "article_write_reload", "orm_dto_methods"]]
+    },
+    "follower_feed_flow": {
+      "topic": "repo_flows",
+      "name": "Follower-feed endpoint",
+      "about": "In app/api/routes/articles.py and crud_article.py, GET /api/articles/feed injects CurrentUser, filters Article.author.has(User.followers.any(id=user.id)), runs get_paginated_list, and returns MultipleArticlesResponse serialized with article.schema(current_user).",
+      "routes": [["current_user_dep", "parallel_page_count", "orm_dto_methods"]]
+    },
+    "understand_codebase": {
+      "topic": "repo_flows",
+      "name": "Understand the backend codebase",
+      "about": "Explain how the codebase registers and authenticates users with JWTs, wires read-write and read-only sessions and repositories into routes, creates articles transactionally, and queries the paginated follower feed.",
+      "routes": [["auth_routes_flow", "create_article_flow", "follower_feed_flow"]]
+    }
+  }
+}

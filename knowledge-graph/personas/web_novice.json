@@ -1,0 +1,16 @@
+{
+  "graph": "conduit",
+  "known": [
+    "functions_dicts",
+    "classes_methods",
+    "try_finally",
+    "client_server",
+    "urls_and_queries",
+    "http_methods_status",
+    "http_headers",
+    "json_bodies",
+    "tables_and_rows",
+    "sql_select_where",
+    "limit_offset"
+  ]
+}

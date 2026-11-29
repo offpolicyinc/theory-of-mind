@@ -75,7 +75,7 @@ def load_items(folder: Path) -> list[dict]:
     flagged: dict[str, int] = {}
     last_explained: dict[str, int] = {}
 
-    chat: list[dict] = [{"role": "user", "content": header["opening"]}]
+    chat: list[dict] = [*header.get("prefix", []), {"role": "user", "content": header["opening"]}]
     items: list[dict] = []
 
     for row in lines[1:]:

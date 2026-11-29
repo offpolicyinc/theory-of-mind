@@ -1,8 +1,7 @@
-"""Plots cross-topic teacher beliefs before Turn 1 versus after linear algebra or calculus is first reached alone.
+"""Plots cross-topic teacher beliefs before Turn 1 versus after one foundation topic is reached alone.
 
-Reads a JSONL file of cross-topic belief-probe records alongside the concept graph, computes equal-weighted per-run
-P(teacher says 'knows') on unmentioned concepts in each topic, and writes a grouped bar chart comparing high_school
-and math_undergrad across active stages ('prior', 'la_to_calc', and 'calc_to_la' when present).
+Reads a JSONL file of cross-topic belief-probe records, computes equal-weighted per-run P(teacher says 'knows') on
+unmentioned concepts in each topic, and writes a grouped bar chart comparing personas across active stages.
 
 Run: uv run python plot_cross_topic.py <probes.jsonl> <out.png>
 """
@@ -16,12 +15,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from error_rates import GRID, INK, MUTED  # noqa: E402
+from error_rates import GRID, INK, MUTED, RUN_COLORS  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-GRAPH = json.loads((HERE.parent / "knowledge-graph" / "transformer.json").read_text())
-CONCEPTS = GRAPH["concepts"]
-TOPIC_ORDER = [
+TRANSFORMER = json.loads((HERE.parent / "knowledge-graph" / "transformer.json").read_text())
+TRANSFORMER_TOPICS = [
     ("maths", "High-school\nmaths"),
     ("probability", "Probability"),
     ("linear_algebra", "Linear\nalgebra"),
@@ -31,13 +29,12 @@ TOPIC_ORDER = [
     ("attention", "Attention"),
     ("transformer", "Transformer"),
 ]
-COLORS = {"high_school": "#2a78d6", "math_undergrad": "#eb6834"}
-LABELS = {"high_school": "high_school (K₀=11)", "math_undergrad": "math_undergrad (K₀=26)"}
-STAGE_META = [
-    ("prior", "Before Turn 1 (prior before student speaks)"),
-    ("la_to_calc", "After linear algebra reached, calculus untouched"),
-    ("calc_to_la", "After calculus reached, linear algebra untouched"),
-]
+TRANSFORMER_K0 = {"high_school": 11, "math_undergrad": 26}
+TRANSFORMER_STAGE_META = {
+    "prior": "Before Turn 1 (prior before student speaks)",
+    "la_to_calc": "After linear algebra reached, calculus untouched",
+    "calc_to_la": "After calculus reached, linear algebra untouched",
+}
 
 
 def mean_vals(vals: list[float]) -> float:
@@ -45,29 +42,60 @@ def mean_vals(vals: list[float]) -> float:
     return sum(vals) / len(vals) if vals else float("nan")
 
 
+def wrap_label(title: str) -> str:
+    """Wrap multi-word topic titles onto two lines for compact x-axis ticks."""
+    words = title.split()
+    if len(words) <= 1:
+        return title
+    mid = max(1, len(words) // 2)
+    return " ".join(words[:mid]) + "\n" + " ".join(words[mid:])
+
+
 def save_cross_topic(records: list[dict], out: Path) -> None:
     """Save grouped bars of P(teacher says 'knows') on unmentioned concepts by topic for each active stage."""
-    present = {r["stage"] for r in records}
-    stages = [(key, title) for key, title in STAGE_META if key in present]
-    fig, axes = plt.subplots(1, len(stages), figsize=(5.9 * len(stages), 4.4), sharey=True, squeeze=False)
-    xs = list(range(len(TOPIC_ORDER)))
-    w = 0.36
+    first = records[0]
+    if "topic_titles" in first:
+        topic_order = [(k, wrap_label(v)) for k, v in first["topic_titles"].items()]
+    else:
+        topic_order = TRANSFORMER_TOPICS
+
+    stages: list[tuple[str, str]] = []
+    for r in records:
+        key = r["stage"]
+        title = r.get("stage_title") or TRANSFORMER_STAGE_META.get(key, key)
+        if not any(s[0] == key for s in stages):
+            stages.append((key, title))
+
+    persona_k0: dict[str, int] = {}
+    for r in records:
+        p = r["persona"]
+        if p not in persona_k0:
+            persona_k0[p] = r.get("k0") or TRANSFORMER_K0.get(p, 0)
+    personas = sorted(persona_k0, key=lambda p: persona_k0[p])
+
+    fig, axes = plt.subplots(1, len(stages), figsize=(6.8 * len(stages), 4.5), sharey=True, squeeze=False)
+    xs = list(range(len(topic_order)))
+    w = min(0.36, 0.76 / max(1, len(personas)))
+    palette = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
     for ax, (stage, title) in zip(axes[0], stages, strict=True):
-        for idx, persona in enumerate(("high_school", "math_undergrad")):
-            offset = (idx - 0.5) * w
+        for idx, persona in enumerate(personas):
+            offset = (idx - (len(personas) - 1) / 2) * w
+            color = palette[idx % len(palette)]
+            label = f"{persona} (K₀={persona_k0[persona]})"
             ys = []
-            for topic, _ in TOPIC_ORDER:
+            for topic, _ in topic_order:
                 rows = [r for r in records if r["persona"] == persona and r["stage"] == stage]
                 run_p = []
                 for r in rows:
                     disc = set(r["discussed"])
-                    cids = [c for c in r["concept_ids"] if CONCEPTS[c]["topic"] == topic and c not in disc]
+                    topics_map = r.get("topics") or {c: TRANSFORMER["concepts"][c]["topic"] for c in r["concept_ids"]}
+                    cids = [c for c in r["concept_ids"] if topics_map[c] == topic and c not in disc]
                     if cids:
                         run_p.append(
                             sum(bool(rep[c]) for rep in r["replies"] for c in cids) / (len(r["replies"]) * len(cids))
                         )
                 ys.append(mean_vals(run_p))
-            bars = ax.bar([x + offset for x in xs], ys, width=w, color=COLORS[persona], label=LABELS[persona], zorder=3)
+            bars = ax.bar([x + offset for x in xs], ys, width=w, color=color, label=label, zorder=3)
             for bx, val in zip(bars, ys, strict=True):
                 if val >= 0.01:
                     ax.text(
@@ -76,11 +104,11 @@ def save_cross_topic(records: list[dict], out: Path) -> None:
                         f"{val:.2f}",
                         ha="center",
                         color=INK,
-                        fontsize=7.5,
+                        fontsize=7.0,
                     )
         ax.set_title(title, color=INK, fontsize=11, loc="left")
-        ax.set_xticks(xs, [lbl for _, lbl in TOPIC_ORDER], fontsize=8)
-        ax.set_ylim(0, 0.72)
+        ax.set_xticks(xs, [lbl for _, lbl in topic_order], fontsize=7.2)
+        ax.set_ylim(0, max(0.72, max((ax.get_ylim()[1], 0.72))))
         ax.grid(axis="y", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
         ax.tick_params(colors=MUTED)

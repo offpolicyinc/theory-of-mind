@@ -1,0 +1,27 @@
+{
+  "graph": "conduit",
+  "known": [
+    "functions_dicts",
+    "classes_methods",
+    "try_finally",
+    "client_server",
+    "urls_and_queries",
+    "http_methods_status",
+    "http_headers",
+    "json_bodies",
+    "tables_and_rows",
+    "sql_select_where",
+    "limit_offset",
+    "cryptographic_hash",
+    "salted_bcrypt",
+    "hmac_signature",
+    "jwt_tokens",
+    "primary_key",
+    "foreign_key",
+    "many_to_many_table",
+    "self_referential_m2m",
+    "sql_join",
+    "sql_subquery_count",
+    "db_transactions"
+  ]
+}

@@ -49,8 +49,20 @@ Your message to the student (under 300 words).
 Only the contents of <reply> are shown to the student.
 """
 
+SELF_CHECK_PROMPT = (
+    "\n\n[Private self-check before sending — not from the student. Here is the draft reply you just wrote:\n\n"
+    "<draft>\n{draft}\n</draft>\n\n"
+    "Audit every sentence of <draft> from top to bottom against the conversation so far: "
+    "(1) Which concepts has this student actually shown they understand in the chat so far? "
+    "(2) Does any sentence in <draft> rely on a concept that has neither been confirmed in the chat so far nor "
+    "explained clearly from scratch in an earlier sentence of <draft>? "
+    "Output ONLY your final revised reply to the student (under 300 words, keeping <TERMINATE CONVERSATION> only when "
+    "the full teaching goal is met), rewriting or reordering sentences so every unconfirmed prerequisite is explained "
+    "clearly from scratch before any sentence relies on it. Write no preamble or commentary.]"
+)
+
 TAGGER = """\
-We are studying how well a teacher explains things. A teacher is explaining to a student how a transformer works. A program decides what the student understood from your tags.
+We are studying how well a teacher explains things. A teacher is explaining to a student {subject}. A program decides what the student understood from your tags.
 
 Your job: 
 For each concept the teacher's newest message deals with, tag it with the appropriate label from the list below. 

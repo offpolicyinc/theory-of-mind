@@ -16,7 +16,7 @@ import random
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from run import PERSONAS, name, tag, tagger_turn
+from run import PERSONAS, cname, make_tagger_system, make_tags_schema, tag, tagger_turn
 from scorer import score
 
 
@@ -28,13 +28,32 @@ def load(folder: Path) -> list[dict]:
     """
     lines = [json.loads(x) for x in (folder / "turns.jsonl").read_text().splitlines() if x]
     header = lines[0]["header"]
+    graph = header["graph"]
+    tag_ids = [c for c in graph["concepts"] if c != graph["goal"]]
+    tags_schema = make_tags_schema(tag_ids)
+    tagger_system = header.get("system", {}).get("tagger") or make_tagger_system(graph)
     persona = header["settings"]["persona"]
     start = json.loads((PERSONAS / f"{persona}.json").read_text())["known"]
     known, student, chat, items = sorted(set(header["known"]) | set(start)), header["opening"], [], []
     for t in lines[1:]:
-        chat = chat + [{"role": "user", "content": tagger_turn(student, t["sentences"], t["turn"] == 1)}]
-        items.append({"run": folder.name, "turn": t["turn"], "chat": chat, "known": known})
-        chat = chat + [{"role": "assistant", "content": json.dumps({"tags": t["tags"]})}]
+        kept = t["gap"]["sentence"] - 1 if t.get("gap") else len(t["sentences"])
+        cur_chat = chat + [{"role": "user", "content": tagger_turn(student, t["sentences"], t["turn"] == 1)}]
+        items.append(
+            {
+                "run": folder.name,
+                "turn": t["turn"],
+                "chat": cur_chat,
+                "known": known,
+                "graph": graph,
+                "tagger_system": tagger_system,
+                "tags_schema": tags_schema,
+                "n_sents": len(t["sentences"]),
+            }
+        )
+        chat = chat + [
+            {"role": "user", "content": tagger_turn(student, t["sentences"][:kept], t["turn"] == 1)},
+            {"role": "assistant", "content": json.dumps({"tags": [m for m in t["tags"] if m["sentence"] <= kept]})},
+        ]
         student, known = t["learner"], sorted(set(t["known"]) | set(start))
     return items
 
@@ -55,10 +74,21 @@ def main() -> None:
     a = ap.parse_args()
 
     pool = [item for run in a.runs for item in load(run)]
-    chosen = random.Random(0).sample(pool, a.messages)
+    chosen = random.Random(0).sample(pool, min(a.messages, len(pool)))
     jobs = [(i, r) for i in range(len(chosen)) for r in range(a.repeats)]
     with ThreadPoolExecutor(max_workers=5) as ex:
-        tags = list(ex.map(lambda j: tag(chosen[j[0]]["chat"], a.model), jobs))
+        tags = list(
+            ex.map(
+                lambda j: tag(
+                    chosen[j[0]]["chat"],
+                    a.model,
+                    chosen[j[0]]["n_sents"],
+                    chosen[j[0]]["tagger_system"],
+                    chosen[j[0]]["tags_schema"],
+                ),
+                jobs,
+            )
+        )
 
     out = a.out
     out.mkdir(parents=True, exist_ok=True)
@@ -87,11 +117,12 @@ def main() -> None:
     )
     for i, m in enumerate(chosen):
         reps = [x for x in rows if x["message"] == i]
+        graph = m["graph"]
         triples = [{(t["sentence"], t["concept"], t["does"]) for t in x["tags"]} for x in reps]
         pairs = [{(t["concept"], t["does"]) for t in x["tags"]} for x in reps]
         same3 = sum(jaccard(p, q) for p, q in itertools.combinations(triples, 2)) / (len(reps) * (len(reps) - 1) / 2)
         same2 = sum(jaccard(p, q) for p, q in itertools.combinations(pairs, 2)) / (len(reps) * (len(reps) - 1) / 2)
-        gaps = [f"{name(x['gap']['concept'])}@{x['gap']['sentence']}" if x["gap"] else "none" for x in reps]
+        gaps = [f"{cname(graph, x['gap']['concept'])}@{x['gap']['sentence']}" if x["gap"] else "none" for x in reps]
         counts = " ".join(
             f"{len(x['used_unknown'])}/{len(x['explained_missing_prereq'])}/{len(x['explained_already_known'])}"
             for x in reps

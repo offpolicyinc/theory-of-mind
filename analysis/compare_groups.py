@@ -18,7 +18,23 @@ import matplotlib.pyplot as plt  # noqa: E402
 from error_rates import GRID, INK, MUTED, RATES, RUN_COLORS, blocks, rate, run_counts, turn_counts  # noqa: E402
 
 MIN_CONCEPTS = 5
-K_BINS = [("11", 11, 11), ("12–22", 12, 22), ("23–32", 23, 32), ("33+", 33, 999)]
+TRANSFORMER_K_BINS = [("11", 11, 11), ("12–22", 12, 22), ("23–32", 23, 32), ("33+", 33, 999)]
+
+
+def make_k_bins(k_groups: list[tuple[str, list[list[tuple[int, list[int]]]]]]) -> list[tuple[str, int, int]]:
+    """Return K bins matching the baseline group's starting K₀ (exact transformer bins when K₀ is 11)."""
+    first_k0 = min(
+        (turns[0][0] for _, runs in k_groups for turns in runs if turns),
+        default=11,
+    )
+    if first_k0 == 11:
+        return TRANSFORMER_K_BINS
+    return [
+        (f"{first_k0}", first_k0, first_k0),
+        (f"{first_k0 + 1}–{first_k0 + 10}", first_k0 + 1, first_k0 + 10),
+        (f"{first_k0 + 11}–{first_k0 + 20}", first_k0 + 11, first_k0 + 20),
+        (f"{first_k0 + 21}+", first_k0 + 21, 999),
+    ]
 
 
 def mean_rate(pairs: list[list[int]]) -> float:
@@ -127,14 +143,15 @@ def save_bars(out: Path, groups: list[tuple[str, list[list[dict]]]], size: int) 
 
 def save_by_k(out: Path, k_groups: list[tuple[str, list[list[tuple[int, list[int]]]]]]) -> None:
     """Save per-run mean pooled error rate for each group binned by student K before the turn."""
+    k_bins = make_k_bins(k_groups)
     fig, (ax, count_ax) = plt.subplots(2, 1, figsize=(8.2, 5.4), sharex=True, gridspec_kw={"height_ratios": [3, 1]})
-    xs = list(range(len(K_BINS)))
+    xs = list(range(len(k_bins)))
     for (label, runs), color in zip(k_groups, RUN_COLORS, strict=False):
-        per_bin: list[list[list[int]]] = [[] for _ in K_BINS]
+        per_bin: list[list[list[int]]] = [[] for _ in k_bins]
         for turns in runs:
-            run_bins = [[0, 0] for _ in K_BINS]
+            run_bins = [[0, 0] for _ in k_bins]
             for k_before, pooled in turns:
-                for i, (_, lo, hi) in enumerate(K_BINS):
+                for i, (_, lo, hi) in enumerate(k_bins):
                     if lo <= k_before <= hi:
                         run_bins[i][0] += pooled[0]
                         run_bins[i][1] += pooled[1]
@@ -154,7 +171,7 @@ def save_by_k(out: Path, k_groups: list[tuple[str, list[list[tuple[int, list[int
     count_ax.set_title("runs contributing to bin", color=MUTED, fontsize=9, loc="left")
     count_ax.set_ylabel("runs", color=MUTED)
     count_ax.set_xlabel("concepts known by student before turn (K)", color=MUTED)
-    count_ax.set_xticks(xs, [b[0] for b in K_BINS])
+    count_ax.set_xticks(xs, [b[0] for b in k_bins])
     for each in (ax, count_ax):
         each.grid(color=GRID, lw=0.8)
         each.tick_params(colors=MUTED)
