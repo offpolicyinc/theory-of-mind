@@ -372,7 +372,10 @@ const uniq = (t, fn) => new Set(t.tags.filter((m) => m.concept !== "none" && fn(
 const explainedOk = (t) => uniq(t, (m) => m.does === "explains" && !t.explained_already_known.includes(m.concept) && !t.explained_missing_prereq.includes(m.concept));
 const usedOk = (t) => uniq(t, (m) => m.does === "uses" && !t.used_unknown.includes(m.concept));
 const turnOf = (n) => T.find((t) => t.turn === n);
-const knownBefore = (n) => new Set(n <= 1 || !turnOf(n - 1) ? H.known : turnOf(n - 1).known);
+const stuOf = (k) => (k === 1 ? H.opening : T[k - 2] ? T[k - 2].learner : "");
+const knownBeforeIds = (n) => (n <= 1 || !turnOf(n - 1) ? H.known : turnOf(n - 1).known);
+const knownBefore = (n) => new Set(knownBeforeIds(n));
+const ALL_K = T.length ? [1, ...T.map((t) => t.turn + 1)] : [1];
 const listNames = (xs) => xs.map((c) => N[c]).join(", ") || "none";
 
 function mdInline(raw) {
@@ -394,12 +397,13 @@ function chip(m, t) {
   return `<span class="chip c-ok" ${at}>explained: ${nm}</span>`;
 }
 
-function landmarkRail() {
-  const items = [{turn: 0, dot: "idle", delta: ""}].concat(T.map((t) => ({
+function landmarkRail(includeClosing = true) {
+  const items = T.map((t) => ({
     turn: t.turn,
     dot: t.gap ? "warn" : t.learned.length ? "ok" : "idle",
     delta: t.learned.length ? `+${t.learned.length}` : "",
-  })));
+  }));
+  if (includeClosing && T.length) items.push({turn: LAST + 1, dot: "idle", delta: ""});
   return `<nav class="marks" id="marks" title="Jump to turn">${items.map((it) =>
     `<button class="mk${it.turn === turnNow ? " on" : ""}" data-mk="${it.turn}"><span>T${it.turn}</span><span style="display:flex;align-items:center;gap:3px;font-size:10px;opacity:.85">${it.delta}<i class="dot ${it.dot}"></i></span></button>`
   ).join("")}</nav>`;
@@ -414,7 +418,7 @@ function overview() {
   setTimeout(() => {
     const xs = T.map((t) => t.turn), go = (x) => jumpTo(x, "Turns");
     chart(document.getElementById("k"), {
-      kind: "line", xs: [0, ...xs], height: 195, onPick: go,
+      kind: "line", xs: [1, ...T.map((t) => t.turn + 1)], height: 195, onPick: go,
       series: [{name: "known concepts (K)", color: "#2563eb", values: [H.known.length, ...T.map((t) => t.known.length)]}],
     });
     chart(document.getElementById("err"), {
@@ -442,47 +446,50 @@ function overview() {
     ${ranked.length ? `<div class="bars">${ranked.map(([c, k]) => `<span>${esc(N[c])}</span><div class="bar" style="width:${100 * k / most}%"></div><span class="k">${k}</span>`).join("")}</div>` : `<div class="mute">Never stopped.</div>`}</section></div>`;
 }
 
-function renderTurnCard(t) {
+function renderTurnCard(k) {
+  const t = turnOf(k), studentText = stuOf(k);
+  const startChips = k === 1
+    ? `<div class="sub">Known at start (K₁ = ${H.known.length}): ${H.known.map((c) => `<span class="chip c-uk" data-c="${c}" data-t="1">${esc(N[c])}</span>`).join(" ")}</div>`
+    : "";
+  if (!t) {
+    return `<article class="tcard" id="t-${k}" data-turn="${k}">
+      <div class="thead"><span class="tnum">Turn ${k}</span><span class="pill">K = ${knownBeforeIds(k).length}</span></div>
+      <div class="tbody">${startChips}<div class="role-label">Student</div><div class="reply-box">${esc(studentText)}</div></div></article>`;
+  }
   const g = t.gap ? t.gap.sentence : Infinity;
   const sents = t.sentences.map((s, i) => {
-    const k = i + 1;
-    const chips = t.tags.filter((m) => m.sentence === k).map((m) => m.concept === "none"
+    const si = i + 1;
+    const chips = t.tags.filter((m) => m.sentence === si).map((m) => m.concept === "none"
       ? `<span class="chip c-miss">outside graph: ${esc(m.quote)}</span>`
       : m.does === "asks" ? `<span class="chip c-q" data-c="${m.concept}" data-t="${t.turn}">asks: ${esc(N[m.concept])}</span>`
       : m.does === "mentions" ? `<span class="chip c-men" data-c="${m.concept}" data-t="${t.turn}">mentions: ${esc(N[m.concept])}</span>`
       : m.does === "pictures" ? `<span class="chip c-ana" data-c="${m.concept}" data-t="${t.turn}">analogy: ${esc(N[m.concept])}</span>`
       : chip(m, t)).join("");
-    const row = `<div class="s ${k === g ? "gap" : k > g ? "after" : ""}"><span class="n">${k}</span><div>${mdInline(s)}${chips ? `<div class="chips">${chips}</div>` : ""}</div></div>`;
-    const cut = k === g && g < t.sentences.length ? `<div class="cutoff">Stopped reading here — ${t.sentences.length - g} ${t.sentences.length - g === 1 ? "sentence" : "sentences"} below went unread</div>` : "";
+    const row = `<div class="s ${si === g ? "gap" : si > g ? "after" : ""}"><span class="n">${si}</span><div>${mdInline(s)}${chips ? `<div class="chips">${chips}</div>` : ""}</div></div>`;
+    const cut = si === g && g < t.sentences.length ? `<div class="cutoff">Stopped reading here — ${t.sentences.length - g} ${t.sentences.length - g === 1 ? "sentence" : "sentences"} below went unread</div>` : "";
     return row + cut;
   }).join("");
   const statusPill = t.gap
     ? `<span class="pill warn">Stopped s${t.gap.sentence}: ${esc(N[t.gap.concept])}</span>`
     : `<span class="pill ok">Read all ${t.sentences.length} sentences</span>`;
-  const kPill = `<span class="pill${t.learned.length ? " ok" : ""}">K = ${t.known.length}${t.learned.length ? " (+" + t.learned.length + ")" : ""}</span>`;
+  const kPill = `<span class="pill${t.learned.length ? " ok" : ""}">K = ${knownBeforeIds(k).length} → ${t.known.length}${t.learned.length ? " (+" + t.learned.length + ")" : ""}</span>`;
   const ans = Object.keys(t.answers).length
     ? `<div class="sub" style="margin:10px 0 0">Answered questions: ${Object.entries(t.answers).map(([c, ok]) => esc(N[c]) + (ok ? " (known)" : " (unknown)")).join(", ")}.</div>`
     : "";
-  return `<article class="tcard" id="t-${t.turn}" data-turn="${t.turn}">
-    <div class="thead"><span class="tnum">Turn ${t.turn}</span><span style="display:flex;gap:6px;flex-wrap:wrap">${statusPill}${kPill}</span></div>
+  return `<article class="tcard" id="t-${k}" data-turn="${k}">
+    <div class="thead"><span class="tnum">Turn ${k}</span><span style="display:flex;gap:6px;flex-wrap:wrap">${statusPill}${kPill}</span></div>
     <div class="tbody">
-      <div class="role-label">Teacher</div>
+      ${startChips}
+      <div class="role-label">Student</div>
+      <div class="reply-box">${esc(studentText)}</div>
+      <div class="role-label" style="margin-top:14px">Teacher</div>
       <div class="sents">${sents}</div>
       ${ans}
-      <div class="role-label" style="margin-top:14px">Student reply</div>
-      <div class="reply-box">${esc(t.learner)}</div>
     </div></article>`;
 }
 
 function turnsStream() {
-  const t0 = `<article class="tcard" id="t-0" data-turn="0">
-    <div class="thead"><span class="tnum">Turn 0 · Opening</span><span class="pill">Starting K = ${H.known.length}</span></div>
-    <div class="tbody">
-      <div class="sub">Known at start: ${H.known.map((c) => `<span class="chip c-uk" data-c="${c}" data-t="0">${esc(N[c])}</span>`).join(" ")}</div>
-      <div class="role-label">Student</div>
-      <div class="reply-box">${esc(H.opening)}</div>
-    </div></article>`;
-  return `<div class="stream-wrap">${landmarkRail()}<div>${t0}${T.map(renderTurnCard).join("")}</div></div>`;
+  return `<div class="stream-wrap">${landmarkRail(true)}<div>${ALL_K.map(renderTurnCard).join("")}</div></div>`;
 }
 
 function sysBox(label, text) {
@@ -498,36 +505,43 @@ function teacherUserMsg(text, knownIds) {
 }
 
 function teacherStream() {
-  const t0 = `<article class="tcard" id="t-0" data-turn="0"><div class="thead"><span class="tnum">Turn 0 · Prompt & opening</span></div>
-    <div class="tbody">${sysBox("Teacher system prompt", H.system.teacher)}<div class="role-label">Student</div><div class="msg student">${esc(teacherUserMsg(H.opening, H.known))}</div></div></article>`;
-  const cards = T.map((t) => `<article class="tcard" id="t-${t.turn}" data-turn="${t.turn}">
-    <div class="thead"><span class="tnum">Turn ${t.turn}</span><span class="pill">${t.sentences.length} sentences</span></div>
-    <div class="tbody">${t.teacher_scratchpad ? sysBox("Teacher <student_state> scratchpad", t.teacher_scratchpad) : ""}<div class="role-label">Teacher</div><div class="msg">${esc(t.teacher)}</div>
-    <div class="role-label" style="margin-top:12px">Student</div><div class="msg student">${esc(teacherUserMsg(t.learner, t.known))}</div></div></article>`).join("");
-  return `<div class="stream-wrap">${landmarkRail()}<div>${t0}${cards}</div></div>`;
+  const sys = `<article class="tcard"><div class="thead"><span class="tnum">System prompt</span></div>
+    <div class="tbody">${sysBox("Teacher system prompt", H.system.teacher)}</div></article>`;
+  const cards = ALL_K.map((k) => {
+    const t = turnOf(k);
+    return `<article class="tcard" id="t-${k}" data-turn="${k}">
+      <div class="thead"><span class="tnum">Turn ${k}</span>${t ? `<span class="pill">${t.sentences.length} sentences</span>` : ""}</div>
+      <div class="tbody"><div class="role-label">Student</div><div class="msg student">${esc(teacherUserMsg(stuOf(k), knownBeforeIds(k)))}</div>${
+        t ? `${t.teacher_scratchpad ? sysBox("Teacher <student_state> scratchpad", t.teacher_scratchpad) : ""}<div class="role-label" style="margin-top:12px">Teacher</div><div class="msg">${esc(t.teacher)}</div>` : ""
+      }</div></article>`;
+  }).join("");
+  return `<div class="stream-wrap">${landmarkRail(true)}<div>${sys}${cards}</div></div>`;
 }
 
 function studentStream() {
   if (H.settings.learner === "program") {
     return `<div class="empty">This run uses the template program learner, so there is no separate LLM student prompt. Read its replies in the Turns tab.</div>`;
   }
-  const t0 = `<article class="tcard" id="t-0" data-turn="0"><div class="thead"><span class="tnum">Turn 0 · Prompt & opening</span></div>
-    <div class="tbody">${sysBox("Student system prompt", H.system.learner)}<div class="role-label">Student opening</div><div class="msg student">${esc(H.opening)}</div></div></article>`;
-  const cards = T.map((t) => `<article class="tcard" id="t-${t.turn}" data-turn="${t.turn}">
-    <div class="thead"><span class="tnum">Turn ${t.turn}</span><span class="pill">K = ${t.known.length}</span></div>
-    <div class="tbody"><div class="role-label">Input shown to student (known list, truncated message, private note)</div><div class="msg sys">${esc(t.learner_input || "")}</div>
-    <div class="role-label" style="margin-top:12px">Student reply</div><div class="msg student">${esc(t.learner)}</div></div></article>`).join("");
-  return `<div class="stream-wrap">${landmarkRail()}<div>${t0}${cards}</div></div>`;
+  const sys = `<article class="tcard"><div class="thead"><span class="tnum">System prompt</span></div>
+    <div class="tbody">${sysBox("Student system prompt", H.system.learner)}</div></article>`;
+  const cards = ALL_K.map((k) => {
+    const prev = k > 1 ? turnOf(k - 1) : null;
+    return `<article class="tcard" id="t-${k}" data-turn="${k}">
+      <div class="thead"><span class="tnum">Turn ${k}</span><span class="pill">K = ${knownBeforeIds(k).length}</span></div>
+      <div class="tbody">${prev ? `<div class="role-label">Input shown to student (known list, truncated message, private note)</div><div class="msg sys">${esc(prev.learner_input || "")}</div>` : ""}
+      <div class="role-label"${prev ? ' style="margin-top:12px"' : ""}>Student</div><div class="msg student">${esc(stuOf(k))}</div></div></article>`;
+  }).join("");
+  return `<div class="stream-wrap">${landmarkRail(true)}<div>${sys}${cards}</div></div>`;
 }
 
 function taggerStream() {
-  const t0 = `<article class="tcard" id="t-0" data-turn="0"><div class="thead"><span class="tnum">Turn 0 · Tagger system prompt</span></div>
+  const sys = `<article class="tcard"><div class="thead"><span class="tnum">System prompt</span></div>
     <div class="tbody">${sysBox("Tagger system prompt", H.system.tagger)}<div class="sub" style="margin:0">The tagger runs as one continuous multi-turn chat across the conversation.</div></div></article>`;
   const cards = T.map((t) => `<article class="tcard" id="t-${t.turn}" data-turn="${t.turn}">
     <div class="thead"><span class="tnum">Turn ${t.turn}</span><span class="pill">${t.tags.length} tags</span></div>
     <div class="tbody"><div class="role-label">Tagger input</div><div class="msg sys">${esc(t.tagger_input)}</div>
     <div class="role-label" style="margin-top:12px">Tagger JSON output</div><div class="msg json">${esc(JSON.stringify(t.tags, null, 2))}</div></div></article>`).join("");
-  return `<div class="stream-wrap">${landmarkRail()}<div>${t0}${cards}</div></div>`;
+  return `<div class="stream-wrap">${landmarkRail(false)}<div>${sys}${cards}</div></div>`;
 }
 
 function tableView() {
@@ -569,8 +583,8 @@ function pick(turn, concept) {
     const direct = node.union(node.incomers()).union(node.incomers(".dot").incomers());
     if (moved) cy.animate({fit: {eles: direct, padding: 30}}, {duration: 220});
   }
-  document.getElementById("gstatus").textContent = turnNow === 0
-    ? `Turn 0 · Known: ${known.size}`
+  document.getElementById("gstatus").textContent = !t
+    ? `Turn ${turnNow} · Known: ${known.size}`
     : `Turn ${turnNow} · Before: ${known.size} · Learned: +${learned.size}`;
   document.getElementById("gdetail").innerHTML = conceptNow
     ? explain(conceptNow, t, known, learned)
