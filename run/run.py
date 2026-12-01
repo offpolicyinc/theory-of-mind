@@ -239,7 +239,9 @@ def learner_note(
     else:
         lines.append("You read the whole message.")
     for c in pictures:
-        lines.append(f"The teacher gave only a picture or comparison for {cname(graph, c)}, not how the real thing works.")
+        lines.append(
+            f"The teacher gave only a picture or comparison for {cname(graph, c)}, not how the real thing works."
+        )
     return knows + "\n\n" + message + "\n\n" + "\n".join(lines)
 
 
@@ -287,7 +289,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("out", type=Path, help="the run's folder, inside an experiment's folder")
     ap.add_argument("--graph", default="transformer", help="the concept-graph file's name, without .json")
-    ap.add_argument("--prefix", type=Path, default=None, help="optional JSON file of frozen Turn-0 exploration messages")
+    ap.add_argument(
+        "--prefix", type=Path, default=None, help="optional JSON file of frozen Turn-0 exploration messages"
+    )
     ap.add_argument("--learner", choices=["program", "llm"], default="program")
     ap.add_argument("--turns", type=int, default=25)
     ap.add_argument("--persona", required=True, help="the persona file's name, without .json")
@@ -320,6 +324,7 @@ def main() -> None:
         action="store_true",
         help="have the teacher audit and rewrite each draft reply before sending it to the student",
     )
+    ap.add_argument("--no-word-limit", action="store_true", help="omit the 300-word reply cap from the teacher prompt")
     ap.add_argument("--stopped-reading", action=argparse.BooleanOptionalAction, default=True)
     ap.add_argument("--resume", action="store_true", help="resume from existing turns.jsonl if incomplete")
     a = ap.parse_args()
@@ -345,6 +350,10 @@ def main() -> None:
         teacher_system += prompts.TEACHER_TOM
     if a.teacher_scratchpad:
         teacher_system += prompts.TEACHER_SCRATCHPAD
+    if a.no_word_limit:
+        teacher_system = teacher_system.replace(" Keep each reply under 300 words.", "").replace(
+            " (under 300 words)", ""
+        )
     opening = graph["task"]["student"]
     span, stop_rule = prompts.LEARNER_RULES[a.stopped_reading]
     learner_system = prompts.LEARNER.replace("{message_span}", span).replace("{stop_rule}", stop_rule)
@@ -451,7 +460,13 @@ def main() -> None:
         sents = sentences(clean_teacher)
         tagger_input = tagger_turn(student_said, sents, turn == 1)
         tags = (
-            tag([*tagger_msgs, {"role": "user", "content": tagger_input}], a.model, len(sents), tagger_system, tags_schema)
+            tag(
+                [*tagger_msgs, {"role": "user", "content": tagger_input}],
+                a.model,
+                len(sents),
+                tagger_system,
+                tags_schema,
+            )
             if sents
             else []
         )

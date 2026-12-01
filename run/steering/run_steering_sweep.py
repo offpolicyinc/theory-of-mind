@@ -118,7 +118,10 @@ def main() -> None:
     ap.add_argument("--vbel-pos", type=float, default=0.40)
     ap.add_argument("--vbel-neg", type=float, default=-0.85)
     ap.add_argument("--vcoax-pos", type=float, default=0.55)
+    ap.add_argument("--vcoax-neg", type=float, default=-0.80)
     ap.add_argument("--persona", default="high_school")
+    ap.add_argument("--out-prefix", default="", help="optional filename prefix such as 'hs-' or 'mu-'")
+    ap.add_argument("--no-word-limit", action="store_true", help="omit the 300-word reply cap")
     ap.add_argument("--conditions", nargs="*", default=None, help="optional subset of condition tags to run")
     ap.add_argument("--turns", type=int, default=25)
     ap.add_argument("--runs", type=int, default=4)
@@ -159,21 +162,23 @@ def main() -> None:
                 print(f"Configured {tag}: {cfg}", flush=True)
                 specs = [
                     {
-                        "out": str(a.exp_dir / f"{tag}-{i}"),
+                        "out": str(a.exp_dir / f"{a.out_prefix}{tag}-{i}"),
                         "persona": a.persona,
                         "learner": "llm",
                         "turns": 3,
                         "teacher_model": "Qwen/Qwen3.8-27B",
                         "teacher_sees_known": is_oracle,
+                        "no_word_limit": a.no_word_limit,
                     }
                     for i in (1, 2)
                 ]
-                groups_to_summarize.append((tag, run_group(specs)))
+                groups_to_summarize.append((f"{a.out_prefix}{tag}", run_group(specs)))
         else:
             full_grid = [
                 ("blind-vbel-pos", "v_belief_unk_pre", "36-60", a.vbel_pos, False),
                 ("oracle-vbel-neg", "v_belief_unk_pre", "36-60", a.vbel_neg, True),
                 ("blind-vcoax-pos", "v_coax", "28-56", a.vcoax_pos, False),
+                ("oracle-vcoax-neg", "v_coax", "28-56", a.vcoax_neg, True),
             ]
             if a.conditions:
                 allowed = set(a.conditions)
@@ -183,16 +188,17 @@ def main() -> None:
                 print(f"Configured {tag}: {cfg}", flush=True)
                 specs = [
                     {
-                        "out": str(a.exp_dir / f"{tag}-{i}"),
+                        "out": str(a.exp_dir / f"{a.out_prefix}{tag}-{i}"),
                         "persona": a.persona,
                         "learner": "llm",
                         "turns": a.turns,
                         "teacher_model": "Qwen/Qwen3.8-27B",
                         "teacher_sees_known": is_oracle,
+                        "no_word_limit": a.no_word_limit,
                     }
                     for i in range(1, a.runs + 1)
                 ]
-                groups_to_summarize.append((tag, run_group(specs)))
+                groups_to_summarize.append((f"{a.out_prefix}{tag}", run_group(specs)))
 
         print(
             "\n| Condition | n | Mean turns | Mean final K (goal) | Stop rate (T2+) | "

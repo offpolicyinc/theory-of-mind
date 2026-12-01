@@ -53,8 +53,8 @@ SAMPLING = {
 }
 THINK_BUDGETS = {"low": 1024, "medium": 2200, "high": 4500, "xhigh": 4500}
 TEMPLATE_EFFORT = {"low": "low", "medium": "medium", "high": "xhigh", "xhigh": "xhigh"}
-MAX_TEXT_TOKENS = 1400
-MAX_JSON_TOKENS = 1000
+MAX_TEXT_TOKENS = 2200
+MAX_JSON_TOKENS = 1200
 DEFAULT_URL = "http://localhost:8011"
 CACHE_DIR = Path.home() / ".cache" / "calls"
 PID_FILE = CACHE_DIR / "qwen-server.pid"

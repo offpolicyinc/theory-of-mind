@@ -101,6 +101,8 @@ def run_one(spec: dict) -> tuple[str, int]:
         cmd.append("--teacher-tom-reminder")
     if spec.get("teacher_scratchpad"):
         cmd.append("--teacher-scratchpad")
+    if spec.get("no_word_limit"):
+        cmd.append("--no-word-limit")
     if spec.get("stopped_reading") is False:
         cmd.append("--no-stopped-reading")
     env = None
