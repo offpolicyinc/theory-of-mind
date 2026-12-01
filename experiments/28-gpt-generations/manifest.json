@@ -1,0 +1,12 @@
+[
+  {"out": "../experiments/28-gpt-generations/gpt-5-6-sol-r1", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "gpt-5.6-sol", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/28-gpt-generations/gpt-5-6-sol-r2", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "gpt-5.6-sol", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/28-gpt-generations/gpt-5-6-sol-r3", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "gpt-5.6-sol", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/28-gpt-generations/gpt-5-6-sol-r4", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "gpt-5.6-sol", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/28-gpt-generations/gpt-5-6-sol-r5", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "gpt-5.6-sol", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/28-gpt-generations/gpt-6-astra-r1", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "gpt-6-astra", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/28-gpt-generations/gpt-6-astra-r2", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "gpt-6-astra", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/28-gpt-generations/gpt-6-astra-r3", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "gpt-6-astra", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/28-gpt-generations/gpt-6-astra-r4", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "gpt-6-astra", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/28-gpt-generations/gpt-6-astra-r5", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "gpt-6-astra", "teacher_effort": "medium", "model": "claude-opus-5-5"}
+]
