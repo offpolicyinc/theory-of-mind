@@ -1,0 +1,22 @@
+[
+  {"out": "../experiments/25-opus-generations/opus-4-6-r1", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-4-6", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-4-6-r2", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-4-6", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-4-6-r3", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-4-6", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-4-6-r4", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-4-6", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-4-6-r5", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-4-6", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-4-8-r1", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-4-8", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-4-8-r2", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-4-8", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-4-8-r3", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-4-8", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-4-8-r4", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-4-8", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-4-8-r5", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-4-8", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-5-0-r1", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-5", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-5-0-r2", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-5", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-5-0-r3", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-5", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-5-0-r4", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-5", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-5-0-r5", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-5", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-5-5-r1", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-5-5", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-5-5-r2", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-5-5", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-5-5-r3", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-5-5", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-5-5-r4", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-5-5", "teacher_effort": "medium", "model": "claude-opus-5-5"},
+  {"out": "../experiments/25-opus-generations/opus-5-5-r5", "persona": "high_school", "learner": "llm", "turns": 25, "teacher_model": "claude-opus-5-5", "teacher_effort": "medium", "model": "claude-opus-5-5"}
+]
