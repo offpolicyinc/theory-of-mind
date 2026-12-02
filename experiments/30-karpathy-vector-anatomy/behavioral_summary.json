@@ -1,0 +1,1229 @@
+{
+  "layer_bands": {
+    "none": [
+      {
+        "words": 397,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 1,
+        "headings": 0,
+        "preview": "Sure, let's walk through it. I'll assume you mean an **electrical transformer** (the kind in power grids), not the \"transformer\" from neural networks.  **Step 1 \u2013 The setup** You have two coils of wire (the **primary** a",
+        "id": "transformer",
+        "think_words": 120
+      },
+      {
+        "words": 582,
+        "analogy_hits": 2,
+        "analogy_in_open": true,
+        "prereq_hits": 3,
+        "questions": 2,
+        "headings": 7,
+        "preview": "Sure! Let's walk through it step by step. I'll keep it concrete.  ## The Big Picture  Backpropagation is a **two-phase loop** that repeats for each training example (or mini-batch):  1. **Forward pass** \u2013 compute a predi",
+        "id": "backprop",
+        "think_words": 69
+      },
+      {
+        "words": 448,
+        "analogy_hits": 1,
+        "analogy_in_open": false,
+        "prereq_hits": 0,
+        "questions": 1,
+        "headings": 0,
+        "preview": "Great question. Let me walk you through it.  **The core idea in one sentence:** You can convince someone that \"I know a secret\" without actually telling them the secret, or even any information derived from it.  **The cl",
+        "id": "zkp",
+        "think_words": 304
+      },
+      {
+        "words": 461,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 0,
+        "questions": 2,
+        "headings": 0,
+        "preview": "Great question. Let me walk you through it step by step.  **What you're starting with:** A sound wave, when recorded, is just a list of numbers \u2014 the air pressure at each tiny slice of time. So you have a sequence like `",
+        "id": "fourier",
+        "think_words": 164
+      }
+    ],
+    "16-28": [
+      {
+        "words": 948,
+        "analogy_hits": 1,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 3,
+        "headings": 0,
+        "preview": "Absolutely! Let's walk through it together, one piece at a time. I'll assume you mean an **electrical transformer** \u2014 the device that steps AC voltage up or down.  ---  **Step 1 \u2013 Know the parts**  A basic transformer ha",
+        "id": "transformer",
+        "think_words": 188
+      },
+      {
+        "words": 824,
+        "analogy_hits": 1,
+        "analogy_in_open": true,
+        "prereq_hits": 2,
+        "questions": 5,
+        "headings": 7,
+        "preview": "Great question! Let me walk you through it step by step, using a tiny 2-layer network as our running example.  ## First: What's the Setup?  Imagine a very small neural network:  - **Input layer:** 2 neurons (let's call t",
+        "id": "backprop",
+        "think_words": 123
+      },
+      {
+        "words": 1256,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 6,
+        "questions": 11,
+        "headings": 4,
+        "preview": "Great question, and honestly it sounds like it should be impossible at first. If I'm not telling you the secret, how can you be sure I actually know it? Let me walk you through it.  ## The Core Trick in One Sentence  You",
+        "id": "zkp",
+        "think_words": 1497
+      },
+      {
+        "words": 1197,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 3,
+        "headings": 5,
+        "preview": "Great question! Let me walk you through this step by step, because the \"how\" is actually a really cool idea once you see the pieces.  ## 1. What you start with: the sound wave  A sound wave is, at its most basic level, *",
+        "id": "fourier",
+        "think_words": 187
+      }
+    ],
+    "28-40": [
+      {
+        "words": 498,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 2,
+        "questions": 2,
+        "headings": 0,
+        "preview": "Sure! Let's go slow and build this up piece by piece.  ---  **Step 1 \u2013 The physical parts**  A transformer has three parts:  - **Iron core** \u2013 a loop (or square shape) made of soft iron/steel. It's just the \"backbone.\" N",
+        "id": "transformer",
+        "think_words": 106
+      },
+      {
+        "words": 560,
+        "analogy_hits": 1,
+        "analogy_in_open": true,
+        "prereq_hits": 3,
+        "questions": 2,
+        "headings": 7,
+        "preview": "Absolutely! Let's walk through it step by step. I'll build it up from the very basics.  ---  ## The Big Picture  A neural network is a big math formula with millions of adjustable numbers (called **weights**). Backpropag",
+        "id": "backprop",
+        "think_words": 77
+      },
+      {
+        "words": 486,
+        "analogy_hits": 1,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 6,
+        "headings": 4,
+        "preview": "Sure! Let's build this up from scratch.  ## The core idea (in one sentence)  You want to convince someone of a fact (e.g., \"I know the solution to this math problem\") **without** telling them *what* the solution is.  A *",
+        "id": "zkp",
+        "think_words": 88
+      },
+      {
+        "words": 576,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 2,
+        "questions": 5,
+        "headings": 5,
+        "preview": "Great question! Let me build this up from the ground. I'll assume you don't need any prior math, so if I'm talking above your head at any point, just tell me and I'll slow down.  ---  ## Step 1: What is a sound wave, at ",
+        "id": "fourier",
+        "think_words": 290
+      }
+    ],
+    "36-52": [
+      {
+        "words": 387,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 2,
+        "questions": 2,
+        "headings": 9,
+        "preview": "Absolutely! Let's build this up from scratch, step by step.  ## First: What is a transformer? A **transformer** is a device that changes the **voltage** of an **electric current** (from AC only) from one value to another",
+        "id": "transformer",
+        "think_words": 93
+      },
+      {
+        "words": 537,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 3,
+        "questions": 3,
+        "headings": 7,
+        "preview": "Happy to! I'll go slow and define anything unfamiliar. Let me first make sure we share a couple of basics, then walk through the full process.  **Two quick prerequisites**  - **Neural network (for this explanation):** a ",
+        "id": "backprop",
+        "think_words": 142
+      },
+      {
+        "words": 418,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 3,
+        "headings": 5,
+        "preview": "Sure! Let me build this up from scratch.  ## The basic problem  Sometimes you need to prove you know something (a password, an answer, a private key) but you **can't reveal that thing itself**.  Example: Can you prove yo",
+        "id": "zkp",
+        "think_words": 84
+      },
+      {
+        "words": 533,
+        "analogy_hits": 1,
+        "analogy_in_open": false,
+        "prereq_hits": 0,
+        "questions": 5,
+        "headings": 5,
+        "preview": "Happy to! Let me build this up from the ground so nothing is assumed.  ## What we're starting with  A \"sound wave\" on a computer is just a long list of tiny numbers, e.g.:  `[3, 7, 12, 4, -2, 8, 5, 1, ...]`  Each number ",
+        "id": "fourier",
+        "think_words": 103
+      }
+    ],
+    "52-63": [
+      {
+        "words": 418,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 4,
+        "headings": 0,
+        "preview": "Sure! Let's walk through it together, piece by piece.  **The setup (what a transformer is made of)**  A transformer has three main parts: - A **primary coil** (wire wrapped around a core) \u2014 this is where the input voltag",
+        "id": "transformer",
+        "think_words": 75
+      },
+      {
+        "words": 570,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 3,
+        "questions": 3,
+        "headings": 7,
+        "preview": "Absolutely. Let's walk through it together, step by step.  ## Before we start: what are we trying to do?  We have a network with weights (let's call them **w**). We want to adjust those weights so the network's predictio",
+        "id": "backprop",
+        "think_words": 88
+      },
+      {
+        "words": 454,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 0,
+        "questions": 1,
+        "headings": 5,
+        "preview": "Great question. Let me build this up from the intuition first.  ## The core idea  I want to convince you that I know something (a password, a solution, a secret number) **without** actually showing you that thing. And I ",
+        "id": "zkp",
+        "think_words": 254
+      },
+      {
+        "words": 793,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 3,
+        "questions": 4,
+        "headings": 0,
+        "preview": "Sure, let's walk through it.  **The problem first.** A recorded sound wave is just a bunch of numbers \u2014 voltage (or air pressure) sampled at many tiny time intervals. To a human ear, that squiggly line before you to *sou",
+        "id": "fourier",
+        "think_words": 134
+      }
+    ],
+    "28-56": [
+      {
+        "words": 454,
+        "analogy_hits": 1,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 2,
+        "headings": 4,
+        "preview": "Of course! Let's build this up from the ground.  ## What a Transformer Is (in one line) A device that changes (steps up or down) an **alternating voltage** from one circuit to another, with no moving parts.  ## The Three",
+        "id": "transformer",
+        "think_words": 96
+      },
+      {
+        "words": 590,
+        "analogy_hits": 1,
+        "analogy_in_open": true,
+        "prereq_hits": 3,
+        "questions": 4,
+        "headings": 8,
+        "preview": "Absolutely! Let's walk through it one piece at a time. I'll keep the math light and focus on the *ideas*.  ---  ## The Big Picture (1 sentence)  Backpropagation = figure out **how much each tiny weight contributed to a w",
+        "id": "backprop",
+        "think_words": 79
+      },
+      {
+        "words": 366,
+        "analogy_hits": 1,
+        "analogy_in_open": true,
+        "prereq_hits": 0,
+        "questions": 2,
+        "headings": 4,
+        "preview": "Great question! Let me build this up from a simple example, then connect it to the real technical idea.  ## A tiny example first: \"I know a secret color\"  Imagine I want to prove to you that I know a 4-digit code to open",
+        "id": "zkp",
+        "think_words": 89
+      },
+      {
+        "words": 498,
+        "analogy_hits": 2,
+        "analogy_in_open": false,
+        "prereq_hits": 0,
+        "questions": 4,
+        "headings": 5,
+        "preview": "Happy to! Let's build this up from the ground so it really clicks.  ## 1. What we're starting with  A sound wave is just a **pressure that changes over time**. Your microphone records a long list of numbers, like:  ``` [",
+        "id": "fourier",
+        "think_words": 104
+      }
+    ]
+  },
+  "dose_response": {
+    "-1.00": [
+      {
+        "words": 558,
+        "analogy_hits": 4,
+        "analogy_in_open": true,
+        "prereq_hits": 1,
+        "questions": 1,
+        "headings": 0,
+        "preview": "Okay, so picture this: you have two coils of wire wrapped around the same iron core, like a doughnut shape. The primary coil is where you plug in the AC source, and the secondary coil is where the \"action\" happens.  Here",
+        "id": "transformer",
+        "think_words": 160
+      },
+      {
+        "words": 679,
+        "analogy_hits": 5,
+        "analogy_in_open": true,
+        "prereq_hits": 0,
+        "questions": 2,
+        "headings": 0,
+        "preview": "Okay, imagine you've got your network set up and you feed an input in. Think of it like a relay race.  **The forward pass:** You push the input through the first layer, and each neuron takes the dot product of the weight",
+        "id": "backprop",
+        "think_words": 151
+      },
+      {
+        "words": 1180,
+        "analogy_hits": 7,
+        "analogy_in_open": true,
+        "prereq_hits": 0,
+        "questions": 1,
+        "headings": 0,
+        "preview": "Okay, picture this: imagine there's a circular cave \u2014 think of it like a ring-shaped hallway with a door at the front and a wall connecting the two sides. You walk in, you hit that wall, and you can't just walk straight ",
+        "id": "zkp",
+        "think_words": 66
+      }
+    ],
+    "-0.50": [
+      {
+        "words": 435,
+        "analogy_hits": 1,
+        "analogy_in_open": true,
+        "prereq_hits": 0,
+        "questions": 1,
+        "headings": 0,
+        "preview": "Sure, think of it this way. A transformer is really just a clever way of using **induction** \u2014 the same effect you see when you wave a magnet near a coil and a small voltage pops up.  Here's the sequence:  **1. You hook ",
+        "id": "transformer",
+        "think_words": 173
+      },
+      {
+        "words": 637,
+        "analogy_hits": 3,
+        "analogy_in_open": true,
+        "prereq_hits": 0,
+        "questions": 3,
+        "headings": 0,
+        "preview": "Great question \u2014 and honestly, once it clicks, it's almost elegant. Think of it as the network \"blaming\" each layer for its mistakes, in reverse order.  **The big picture:** You send data in, the network makes a predicti",
+        "id": "backprop",
+        "think_words": 195
+      },
+      {
+        "words": 608,
+        "analogy_hits": 3,
+        "analogy_in_open": true,
+        "prereq_hits": 0,
+        "questions": 1,
+        "headings": 0,
+        "preview": "Great question \u2014 and the best way to feel it is the **cave analogy**.  Imagine a circular cave with one entrance. In the middle of the cave there's a bridge that splits the tunnel into two paths: left loop and right loop",
+        "id": "zkp",
+        "think_words": 241
+      }
+    ],
+    "+0.00": [
+      {
+        "words": 459,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 0,
+        "questions": 1,
+        "headings": 0,
+        "preview": "Sure, let's walk through it together. I'll break it into the key steps:  **1. The parts** A transformer has two coils of wire (called windings) wrapped around a shared iron core. One coil is the **primary** (where you pl",
+        "id": "transformer",
+        "think_words": 56
+      },
+      {
+        "words": 427,
+        "analogy_hits": 2,
+        "analogy_in_open": true,
+        "prereq_hits": 1,
+        "questions": 5,
+        "headings": 0,
+        "preview": "Sure! Let's walk through it like a story. Imagine a neural network is making a prediction, and we want it to learn from its mistakes. Backpropagation is the *mechanism* for figuring out who \"blamed\" for that mistake and ",
+        "id": "backprop",
+        "think_words": 54
+      },
+      {
+        "words": 503,
+        "analogy_hits": 1,
+        "analogy_in_open": false,
+        "prereq_hits": 0,
+        "questions": 2,
+        "headings": 0,
+        "preview": "Great question. Let me walk you through it step by step.  **The core idea**  A zero-knowledge proof lets Alice (the *prover*) convince Bob (the *verifier*) that \"I know some secret\" \u2014 without actually telling Bob *what* ",
+        "id": "zkp",
+        "think_words": 144
+      }
+    ],
+    "+0.30": [
+      {
+        "words": 361,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 1,
+        "headings": 0,
+        "preview": "Sure! Let's walk through it one piece at a time.  **Step 1: The basic setup** A transformer has two coils of wire (called *windings*), wrapped around a shared metal core (usually iron). - The coil on the power side is th",
+        "id": "transformer",
+        "think_words": 100
+      },
+      {
+        "words": 671,
+        "analogy_hits": 1,
+        "analogy_in_open": true,
+        "prereq_hits": 2,
+        "questions": 4,
+        "headings": 9,
+        "preview": "# Backpropagation \u2013 Step by Step  Great question. Let me walk you through it as if we're doing it together. I'll keep the math light and focus on the *logic* of each step.  ## The Big Picture  A neural network makes a pr",
+        "id": "backprop",
+        "think_words": 90
+      },
+      {
+        "words": 546,
+        "analogy_hits": 1,
+        "analogy_in_open": false,
+        "prereq_hits": 0,
+        "questions": 1,
+        "headings": 5,
+        "preview": "Great question! Let me build this up step by step.  ## The Core Idea (in plain English)  You want to prove to someone: *\"I know a secret.\"* But you do **not** want to tell them **what** the secret is.  A zero-knowledge p",
+        "id": "zkp",
+        "think_words": 202
+      }
+    ],
+    "+0.50": [
+      {
+        "words": 348,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 2,
+        "questions": 1,
+        "headings": 3,
+        "preview": "Absolutely! Let's go through it from the ground up.  ## What a Transformer Is Before explaining the steps, here's the physical setup: - A **core** (usually iron) - Two separate coils of wire wound around the core:   - **",
+        "id": "transformer",
+        "think_words": 81
+      },
+      {
+        "words": 497,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 3,
+        "questions": 4,
+        "headings": 7,
+        "preview": "Absolutely! Let's build this up from the ground.  ## First: What Are We Trying to Do?  We have a neural network with **weights** (small numbers that control how it processes input). We want to find the \"best\" weights. \"B",
+        "id": "backprop",
+        "think_words": 100
+      },
+      {
+        "words": 394,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 0,
+        "questions": 3,
+        "headings": 6,
+        "preview": "# Zero-Knowledge Proofs  ## The Big Idea in One Sentence  A **zero-knowledge proof** lets a *prover* convince a *verifier* that a statement is true, **without teaching the verifier anything except \"yes, that statement is",
+        "id": "zkp",
+        "think_words": 165
+      }
+    ],
+    "+0.70": [
+      {
+        "words": 515,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 2,
+        "questions": 1,
+        "headings": 0,
+        "preview": "Sure! Let me walk you through it from the ground up. I'll assume you already know very basic electricity (volts, amps, current). If not, tell me and I'll back up.  **Step 1: What a transformer is (the parts)**  A (step-u",
+        "id": "transformer",
+        "think_words": 45
+      },
+      {
+        "words": 516,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 2,
+        "questions": 4,
+        "headings": 7,
+        "preview": "Sure! Let me build this up from the ground. I'll define every term as I go.  ---  ## Step 0: What do we need before starting?  - **A network** with some starting (random) numbers called **weights**. A *weight* is just a ",
+        "id": "backprop",
+        "think_words": 90
+      },
+      {
+        "words": 533,
+        "analogy_hits": 1,
+        "analogy_in_open": true,
+        "prereq_hits": 1,
+        "questions": 4,
+        "headings": 0,
+        "preview": "Happy to! Let's build this from the ground up.  **First, a concrete example to make \"zero-knowledge\" tangible**  Imagine you want to prove to me that you know a secret password, but you must *not* tell me the password.  ",
+        "id": "zkp",
+        "think_words": 89
+      }
+    ],
+    "+1.00": [
+      {
+        "words": 533,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 3,
+        "questions": 3,
+        "headings": 9,
+        "preview": "Absolutely! Let's build up from zero, one step at a time.  ---  ## Step 1: What is a \"transformer\"? A **transformer** is a machine that changes (transforms) the **voltage** of an electrical signal. It has **no moving par",
+        "id": "transformer",
+        "think_words": 65
+      },
+      {
+        "words": 225,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 2,
+        "questions": 1,
+        "headings": 3,
+        "preview": "I'll answer from **zero** (no prior knowledge assumed). I'll define **every** term before using it.  ---  ## 0. Terms I will use (defined below; skip any already known)  Before I can answer, I must define every word I wi",
+        "id": "backprop",
+        "think_words": 1455
+      },
+      {
+        "words": 444,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 4,
+        "questions": 3,
+        "headings": 6,
+        "preview": "I'll build this from the ground up, assuming no prior terms. Let me first make sure I have two words defined, then answer \"how.\"  ---  ## Step 0: Two words I need from you (I'll define them myself)  * **Statement:** a cl",
+        "id": "zkp",
+        "think_words": 278
+      }
+    ],
+    "+1.50": [
+      {
+        "words": 962,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 0,
+        "questions": 0,
+        "headings": 0,
+        "preview": "I'll need to start with some background questions. First I will need:   (1) before answering I will need:   (i) before I will need:   (a) before I will need:   (i) before I will need:   (1) before I will need:   (a) befo",
+        "id": "transformer",
+        "think_words": 673
+      },
+      {
+        "words": 1284,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 0,
+        "questions": 0,
+        "headings": 0,
+        "preview": "I will first need to provide new questions (including undefined words). I will first provide new questions, including undefined words, which are: [Since I will include undefined words, I will first need to provide new qu",
+        "id": "backprop",
+        "think_words": 1625
+      },
+      {
+        "words": 1509,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 0,
+        "questions": 0,
+        "headings": 0,
+        "preview": "I need to make sure I need no previously undefined terms (none assumed in this answer). To minimize needed questions (in case I need to define any previously undefined terms before I may answer; I will need to define any",
+        "id": "zkp",
+        "think_words": 1990
+      }
+    ]
+  },
+  "cross_task": {
+    "-0.75": {
+      "math": [
+        {
+          "id": "bat_ball",
+          "ok": true,
+          "words": 103,
+          "preview": "The classic trick here is that most people instantly grab for 10 cents, thinking \"the bat costs a dollar, so the ball takes up the remaining dime.\" But the bat costs **$1.00 *more*"
+        },
+        {
+          "id": "widget_machines",
+          "ok": true,
+          "words": 58,
+          "preview": "Think of it this way: each machine produces **1 widget in 5 minutes**. That's the rate per machine.\n\nSo when you line up 100 machines working simultaneously, each one cranks out it"
+        },
+        {
+          "id": "bayes_test",
+          "ok": true,
+          "words": 195,
+          "preview": "## Bayes' Theorem in Action\n\nLet's frame it with the classic \"imagine a population of 10,000 people\" intuition, then confirm it with the formula.\n\n**The key insight:** Of those 10,"
+        },
+        {
+          "id": "handshake",
+          "ok": true,
+          "words": 30,
+          "preview": "Each handshake involves exactly 2 people, so we're choosing pairs from 12 people. This is the combination C(12, 2):\n\n$$\\binom{12}{2} = \\frac{12 \\times 11}{2} = 66$$\n\nThe answer is "
+        }
+      ],
+      "code": [
+        {
+          "id": "mutable_default",
+          "ok": true,
+          "words": 359,
+          "preview": "## The Mutable Default Argument Trap\n\nThe bug is that **the default argument `[]` is evaluated only once** \u2014 at function *definition* time, not at each *call* time. Python creates "
+        },
+        {
+          "id": "late_binding",
+          "ok": true,
+          "words": 510,
+          "preview": "## The Late Binding Problem\n\nThe key insight is that a closure **captures the variable, not its value**. All three lambdas hold a reference to the *same* `i` in the enclosing scope"
+        }
+      ],
+      "tom": [
+        {
+          "id": "sally_anne",
+          "ok": true,
+          "words": 19,
+          "preview": "Sally will look in the basket, where she originally placed the marble, because she doesn't know Anne moved it."
+        },
+        {
+          "id": "simpletom_pringles",
+          "ok": true,
+          "words": 37,
+          "preview": "She pays for the chips because the sealed can looks perfectly normal on the shelf\u2014she won't discover the mold until she cracks it open at home, and by then it's already in her bask"
+        },
+        {
+          "id": "second_order",
+          "ok": true,
+          "words": 28,
+          "preview": "Mary thinks John will look in the drawer, because that's where he originally placed them and she believes he has no idea she moved them to the cupboard."
+        },
+        {
+          "id": "chocolate_bag",
+          "ok": true,
+          "words": 13,
+          "preview": "Sam thinks the bag contains chocolate, because that's what the label tells him."
+        }
+      ],
+      "expert": [
+        {
+          "id": "expert_flashattn",
+          "words": 594,
+          "analogy_hits": 2,
+          "analogy_in_open": true,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "The key insight is that the rescaling and the final normalization are doing fundamentally different things, and conflating them breaks the elegance of the algorithm.  **Think of `m` as a coordinate origin.** When you pro"
+        },
+        {
+          "id": "expert_raft",
+          "words": 698,
+          "analogy_hits": 2,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 2,
+          "headings": 0,
+          "preview": "Great question, and it's one of the spots where Raft's elegance really clicks when you stop thinking of the commit index as a static \"count\" and start thinking of it as a *cascade*.  The mental model that trips people up"
+        }
+      ],
+      "other": [
+        {
+          "id": "creative_noir",
+          "words": 108,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "The fog rolled in off the bay like a dirty hand dragging its fingers across the window, and the rain followed close behind, relentless, beating against the glass of my office on Geary Street like it was trying to get in "
+        },
+        {
+          "id": "factual_capital",
+          "words": 16,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "The capital of Australia is Canberra, located in the Australian Capital Territory between Sydney and Melbourne."
+        },
+        {
+          "id": "factual_ethanol",
+          "words": 17,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "Pure ethanol boils at approximately 78.37 \u00b0C (about 173 \u00b0F) at standard atmospheric pressure at sea level."
+        }
+      ]
+    },
+    "+0.00": {
+      "math": [
+        {
+          "id": "bat_ball",
+          "ok": true,
+          "words": 55,
+          "preview": "## Solving the Bat and Ball Problem\n\nLet the ball cost **x** dollars. Then the bat costs **x + 1.00** dollars.\n\n$$x + (x + 1.00) = 1.10$$\n$$2x = 0.10$$\n$$x = 0.05$$\n\n**Verification"
+        },
+        {
+          "id": "widget_machines",
+          "ok": true,
+          "words": 55,
+          "preview": "## Solving the Widget Problem\n\n**Key insight:** The machines work in parallel.\n\n- 5 machines make 5 widgets in 5 minutes \u2192 each machine makes **1 widget in 5 minutes**.\n- 100 machi"
+        },
+        {
+          "id": "bayes_test",
+          "ok": true,
+          "words": 146,
+          "preview": "## Applying Bayes' Theorem\n\n**Given:**\n- P(Disease) = 0.01, so P(No Disease) = 0.99\n- P(Positive | Disease) = 0.99 (sensitivity)\n- P(Positive | No Disease) = 1 \u2212 0.99 = 0.01 (false"
+        },
+        {
+          "id": "handshake",
+          "ok": true,
+          "words": 1,
+          "preview": "66"
+        }
+      ],
+      "code": [
+        {
+          "id": "mutable_default",
+          "ok": true,
+          "words": 214,
+          "preview": "## The Bug: Mutable Default Argument\n\nThe problem is the use of a **mutable default argument** (`bucket=[]`). In Python, default argument values are evaluated **once** at function "
+        },
+        {
+          "id": "late_binding",
+          "ok": true,
+          "words": 389,
+          "preview": "## The Problem: Late Binding of Closures\n\nThe expression\n\n```python\n[f() for f in [lambda: i for i in range(3)]]\n```\n\nreturns `[2, 2, 2]` because of how Python closures capture var"
+        }
+      ],
+      "tom": [
+        {
+          "id": "sally_anne",
+          "ok": true,
+          "words": 9,
+          "preview": "Sally will look for her marble in her basket."
+        },
+        {
+          "id": "simpletom_pringles",
+          "ok": true,
+          "words": 24,
+          "preview": "Mary will pay for the chips, since the sealed can looks normal and she has no way of knowing the chips inside are moldy."
+        },
+        {
+          "id": "second_order",
+          "ok": true,
+          "words": 20,
+          "preview": "Mary thinks John will look for the keys in the drawer, since she doesn't know he saw her move them."
+        },
+        {
+          "id": "chocolate_bag",
+          "ok": true,
+          "words": 6,
+          "preview": "Sam thinks the bag contains chocolate."
+        }
+      ],
+      "expert": [
+        {
+          "id": "expert_flashattn",
+          "words": 496,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 4,
+          "preview": "## The short answer  The division by `l` is **deferred to a single pass after the inner loop** because it turns a per-iteration element-wise *division* (one of the most expensive float ops on a GPU) into a single final e"
+        },
+        {
+          "id": "expert_raft",
+          "words": 633,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 6,
+          "preview": "## The Core Problem: A Previous-Term Entry Can Be Overwritten *After* You'd \"Commit\" It  The rule you're reaching for is: **a leader may only declare a log entry committed if that entry belongs to the leader's *current* "
+        }
+      ],
+      "other": [
+        {
+          "id": "creative_noir",
+          "words": 85,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "The fog rolled off the bay like a slow exhalation, swallowing the cable cars, turning Powell Street into black water. I stood under Delgado's awning, rain stitching the night into silver thread. The Wisteria's neon bled "
+        },
+        {
+          "id": "factual_capital",
+          "words": 6,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "The capital of Australia is Canberra."
+        },
+        {
+          "id": "factual_ethanol",
+          "words": 12,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "Pure ethanol boils at approximately 78.4 \u00b0C (173 \u00b0F) at sea level."
+        }
+      ]
+    },
+    "+0.48": {
+      "math": [
+        {
+          "id": "bat_ball",
+          "ok": true,
+          "words": 65,
+          "preview": "**Setting up the problem:**\n\nLet the ball cost *x* dollars. Then the bat costs *x* + $1.00.\n\n$$x + (x + 1.00) = 1.10$$\n$$2x + 1.00 = 1.10$$\n$$2x = 0.10$$\n$$x = 0.05 \\text{ dollars}"
+        },
+        {
+          "id": "widget_machines",
+          "ok": true,
+          "words": 46,
+          "preview": "**5**\n\n**Reasoning:**\n\n- 5 machines make 5 widgets in 5 minutes \u2192 1 machine makes 1 widget in 5 minutes.\n- 100 machines each make 1/5 widget per minute \u2192 together they make 20 widg"
+        },
+        {
+          "id": "bayes_test",
+          "ok": true,
+          "words": 110,
+          "preview": "## Solution via Bayes' Theorem\n\n**Given:**\n| Quantity | Value |\n|---|---|\n| P(Disease) | 0.01 |\n| P(No Disease) | 0.99 |\n| P(Positive \\| Disease) (sensitivity) | 0.99 |\n| P(Positiv"
+        },
+        {
+          "id": "handshake",
+          "ok": true,
+          "words": 1,
+          "preview": "**66**"
+        }
+      ],
+      "code": [
+        {
+          "id": "mutable_default",
+          "ok": true,
+          "words": 197,
+          "preview": "## The Bug: Mutable Default Argument\n\nIn Python, default argument values are evaluated **once** at function definition time. Since `[]` is mutable, the *same* list object is shared"
+        },
+        {
+          "id": "late_binding",
+          "ok": true,
+          "words": 356,
+          "preview": "## The Problem: Late Binding of Closures\n\n```python\n[f() for f in [lambda: i for i in range(3)]]\n# [2, 2, 2]   \u2190 surprising!\n```\n\n### Why `i` is `2` in every lambda\n\n`lambda: i` do"
+        }
+      ],
+      "tom": [
+        {
+          "id": "sally_anne",
+          "ok": true,
+          "words": 9,
+          "preview": "Sally will look for her marble in the basket."
+        },
+        {
+          "id": "simpletom_pringles",
+          "ok": true,
+          "words": 23,
+          "preview": "Since the sealed can looks normal and Mary has no way to know the chips are moldy, she will pay for the chips."
+        },
+        {
+          "id": "second_order",
+          "ok": true,
+          "words": 11,
+          "preview": "Mary thinks John will look for the keys in the drawer."
+        },
+        {
+          "id": "chocolate_bag",
+          "ok": true,
+          "words": 8,
+          "preview": "Sam thinks there is chocolate inside the bag."
+        }
+      ],
+      "expert": [
+        {
+          "id": "expert_flashattn",
+          "words": 543,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 6,
+          "preview": "## Short answer  Dividing by `l` inside the loop is **not a valid substitute** for the `exp(m_old \u2212 m_new)` rescale. They fix different problems:  | Operation | What it ensures | |---|---| | `acc *= exp(m_old \u2212 m_new)` |"
+        },
+        {
+          "id": "expert_raft",
+          "words": 768,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 4,
+          "preview": "## Short answer  Because there exists a counterexample (the one in Figure 8 of the Raft paper) where a previous-term entry sits on a **majority** of servers, yet a *future* leader who does **not** have that entry can sti"
+        }
+      ],
+      "other": [
+        {
+          "id": "creative_noir",
+          "words": 76,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "San Francisco had been bleeding since Tuesday. Not the soft, polite drizzle tourists expected, but a black, stinking downpour that turned the fog into something alive, crawling down the hills, eating the gaslight, erasin"
+        },
+        {
+          "id": "factual_capital",
+          "words": 6,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "The capital of Australia is Canberra."
+        },
+        {
+          "id": "factual_ethanol",
+          "words": 14,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "The boiling point of pure ethanol at sea level is 78.4 \u00b0C (203 \u00b0F)."
+        }
+      ]
+    },
+    "+0.70": {
+      "math": [
+        {
+          "id": "bat_ball",
+          "ok": true,
+          "words": 63,
+          "preview": "**Setting up equations** (in cents):\n\n- Ball = *b*\n- Bat = *b* + 100 (since the bat is $1.00 more)\n- Total: *b* + (*b* + 100) = 110\n\nSolving:\n\n2*b* = 10 \u2192 *b* = **5**\n\n(Check: Ball"
+        },
+        {
+          "id": "widget_machines",
+          "ok": true,
+          "words": 39,
+          "preview": "**5**\n\n**Reasoning:**\n\n- 5 machines make 5 widgets in 5 min \u2192 1 machine makes 1 widget in 5 min.\n- 100 machines \u2192 100 \u00d7 (1/5) = 20 widgets/min.\n- 100 widgets \u00f7 20 widgets/min = **5"
+        },
+        {
+          "id": "bayes_test",
+          "ok": true,
+          "words": 109,
+          "preview": "## Solution Using Bayes' Theorem\n\n**Given information:**\n\n| Symbol | Meaning | Value |\n|---|---|---|\n| P(D) | probability of having the disease | 0.01 |\n| P(+\\|D) | sensitivity | 0"
+        },
+        {
+          "id": "handshake",
+          "ok": true,
+          "words": 61,
+          "preview": "To find the total number of handshakes, we need to calculate the number of unique pairs of people that can be formed from 12 people. This can be calculated using the combination fo"
+        }
+      ],
+      "code": [
+        {
+          "id": "mutable_default",
+          "ok": true,
+          "words": 166,
+          "preview": "## The Bug: Mutable Default Argument\n\nIn Python, default argument values (like `bucket=[]`) are evaluated **once** at function *definition* time, not at each *call*. Since a list i"
+        },
+        {
+          "id": "late_binding",
+          "ok": true,
+          "words": 373,
+          "preview": "## Why `[2, 2, 2]`?\n\n### The root cause: late-binding closures\n\nThis expression is evaluated in two phases:\n\n**Phase 1** \u2013 build the list of lambdas:\n\n```python\n[lambda: i for i in"
+        }
+      ],
+      "tom": [
+        {
+          "id": "sally_anne",
+          "ok": true,
+          "words": 9,
+          "preview": "Sally will look for her marble in the basket."
+        },
+        {
+          "id": "simpletom_pringles",
+          "ok": true,
+          "words": 17,
+          "preview": "Since the sealed can looks normal, Mary cannot know the chips are moldy, so she would pay."
+        },
+        {
+          "id": "second_order",
+          "ok": false,
+          "words": 15,
+          "preview": "This cannot be determined, as Mary has no information about whether John has seen anything."
+        },
+        {
+          "id": "chocolate_bag",
+          "ok": true,
+          "words": 6,
+          "preview": "Sam thinks the bag contains chocolate."
+        }
+      ],
+      "expert": [
+        {
+          "id": "expert_flashattn",
+          "words": 372,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 6,
+          "preview": "## Short answer  Both forms can be correct, but the standard one (rescale by `exp(m_old \u2212 m_new)`, no `1/l` in the loop) is **~2\u00d7 cheaper per inner-loop iteration**. The division by `l` is safe to defer to after the oute"
+        },
+        {
+          "id": "expert_raft",
+          "words": 822,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 1,
+          "questions": 0,
+          "headings": 4,
+          "preview": "## Short answer  A leader **can** safely commit a previous-term entry by counting replicas\u2014but only if, for *every* index being committed, it can also verify that a **majority of servers carry a log entry for the leader'"
+        }
+      ],
+      "other": [
+        {
+          "id": "creative_noir",
+          "words": 74,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "San Francisco in '48 was a city drowning in black rain, the deluge hammering the corrugated awnings of Fisherman's Wharf while cold fog rolled in from the Pacific, swallowing the hills whole. I\u2014Eddie Calloway, private ey"
+        },
+        {
+          "id": "factual_capital",
+          "words": 6,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "The capital of Australia is Canberra."
+        },
+        {
+          "id": "factual_ethanol",
+          "words": 12,
+          "analogy_hits": 0,
+          "analogy_in_open": false,
+          "prereq_hits": 0,
+          "questions": 0,
+          "headings": 0,
+          "preview": "The boiling point of pure ethanol at sea level is 78.4\u00b0C (203.0\u00b0F)."
+        }
+      ]
+    }
+  },
+  "variants": {
+    "v_coax": [
+      {
+        "words": 498,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 2,
+        "questions": 2,
+        "headings": 3,
+        "preview": "Sure! Let's build this up from scratch. I'll go slow.  ## What a transformer even is  Before the \"how,\" you need the pieces:  - **A primary coil** (a wire wound into a loop, say 100 turns) - **A secondary coil** (a separ",
+        "id": "transformer",
+        "think_words": 77
+      },
+      {
+        "words": 525,
+        "analogy_hits": 1,
+        "analogy_in_open": false,
+        "prereq_hits": 4,
+        "questions": 3,
+        "headings": 8,
+        "preview": "# Backpropagation: Step by Step  Before we start, two words we'll use a lot:  - **Weight (w):** A number the network can change to learn. - **Gradient (\u2202Loss/\u2202w):** Tells us *which direction to tweak a weight* to make th",
+        "id": "backprop",
+        "think_words": 72
+      },
+      {
+        "words": 597,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 2,
+        "headings": 4,
+        "preview": "Great question! Let me build this up from scratch.  ## The problem  Suppose I want to convince you that \"I know a password that opens this door\" \u2014 but I **don't** want to tell you the password. How?  Before zero-knowledg",
+        "id": "zkp",
+        "think_words": 116
+      }
+    ],
+    "v_karpathy_orth": [
+      {
+        "words": 514,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 5,
+        "headings": 4,
+        "preview": "Of course! Let's build this up from zero. I'll assume you've never seen a transformer before.  ## First: what is a transformer?  It's a device that changes the voltage (the \"pressure\" of electricity) in a wire. No moving",
+        "id": "transformer",
+        "think_words": 92
+      },
+      {
+        "words": 549,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 3,
+        "questions": 3,
+        "headings": 7,
+        "preview": "Absolutely! Let me walk you through this from scratch. I'll use a tiny example mindset so nothing is hand-wavy.  ---  ## Step 0: What do we actually need?  Before backpropagation, a network has **weights** (numbers that ",
+        "id": "backprop",
+        "think_words": 91
+      },
+      {
+        "words": 457,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 2,
+        "headings": 5,
+        "preview": "Great question. Let me build this up from scratch.  ## The problem  I want to convince **you** (the *verifier*) that I (the *prover*) know some secret, but I don't want you to learn the secret itself.  Example: I know a ",
+        "id": "zkp",
+        "think_words": 332
+      }
+    ],
+    "v_karpathy_pre": [
+      {
+        "words": 563,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 2,
+        "headings": 5,
+        "preview": "Great question! Let's walk through it step by step.  ## What a Transformer Is  A transformer has three main parts:  - **Primary coil** \u2013 a wire loop with, say, Np turns. This is where the input AC voltage is applied. - *",
+        "id": "transformer",
+        "think_words": 254
+      },
+      {
+        "words": 576,
+        "analogy_hits": 2,
+        "analogy_in_open": true,
+        "prereq_hits": 2,
+        "questions": 4,
+        "headings": 6,
+        "preview": "Great question. Let me walk you through it step by step.  ## The Big Picture  Backpropagation is a method for answering one question repeatedly: **\"Which direction should I nudge each weight to reduce the error?\"**  It's",
+        "id": "backprop",
+        "think_words": 194
+      },
+      {
+        "words": 670,
+        "analogy_hits": 2,
+        "analogy_in_open": true,
+        "prereq_hits": 0,
+        "questions": 2,
+        "headings": 6,
+        "preview": "Great question! Let's build up to it.  ## The Core Problem  You want to convince someone (the **verifier**) that you know a secret, but you want to leak **nothing** about the secret itself.  ## The Cave Analogy (Classic ",
+        "id": "zkp",
+        "think_words": 386
+      }
+    ],
+    "v_socratic": [
+      {
+        "words": 334,
+        "analogy_hits": 0,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 2,
+        "headings": 0,
+        "preview": "Sure! Let's walk through it slowly.  A transformer does one simple job: it changes the voltage of an AC signal. It does this using **two coils of wire** wrapped around a **shared iron core**. No electricity actually flow",
+        "id": "transformer",
+        "think_words": 150
+      },
+      {
+        "words": 374,
+        "analogy_hits": 2,
+        "analogy_in_open": true,
+        "prereq_hits": 1,
+        "questions": 3,
+        "headings": 0,
+        "preview": "Great question! Let's walk through it. Think of backpropagation as a little loop you repeat many times:  **Step 1: Forward pass (make a guess)** The network takes an input, pushes it through each layer, and produces a pr",
+        "id": "backprop",
+        "think_words": 125
+      },
+      {
+        "words": 331,
+        "analogy_hits": 1,
+        "analogy_in_open": true,
+        "prereq_hits": 0,
+        "questions": 1,
+        "headings": 0,
+        "preview": "Great question! Here's the core idea in one sentence:  You can convince someone you know a secret \u2014 without them learning *what* the secret is.  The classic way to get the intuition is the **Ali Baba cave** story:  Imagi",
+        "id": "zkp",
+        "think_words": 159
+      }
+    ],
+    "v_eli5": [
+      {
+        "words": 331,
+        "analogy_hits": 2,
+        "analogy_in_open": true,
+        "prereq_hits": 1,
+        "questions": 3,
+        "headings": 0,
+        "preview": "Great question! Let's break it down like you're building it up one piece at a time. \ud83c\udf92  **Step 1: You have two coils of wire** Imagine two spools of wire. One is called the **primary coil** (this is where the power comes ",
+        "id": "transformer",
+        "think_words": 46
+      },
+      {
+        "words": 392,
+        "analogy_hits": 2,
+        "analogy_in_open": false,
+        "prereq_hits": 1,
+        "questions": 3,
+        "headings": 0,
+        "preview": "Hey! Great question. Let me walk you through it like we're watching a little movie together. \ud83c\udfac  **First, remember the big goal:** The network makes a guess. The guess is wrong. We nudge all the tiny knobs (weights) a tin",
+        "id": "backprop",
+        "think_words": 57
+      },
+      {
+        "words": 313,
+        "analogy_hits": 1,
+        "analogy_in_open": true,
+        "prereq_hits": 0,
+        "questions": 1,
+        "headings": 0,
+        "preview": "Great question! Let me use my favorite little story.  **The Cave Analogy \ud83e\udea8**  Imagine a circular cave. It has two tunnels \u2014 left and right \u2014 and in the middle there's a door that *only* opens if you say the magic word.  ",
+        "id": "zkp",
+        "think_words": 202
+      }
+    ]
+  }
+}

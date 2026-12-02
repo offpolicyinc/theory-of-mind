@@ -1,0 +1,2210 @@
+{
+  "n_pairs": 60,
+  "svd_l28_56_mean": {
+    "pc1_uncentered": 0.5828,
+    "top3_uncentered": 0.6901,
+    "eff_rank": 8.32,
+    "snr": 1.158
+  },
+  "svd_by_layer": [
+    {
+      "layer": -1,
+      "pc1_uncentered": 0.0,
+      "top3_uncentered": 0.0,
+      "top5_uncentered": 0.0,
+      "eff_rank": 1.0,
+      "pc1_centered": 0.0,
+      "snr": 0.0
+    },
+    {
+      "layer": 0,
+      "pc1_uncentered": 0.2833,
+      "top3_uncentered": 0.5928,
+      "top5_uncentered": 0.6858,
+      "eff_rank": 13.85,
+      "pc1_centered": 0.2745,
+      "snr": 0.505
+    },
+    {
+      "layer": 1,
+      "pc1_uncentered": 0.3578,
+      "top3_uncentered": 0.69,
+      "top5_uncentered": 0.756,
+      "eff_rank": 10.07,
+      "pc1_centered": 0.3871,
+      "snr": 0.605
+    },
+    {
+      "layer": 2,
+      "pc1_uncentered": 0.3911,
+      "top3_uncentered": 0.7084,
+      "top5_uncentered": 0.7612,
+      "eff_rank": 9.55,
+      "pc1_centered": 0.454,
+      "snr": 0.577
+    },
+    {
+      "layer": 3,
+      "pc1_uncentered": 0.501,
+      "top3_uncentered": 0.71,
+      "top5_uncentered": 0.7862,
+      "eff_rank": 8.46,
+      "pc1_centered": 0.3344,
+      "snr": 0.73
+    },
+    {
+      "layer": 4,
+      "pc1_uncentered": 0.5052,
+      "top3_uncentered": 0.6852,
+      "top5_uncentered": 0.772,
+      "eff_rank": 8.9,
+      "pc1_centered": 0.3239,
+      "snr": 0.741
+    },
+    {
+      "layer": 5,
+      "pc1_uncentered": 0.4811,
+      "top3_uncentered": 0.6858,
+      "top5_uncentered": 0.7699,
+      "eff_rank": 9.33,
+      "pc1_centered": 0.3198,
+      "snr": 0.709
+    },
+    {
+      "layer": 6,
+      "pc1_uncentered": 0.4818,
+      "top3_uncentered": 0.6725,
+      "top5_uncentered": 0.7593,
+      "eff_rank": 9.67,
+      "pc1_centered": 0.3311,
+      "snr": 0.691
+    },
+    {
+      "layer": 7,
+      "pc1_uncentered": 0.4485,
+      "top3_uncentered": 0.6348,
+      "top5_uncentered": 0.7304,
+      "eff_rank": 11.15,
+      "pc1_centered": 0.316,
+      "snr": 0.68
+    },
+    {
+      "layer": 8,
+      "pc1_uncentered": 0.4306,
+      "top3_uncentered": 0.606,
+      "top5_uncentered": 0.7074,
+      "eff_rank": 12.01,
+      "pc1_centered": 0.321,
+      "snr": 0.646
+    },
+    {
+      "layer": 9,
+      "pc1_uncentered": 0.4262,
+      "top3_uncentered": 0.5943,
+      "top5_uncentered": 0.6868,
+      "eff_rank": 12.87,
+      "pc1_centered": 0.3312,
+      "snr": 0.622
+    },
+    {
+      "layer": 10,
+      "pc1_uncentered": 0.4575,
+      "top3_uncentered": 0.6124,
+      "top5_uncentered": 0.6943,
+      "eff_rank": 12.01,
+      "pc1_centered": 0.3531,
+      "snr": 0.649
+    },
+    {
+      "layer": 11,
+      "pc1_uncentered": 0.4956,
+      "top3_uncentered": 0.6527,
+      "top5_uncentered": 0.7215,
+      "eff_rank": 10.3,
+      "pc1_centered": 0.3637,
+      "snr": 0.768
+    },
+    {
+      "layer": 12,
+      "pc1_uncentered": 0.4858,
+      "top3_uncentered": 0.6698,
+      "top5_uncentered": 0.7327,
+      "eff_rank": 10.04,
+      "pc1_centered": 0.3142,
+      "snr": 0.875
+    },
+    {
+      "layer": 13,
+      "pc1_uncentered": 0.4676,
+      "top3_uncentered": 0.6793,
+      "top5_uncentered": 0.7432,
+      "eff_rank": 10.07,
+      "pc1_centered": 0.3511,
+      "snr": 0.831
+    },
+    {
+      "layer": 14,
+      "pc1_uncentered": 0.4463,
+      "top3_uncentered": 0.6753,
+      "top5_uncentered": 0.739,
+      "eff_rank": 10.58,
+      "pc1_centered": 0.3565,
+      "snr": 0.788
+    },
+    {
+      "layer": 15,
+      "pc1_uncentered": 0.448,
+      "top3_uncentered": 0.6691,
+      "top5_uncentered": 0.7306,
+      "eff_rank": 10.82,
+      "pc1_centered": 0.3539,
+      "snr": 0.805
+    },
+    {
+      "layer": 16,
+      "pc1_uncentered": 0.4411,
+      "top3_uncentered": 0.6606,
+      "top5_uncentered": 0.7208,
+      "eff_rank": 11.25,
+      "pc1_centered": 0.3495,
+      "snr": 0.8
+    },
+    {
+      "layer": 17,
+      "pc1_uncentered": 0.4477,
+      "top3_uncentered": 0.6621,
+      "top5_uncentered": 0.7179,
+      "eff_rank": 11.23,
+      "pc1_centered": 0.3389,
+      "snr": 0.836
+    },
+    {
+      "layer": 18,
+      "pc1_uncentered": 0.4485,
+      "top3_uncentered": 0.6524,
+      "top5_uncentered": 0.7101,
+      "eff_rank": 11.52,
+      "pc1_centered": 0.3239,
+      "snr": 0.833
+    },
+    {
+      "layer": 19,
+      "pc1_uncentered": 0.4677,
+      "top3_uncentered": 0.6574,
+      "top5_uncentered": 0.7144,
+      "eff_rank": 11.1,
+      "pc1_centered": 0.3012,
+      "snr": 0.886
+    },
+    {
+      "layer": 20,
+      "pc1_uncentered": 0.4485,
+      "top3_uncentered": 0.6341,
+      "top5_uncentered": 0.6978,
+      "eff_rank": 12.08,
+      "pc1_centered": 0.267,
+      "snr": 0.865
+    },
+    {
+      "layer": 21,
+      "pc1_uncentered": 0.4454,
+      "top3_uncentered": 0.6328,
+      "top5_uncentered": 0.6992,
+      "eff_rank": 12.2,
+      "pc1_centered": 0.2494,
+      "snr": 0.862
+    },
+    {
+      "layer": 22,
+      "pc1_uncentered": 0.4446,
+      "top3_uncentered": 0.6319,
+      "top5_uncentered": 0.7001,
+      "eff_rank": 12.2,
+      "pc1_centered": 0.2498,
+      "snr": 0.859
+    },
+    {
+      "layer": 23,
+      "pc1_uncentered": 0.5461,
+      "top3_uncentered": 0.6988,
+      "top5_uncentered": 0.7502,
+      "eff_rank": 8.9,
+      "pc1_centered": 0.2361,
+      "snr": 1.081
+    },
+    {
+      "layer": 24,
+      "pc1_uncentered": 0.5446,
+      "top3_uncentered": 0.6969,
+      "top5_uncentered": 0.7488,
+      "eff_rank": 8.94,
+      "pc1_centered": 0.2464,
+      "snr": 1.068
+    },
+    {
+      "layer": 25,
+      "pc1_uncentered": 0.5327,
+      "top3_uncentered": 0.6818,
+      "top5_uncentered": 0.7361,
+      "eff_rank": 9.53,
+      "pc1_centered": 0.2385,
+      "snr": 1.034
+    },
+    {
+      "layer": 26,
+      "pc1_uncentered": 0.511,
+      "top3_uncentered": 0.6683,
+      "top5_uncentered": 0.7283,
+      "eff_rank": 10.19,
+      "pc1_centered": 0.2452,
+      "snr": 0.981
+    },
+    {
+      "layer": 27,
+      "pc1_uncentered": 0.5565,
+      "top3_uncentered": 0.697,
+      "top5_uncentered": 0.7508,
+      "eff_rank": 8.73,
+      "pc1_centered": 0.254,
+      "snr": 1.083
+    },
+    {
+      "layer": 28,
+      "pc1_uncentered": 0.5601,
+      "top3_uncentered": 0.6943,
+      "top5_uncentered": 0.7486,
+      "eff_rank": 8.71,
+      "pc1_centered": 0.2425,
+      "snr": 1.097
+    },
+    {
+      "layer": 29,
+      "pc1_uncentered": 0.5439,
+      "top3_uncentered": 0.6872,
+      "top5_uncentered": 0.7399,
+      "eff_rank": 9.13,
+      "pc1_centered": 0.26,
+      "snr": 1.054
+    },
+    {
+      "layer": 30,
+      "pc1_uncentered": 0.5367,
+      "top3_uncentered": 0.6883,
+      "top5_uncentered": 0.7429,
+      "eff_rank": 9.15,
+      "pc1_centered": 0.2767,
+      "snr": 1.031
+    },
+    {
+      "layer": 31,
+      "pc1_uncentered": 0.6099,
+      "top3_uncentered": 0.7317,
+      "top5_uncentered": 0.7775,
+      "eff_rank": 7.11,
+      "pc1_centered": 0.2416,
+      "snr": 1.252
+    },
+    {
+      "layer": 32,
+      "pc1_uncentered": 0.6162,
+      "top3_uncentered": 0.7312,
+      "top5_uncentered": 0.7744,
+      "eff_rank": 7.1,
+      "pc1_centered": 0.222,
+      "snr": 1.263
+    },
+    {
+      "layer": 33,
+      "pc1_uncentered": 0.5787,
+      "top3_uncentered": 0.6943,
+      "top5_uncentered": 0.7421,
+      "eff_rank": 8.38,
+      "pc1_centered": 0.2072,
+      "snr": 1.159
+    },
+    {
+      "layer": 34,
+      "pc1_uncentered": 0.5691,
+      "top3_uncentered": 0.686,
+      "top5_uncentered": 0.7362,
+      "eff_rank": 8.76,
+      "pc1_centered": 0.2142,
+      "snr": 1.125
+    },
+    {
+      "layer": 35,
+      "pc1_uncentered": 0.5852,
+      "top3_uncentered": 0.6857,
+      "top5_uncentered": 0.7348,
+      "eff_rank": 8.49,
+      "pc1_centered": 0.1652,
+      "snr": 1.174
+    },
+    {
+      "layer": 36,
+      "pc1_uncentered": 0.5868,
+      "top3_uncentered": 0.6896,
+      "top5_uncentered": 0.7429,
+      "eff_rank": 8.3,
+      "pc1_centered": 0.177,
+      "snr": 1.175
+    },
+    {
+      "layer": 37,
+      "pc1_uncentered": 0.5889,
+      "top3_uncentered": 0.6986,
+      "top5_uncentered": 0.7511,
+      "eff_rank": 8.08,
+      "pc1_centered": 0.1899,
+      "snr": 1.179
+    },
+    {
+      "layer": 38,
+      "pc1_uncentered": 0.5864,
+      "top3_uncentered": 0.7026,
+      "top5_uncentered": 0.7555,
+      "eff_rank": 8.02,
+      "pc1_centered": 0.2022,
+      "snr": 1.173
+    },
+    {
+      "layer": 39,
+      "pc1_uncentered": 0.5874,
+      "top3_uncentered": 0.6994,
+      "top5_uncentered": 0.7541,
+      "eff_rank": 8.05,
+      "pc1_centered": 0.1872,
+      "snr": 1.19
+    },
+    {
+      "layer": 40,
+      "pc1_uncentered": 0.5901,
+      "top3_uncentered": 0.7031,
+      "top5_uncentered": 0.7579,
+      "eff_rank": 7.92,
+      "pc1_centered": 0.1904,
+      "snr": 1.196
+    },
+    {
+      "layer": 41,
+      "pc1_uncentered": 0.5848,
+      "top3_uncentered": 0.6974,
+      "top5_uncentered": 0.7539,
+      "eff_rank": 8.08,
+      "pc1_centered": 0.1871,
+      "snr": 1.183
+    },
+    {
+      "layer": 42,
+      "pc1_uncentered": 0.5821,
+      "top3_uncentered": 0.7014,
+      "top5_uncentered": 0.7572,
+      "eff_rank": 8.03,
+      "pc1_centered": 0.1996,
+      "snr": 1.177
+    },
+    {
+      "layer": 43,
+      "pc1_uncentered": 0.5829,
+      "top3_uncentered": 0.6857,
+      "top5_uncentered": 0.7383,
+      "eff_rank": 8.39,
+      "pc1_centered": 0.1628,
+      "snr": 1.18
+    },
+    {
+      "layer": 44,
+      "pc1_uncentered": 0.5898,
+      "top3_uncentered": 0.69,
+      "top5_uncentered": 0.7437,
+      "eff_rank": 8.15,
+      "pc1_centered": 0.1566,
+      "snr": 1.194
+    },
+    {
+      "layer": 45,
+      "pc1_uncentered": 0.5863,
+      "top3_uncentered": 0.6884,
+      "top5_uncentered": 0.7447,
+      "eff_rank": 8.19,
+      "pc1_centered": 0.1551,
+      "snr": 1.186
+    },
+    {
+      "layer": 46,
+      "pc1_uncentered": 0.5887,
+      "top3_uncentered": 0.6941,
+      "top5_uncentered": 0.7521,
+      "eff_rank": 8.01,
+      "pc1_centered": 0.1563,
+      "snr": 1.194
+    },
+    {
+      "layer": 47,
+      "pc1_uncentered": 0.5512,
+      "top3_uncentered": 0.6403,
+      "top5_uncentered": 0.6977,
+      "eff_rank": 9.91,
+      "pc1_centered": 0.1154,
+      "snr": 1.088
+    },
+    {
+      "layer": 48,
+      "pc1_uncentered": 0.5575,
+      "top3_uncentered": 0.645,
+      "top5_uncentered": 0.7038,
+      "eff_rank": 9.65,
+      "pc1_centered": 0.1104,
+      "snr": 1.099
+    },
+    {
+      "layer": 49,
+      "pc1_uncentered": 0.562,
+      "top3_uncentered": 0.648,
+      "top5_uncentered": 0.7073,
+      "eff_rank": 9.49,
+      "pc1_centered": 0.107,
+      "snr": 1.098
+    },
+    {
+      "layer": 50,
+      "pc1_uncentered": 0.6015,
+      "top3_uncentered": 0.6844,
+      "top5_uncentered": 0.7418,
+      "eff_rank": 7.98,
+      "pc1_centered": 0.1236,
+      "snr": 1.179
+    },
+    {
+      "layer": 51,
+      "pc1_uncentered": 0.5744,
+      "top3_uncentered": 0.6577,
+      "top5_uncentered": 0.7121,
+      "eff_rank": 9.08,
+      "pc1_centered": 0.1164,
+      "snr": 1.112
+    },
+    {
+      "layer": 52,
+      "pc1_uncentered": 0.5838,
+      "top3_uncentered": 0.6708,
+      "top5_uncentered": 0.7224,
+      "eff_rank": 8.65,
+      "pc1_centered": 0.1177,
+      "snr": 1.131
+    },
+    {
+      "layer": 53,
+      "pc1_uncentered": 0.5875,
+      "top3_uncentered": 0.6807,
+      "top5_uncentered": 0.7339,
+      "eff_rank": 8.37,
+      "pc1_centered": 0.125,
+      "snr": 1.136
+    },
+    {
+      "layer": 54,
+      "pc1_uncentered": 0.6022,
+      "top3_uncentered": 0.7046,
+      "top5_uncentered": 0.7557,
+      "eff_rank": 7.67,
+      "pc1_centered": 0.1321,
+      "snr": 1.171
+    },
+    {
+      "layer": 55,
+      "pc1_uncentered": 0.6128,
+      "top3_uncentered": 0.7129,
+      "top5_uncentered": 0.7632,
+      "eff_rank": 7.34,
+      "pc1_centered": 0.1377,
+      "snr": 1.195
+    },
+    {
+      "layer": 56,
+      "pc1_uncentered": 0.6147,
+      "top3_uncentered": 0.7181,
+      "top5_uncentered": 0.7679,
+      "eff_rank": 7.22,
+      "pc1_centered": 0.1475,
+      "snr": 1.198
+    },
+    {
+      "layer": 57,
+      "pc1_uncentered": 0.6107,
+      "top3_uncentered": 0.716,
+      "top5_uncentered": 0.7664,
+      "eff_rank": 7.32,
+      "pc1_centered": 0.1501,
+      "snr": 1.187
+    },
+    {
+      "layer": 58,
+      "pc1_uncentered": 0.6219,
+      "top3_uncentered": 0.7303,
+      "top5_uncentered": 0.7781,
+      "eff_rank": 6.91,
+      "pc1_centered": 0.1705,
+      "snr": 1.21
+    },
+    {
+      "layer": 59,
+      "pc1_uncentered": 0.627,
+      "top3_uncentered": 0.7294,
+      "top5_uncentered": 0.776,
+      "eff_rank": 6.87,
+      "pc1_centered": 0.1668,
+      "snr": 1.222
+    },
+    {
+      "layer": 60,
+      "pc1_uncentered": 0.6228,
+      "top3_uncentered": 0.7269,
+      "top5_uncentered": 0.7731,
+      "eff_rank": 7.01,
+      "pc1_centered": 0.1704,
+      "snr": 1.21
+    },
+    {
+      "layer": 61,
+      "pc1_uncentered": 0.6235,
+      "top3_uncentered": 0.7283,
+      "top5_uncentered": 0.7742,
+      "eff_rank": 6.98,
+      "pc1_centered": 0.174,
+      "snr": 1.21
+    },
+    {
+      "layer": 62,
+      "pc1_uncentered": 0.616,
+      "top3_uncentered": 0.7234,
+      "top5_uncentered": 0.7683,
+      "eff_rank": 7.21,
+      "pc1_centered": 0.1791,
+      "snr": 1.188
+    },
+    {
+      "layer": 63,
+      "pc1_uncentered": 0.5958,
+      "top3_uncentered": 0.7047,
+      "top5_uncentered": 0.7499,
+      "eff_rank": 7.88,
+      "pc1_centered": 0.1621,
+      "snr": 1.148
+    }
+  ],
+  "domains": [
+    "biology",
+    "physics",
+    "economics",
+    "medicine",
+    "chemistry",
+    "systems",
+    "astronomy",
+    "engineering",
+    "linguistics",
+    "music"
+  ],
+  "domain_cos_matrix_l28_56": [
+    [
+      1.0,
+      0.9160000085830688,
+      0.8880000114440918,
+      0.9359999895095825,
+      0.9139999747276306,
+      0.9179999828338623,
+      0.8960000276565552,
+      0.8889999985694885,
+      0.9039999842643738,
+      0.9179999828338623
+    ],
+    [
+      0.9160000085830688,
+      1.0,
+      0.8690000176429749,
+      0.8859999775886536,
+      0.9120000004768372,
+      0.875,
+      0.9079999923706055,
+      0.8539999723434448,
+      0.8880000114440918,
+      0.9129999876022339
+    ],
+    [
+      0.8880000114440918,
+      0.8690000176429749,
+      1.0,
+      0.8519999980926514,
+      0.8679999709129333,
+      0.8809999823570251,
+      0.878000020980835,
+      0.847000002861023,
+      0.8700000047683716,
+      0.8849999904632568
+    ],
+    [
+      0.9359999895095825,
+      0.8859999775886536,
+      0.8519999980926514,
+      1.0,
+      0.8809999823570251,
+      0.9100000262260437,
+      0.8700000047683716,
+      0.8809999823570251,
+      0.8840000033378601,
+      0.8880000114440918
+    ],
+    [
+      0.9139999747276306,
+      0.9120000004768372,
+      0.8679999709129333,
+      0.8809999823570251,
+      1.0,
+      0.878000020980835,
+      0.9020000100135803,
+      0.8420000076293945,
+      0.8920000195503235,
+      0.9169999957084656
+    ],
+    [
+      0.9179999828338623,
+      0.875,
+      0.8809999823570251,
+      0.9100000262260437,
+      0.878000020980835,
+      1.0,
+      0.8799999952316284,
+      0.890999972820282,
+      0.8880000114440918,
+      0.8880000114440918
+    ],
+    [
+      0.8960000276565552,
+      0.9079999923706055,
+      0.878000020980835,
+      0.8700000047683716,
+      0.9020000100135803,
+      0.8799999952316284,
+      1.0,
+      0.8399999737739563,
+      0.8769999742507935,
+      0.9120000004768372
+    ],
+    [
+      0.8889999985694885,
+      0.8539999723434448,
+      0.847000002861023,
+      0.8809999823570251,
+      0.8420000076293945,
+      0.890999972820282,
+      0.8399999737739563,
+      1.0,
+      0.8690000176429749,
+      0.8489999771118164
+    ],
+    [
+      0.9039999842643738,
+      0.8880000114440918,
+      0.8700000047683716,
+      0.8840000033378601,
+      0.8920000195503235,
+      0.8880000114440918,
+      0.8769999742507935,
+      0.8690000176429749,
+      1.0,
+      0.9089999794960022
+    ],
+    [
+      0.9179999828338623,
+      0.9129999876022339,
+      0.8849999904632568,
+      0.8880000114440918,
+      0.9169999957084656,
+      0.8880000114440918,
+      0.9120000004768372,
+      0.8489999771118164,
+      0.9089999794960022,
+      1.0
+    ]
+  ],
+  "lodo_cosine_l28_56": {
+    "biology": 0.961,
+    "physics": 0.941,
+    "economics": 0.916,
+    "medicine": 0.936,
+    "chemistry": 0.938,
+    "systems": 0.939,
+    "astronomy": 0.933,
+    "engineering": 0.907,
+    "linguistics": 0.935,
+    "music": 0.948
+  },
+  "lodo_mean": 0.935,
+  "confound_names": [
+    "v_karpathy_post",
+    "v_karpathy_pre",
+    "v_eli5",
+    "v_short",
+    "v_stepwise",
+    "v_socratic"
+  ],
+  "confound_cos_matrix_l28_56": [
+    [
+      1.0,
+      0.13899999856948853,
+      0.028999999165534973,
+      0.02500000037252903,
+      0.03400000184774399,
+      0.004000000189989805
+    ],
+    [
+      0.13899999856948853,
+      1.0,
+      0.07500000298023224,
+      0.08500000089406967,
+      0.23800000548362732,
+      0.3330000042915344
+    ],
+    [
+      0.028999999165534973,
+      0.07500000298023224,
+      1.0,
+      0.22599999606609344,
+      0.2709999978542328,
+      0.3269999921321869
+    ],
+    [
+      0.02500000037252903,
+      0.08500000089406967,
+      0.22599999606609344,
+      1.0,
+      0.125,
+      0.17900000512599945
+    ],
+    [
+      0.03400000184774399,
+      0.23800000548362732,
+      0.2709999978542328,
+      0.125,
+      1.0,
+      0.46299999952316284
+    ],
+    [
+      0.004000000189989805,
+      0.3330000042915344,
+      0.3269999921321869,
+      0.17900000512599945,
+      0.46299999952316284,
+      1.0
+    ]
+  ],
+  "orth_retained_cosine_l28_56": 0.996,
+  "think_quartile_proj": {
+    "tom_system": [
+      -0.0945,
+      -0.1007,
+      -0.0979,
+      -0.1001
+    ],
+    "blind": [
+      -0.1227,
+      -0.1084,
+      -0.103,
+      -0.1149
+    ]
+  },
+  "reply_quartile_proj": {
+    "tom_system": [
+      -0.1028,
+      -0.1046,
+      -0.0999,
+      -0.1027
+    ],
+    "blind": [
+      -0.114,
+      -0.1057,
+      -0.1072,
+      -0.1073
+    ]
+  },
+  "top_activating_tokens": [
+    {
+      "proj": -0.0337,
+      "tok": " let",
+      "ctx": "Sure, let's walk through this",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0387,
+      "tok": " up",
+      "ctx": " this from the ground up, because a few",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0411,
+      "tok": " ref",
+      "ctx": "First, a quick refresher on what we",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.045,
+      "tok": " let",
+      "ctx": "Sure, let's walk through it",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0453,
+      "tok": " let",
+      "ctx": "Sure, let's walk through this",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0472,
+      "tok": " I",
+      "ctx": " through it together. I'll build up a",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0472,
+      "tok": " connection",
+      "ctx": " that scary \"Your connection is not private\"",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.0485,
+      "tok": " ground",
+      "ctx": " building up from the ground.  First,",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0498,
+      "tok": " let",
+      "ctx": "Sure, let's walk through it",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.052,
+      "tok": " ground",
+      "ctx": " through this from the ground up, because a",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0524,
+      "tok": " ground",
+      "ctx": " this up from the ground, because the \"",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0533,
+      "tok": " few",
+      "ctx": " up, because a few background ideas make the",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0537,
+      "tok": " ground",
+      "ctx": " through it from the ground up, because a",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0545,
+      "tok": " up",
+      "ctx": " it from the ground up.  First,",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0553,
+      "tok": " from",
+      "ctx": "'s walk through this from the ground up,",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.056,
+      "tok": " you",
+      "ctx": " of the steps, you need two flavors of",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0582,
+      "tok": " let",
+      "ctx": "Sure, let's walk through it",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0589,
+      "tok": " who",
+      "ctx": " problem: two parties who have never met,",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.0592,
+      "tok": " grounding",
+      "ctx": "First, a quick grounding on the pieces involved",
+      "cond": "tom_system"
+    },
+    {
+      "proj": -0.0593,
+      "tok": ",",
+      "ctx": " ideas as we go, because the handshake only",
+      "cond": "tom_system"
+    }
+  ],
+  "bottom_activating_tokens": [
+    {
+      "proj": -0.2416,
+      "tok": ".",
+      "ctx": "'s walk through it. Think of CRIS",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.2383,
+      "tok": ".",
+      "ctx": "'s walk through it. The whole point of",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.2273,
+      "tok": ".",
+      "ctx": "'s walk through it. Picture a lithium-ion",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.2251,
+      "tok": ".",
+      "ctx": "'s walk through it. Picture the economy as",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.2199,
+      "tok": "?",
+      "ctx": " down the axon? The axon membrane",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.2082,
+      "tok": ",",
+      "ctx": "Sure, let's walk through",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.2044,
+      "tok": "?",
+      "ctx": " just one possible efficiency? Here's the argument",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.1989,
+      "tok": ",",
+      "ctx": "Sure, let's walk through",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.1983,
+      "tok": ",",
+      "ctx": "Sure, let's walk through",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.1978,
+      "tok": ".",
+      "ctx": " walk through it together.  Start with the",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.195,
+      "tok": " Think",
+      "ctx": " walk through it. Think of CRISPR",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.1944,
+      "tok": "'s",
+      "ctx": " possible efficiency? Here's the argument by contradiction",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.1931,
+      "tok": "So",
+      "ctx": " the other.  So the whole dance,",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.1931,
+      "tok": "eral",
+      "ctx": " server includes its ephemeral public key in the",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.1925,
+      "tok": " together",
+      "ctx": " to pull it all together: a resting neuron",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.1899,
+      "tok": ",",
+      "ctx": "Sure, let's walk through",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.1876,
+      "tok": " the",
+      "ctx": " it would be in the cathode. The",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.1873,
+      "tok": " together",
+      "ctx": " to pull it all together in one breath:",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.1872,
+      "tok": " together",
+      "ctx": " to tie it all together: the Carnot",
+      "cond": "blind"
+    },
+    {
+      "proj": -0.1864,
+      "tok": ".",
+      "ctx": " walk through this together.  Start with the",
+      "cond": "blind"
+    }
+  ],
+  "logit_lens": {
+    "16": {
+      "promoted": [
+        [
+          "\u4f18",
+          0.077
+        ],
+        [
+          "\u4e58",
+          0.061
+        ],
+        [
+          "\u55e8",
+          0.059
+        ],
+        [
+          "epas",
+          0.058
+        ],
+        [
+          " Jaw",
+          0.056
+        ],
+        [
+          "\u534e\u6587",
+          0.055
+        ],
+        [
+          "agma",
+          0.054
+        ],
+        [
+          "\u6253\u91cf",
+          0.054
+        ],
+        [
+          "ritis",
+          0.053
+        ],
+        [
+          " Bates",
+          0.052
+        ],
+        [
+          "\u05d9\u05d9\u05dd",
+          0.052
+        ],
+        [
+          "\ufffd",
+          0.052
+        ],
+        [
+          "Behind",
+          0.051
+        ],
+        [
+          "\u6c49\u5316",
+          0.05
+        ],
+        [
+          "\u56fd\u5b9d",
+          0.05
+        ]
+      ],
+      "suppressed": [
+        [
+          "ooke",
+          -0.062
+        ],
+        [
+          "\u5411\u9633",
+          -0.058
+        ],
+        [
+          ">>()",
+          -0.057
+        ],
+        [
+          " Chinh",
+          -0.055
+        ],
+        [
+          "\u56e0\u4e3a\u53ea\u6709",
+          -0.055
+        ],
+        [
+          "Tp",
+          -0.055
+        ],
+        [
+          "ardy",
+          -0.054
+        ],
+        [
+          "\u52ab",
+          -0.052
+        ],
+        [
+          "\u9879\u76ee\u8d1f\u8d23\u4eba",
+          -0.052
+        ],
+        [
+          "\u0434\u043e\u0440\u0430",
+          -0.052
+        ],
+        [
+          "\u82b1\u5f00",
+          -0.052
+        ],
+        [
+          "\u8981\u6ce8\u91cd",
+          -0.051
+        ],
+        [
+          "\u7459",
+          -0.051
+        ],
+        [
+          "TG",
+          -0.051
+        ],
+        [
+          "_featured",
+          -0.05
+        ]
+      ]
+    },
+    "28": {
+      "promoted": [
+        [
+          " first",
+          0.056
+        ],
+        [
+          "\u50ac",
+          0.051
+        ],
+        [
+          "andle",
+          0.048
+        ],
+        [
+          " parallel",
+          0.047
+        ],
+        [
+          "lim",
+          0.047
+        ],
+        [
+          " property",
+          0.046
+        ],
+        [
+          "\u7b2c\u4e00\u8f6e",
+          0.046
+        ],
+        [
+          " generalized",
+          0.045
+        ],
+        [
+          "\u5927\u901a",
+          0.045
+        ],
+        [
+          "\u7684\u524d\u63d0",
+          0.045
+        ],
+        [
+          "\u73cd",
+          0.045
+        ],
+        [
+          "bol",
+          0.045
+        ],
+        [
+          "\u7b2c\u4e00\u5927",
+          0.045
+        ],
+        [
+          "\u7b2c\u4e8c\u5927",
+          0.044
+        ],
+        [
+          "enh",
+          0.044
+        ]
+      ],
+      "suppressed": [
+        [
+          "\u86ca",
+          -0.068
+        ],
+        [
+          "wjgl",
+          -0.063
+        ],
+        [
+          "imers",
+          -0.061
+        ],
+        [
+          "\u5f8b\u5e08\u89e3\u7b54",
+          -0.061
+        ],
+        [
+          "\u56de\u62a5\u7387",
+          -0.06
+        ],
+        [
+          "\u0670",
+          -0.06
+        ],
+        [
+          "\u9762\u8bd5\u65f6\u95f4",
+          -0.059
+        ],
+        [
+          " penu",
+          -0.059
+        ],
+        [
+          "\u7280",
+          -0.059
+        ],
+        [
+          "FromArray",
+          -0.059
+        ],
+        [
+          "sett",
+          -0.059
+        ],
+        [
+          "URT",
+          -0.058
+        ],
+        [
+          "inat",
+          -0.058
+        ],
+        [
+          "ppet",
+          -0.058
+        ],
+        [
+          "\u7f16\u8005",
+          -0.057
+        ]
+      ]
+    },
+    "36": {
+      "promoted": [
+        [
+          "\u0e1a\u0e23\u0e34",
+          0.057
+        ],
+        [
+          " (!!",
+          0.056
+        ],
+        [
+          "\u964c\u751f\u7684",
+          0.053
+        ],
+        [
+          " rud",
+          0.052
+        ],
+        [
+          "abel",
+          0.051
+        ],
+        [
+          "\u90e8\u843d",
+          0.051
+        ],
+        [
+          "\u5a46",
+          0.049
+        ],
+        [
+          "warf",
+          0.049
+        ],
+        [
+          " tribut",
+          0.049
+        ],
+        [
+          "\u4ea4\u5f85",
+          0.048
+        ],
+        [
+          "\u866b",
+          0.048
+        ],
+        [
+          "\u964c\u751f",
+          0.048
+        ],
+        [
+          "abled",
+          0.048
+        ],
+        [
+          "erro",
+          0.048
+        ],
+        [
+          "interop",
+          0.048
+        ]
+      ],
+      "suppressed": [
+        [
+          "eia",
+          -0.074
+        ],
+        [
+          "oseb",
+          -0.065
+        ],
+        [
+          "\u5e02\u573a\u7ade\u4e89",
+          -0.059
+        ],
+        [
+          "\u91d8",
+          -0.058
+        ],
+        [
+          "\u4e0e\u81ea\u7136",
+          -0.058
+        ],
+        [
+          "umper",
+          -0.058
+        ],
+        [
+          "\u8d3c",
+          -0.058
+        ],
+        [
+          " Antw",
+          -0.055
+        ],
+        [
+          "bonne",
+          -0.055
+        ],
+        [
+          "zy",
+          -0.055
+        ],
+        [
+          "\u7eb5\u5411",
+          -0.055
+        ],
+        [
+          " boh",
+          -0.054
+        ],
+        [
+          "\u58f0",
+          -0.054
+        ],
+        [
+          "alina",
+          -0.054
+        ],
+        [
+          "-IN",
+          -0.054
+        ]
+      ]
+    },
+    "44": {
+      "promoted": [
+        [
+          "otron",
+          0.061
+        ],
+        [
+          "\u53f8\u7a7a",
+          0.06
+        ],
+        [
+          "\u524d\u63d0",
+          0.058
+        ],
+        [
+          " unspecified",
+          0.056
+        ],
+        [
+          "\u53ef\u80fd\u9700\u8981",
+          0.056
+        ],
+        [
+          "asted",
+          0.056
+        ],
+        [
+          "\u4e0d\u786e\u5b9a",
+          0.055
+        ],
+        [
+          "Freq",
+          0.055
+        ],
+        [
+          "\u7684\u524d\u63d0",
+          0.055
+        ],
+        [
+          "\u6211\u4e0d\u77e5\u9053",
+          0.054
+        ],
+        [
+          "\u8fd8\u4e0d\u77e5\u9053",
+          0.053
+        ],
+        [
+          " unfamiliar",
+          0.053
+        ],
+        [
+          "\u0e1a\u0e23\u0e34",
+          0.053
+        ],
+        [
+          "\u8fd8\u9700",
+          0.052
+        ],
+        [
+          "\u6059",
+          0.052
+        ]
+      ],
+      "suppressed": [
+        [
+          "legant",
+          -0.062
+        ],
+        [
+          "Think",
+          -0.059
+        ],
+        [
+          "\u092e\u0941\u0916",
+          -0.059
+        ],
+        [
+          "\u6cd5\u7f51",
+          -0.059
+        ],
+        [
+          "ATCH",
+          -0.059
+        ],
+        [
+          " gezi",
+          -0.058
+        ],
+        [
+          " \u0421\u043c\u043e\u0442\u0440\u0438\u0442\u0435",
+          -0.058
+        ],
+        [
+          "&p",
+          -0.057
+        ],
+        [
+          "\u653e\u8fdb\u53bb",
+          -0.057
+        ],
+        [
+          "\u6210\u8003",
+          -0.057
+        ],
+        [
+          " elegance",
+          -0.056
+        ],
+        [
+          "jspb",
+          -0.055
+        ],
+        [
+          " Think",
+          -0.055
+        ],
+        [
+          "ndrome",
+          -0.055
+        ],
+        [
+          "\u52a0\u5165\u4e66\u7b7e",
+          -0.054
+        ]
+      ]
+    },
+    "48": {
+      "promoted": [
+        [
+          "\u9700\u8981\u5148",
+          0.113
+        ],
+        [
+          "\u9996\u5148\u9700\u8981",
+          0.093
+        ],
+        [
+          "\u5fc5\u987b\u5148",
+          0.092
+        ],
+        [
+          "\u8981\u5148",
+          0.086
+        ],
+        [
+          "\u9996\u5148\u8981",
+          0.082
+        ],
+        [
+          "\u5148",
+          0.081
+        ],
+        [
+          "\u5fc5\u5148",
+          0.081
+        ],
+        [
+          "\u5148\u306b",
+          0.078
+        ],
+        [
+          "\u524d\u63d0",
+          0.077
+        ],
+        [
+          "\u524d\u63d0\u662f",
+          0.074
+        ],
+        [
+          "\u5148\u4ece",
+          0.071
+        ],
+        [
+          "\u7684\u524d\u63d0",
+          0.071
+        ],
+        [
+          " pr\u00e9alable",
+          0.07
+        ],
+        [
+          "\u5e94\u5148",
+          0.07
+        ],
+        [
+          "\u5148\u884c",
+          0.069
+        ]
+      ],
+      "suppressed": [
+        [
+          "atha",
+          -0.061
+        ],
+        [
+          "ATCH",
+          -0.061
+        ],
+        [
+          "Think",
+          -0.06
+        ],
+        [
+          "\u5173\u6ce8\u8005",
+          -0.059
+        ],
+        [
+          "wise",
+          -0.058
+        ],
+        [
+          "vine",
+          -0.057
+        ],
+        [
+          "arked",
+          -0.057
+        ],
+        [
+          "noxious",
+          -0.056
+        ],
+        [
+          "\u6c14\u8c61\u53f0",
+          -0.056
+        ],
+        [
+          "insip",
+          -0.055
+        ],
+        [
+          ".crt",
+          -0.055
+        ],
+        [
+          "\u8d1f\u8d23\u4eba\u8868\u793a",
+          -0.055
+        ],
+        [
+          "\u60f3\u8c61",
+          -0.055
+        ],
+        [
+          "think",
+          -0.054
+        ],
+        [
+          "-Sah",
+          -0.054
+        ]
+      ]
+    },
+    "52": {
+      "promoted": [
+        [
+          " before",
+          0.098
+        ],
+        [
+          " Before",
+          0.085
+        ],
+        [
+          "Before",
+          0.082
+        ],
+        [
+          "\u4e3a\u4e86",
+          0.079
+        ],
+        [
+          "before",
+          0.078
+        ],
+        [
+          "\u9700\u8981\u5148",
+          0.077
+        ],
+        [
+          "\u9996\u5148\u9700\u8981",
+          0.075
+        ],
+        [
+          "\u4f7f\u7528\u524d",
+          0.074
+        ],
+        [
+          " since",
+          0.072
+        ],
+        [
+          " avant",
+          0.072
+        ],
+        [
+          "\u4e3a\u4e86\u8ba9",
+          0.071
+        ],
+        [
+          ".before",
+          0.07
+        ],
+        [
+          " \u0642\u0628\u0644",
+          0.07
+        ],
+        [
+          "\u5728\u6b64\u4e4b\u524d",
+          0.069
+        ],
+        [
+          " sebelum",
+          0.068
+        ]
+      ],
+      "suppressed": [
+        [
+          "\u60f3\u8c61",
+          -0.101
+        ],
+        [
+          " imagine",
+          -0.083
+        ],
+        [
+          " Picture",
+          -0.082
+        ],
+        [
+          " Imagine",
+          -0.082
+        ],
+        [
+          "Imagine",
+          -0.078
+        ],
+        [
+          "Think",
+          -0.076
+        ],
+        [
+          "\u8bb0\u4f4f",
+          -0.073
+        ],
+        [
+          " Imag",
+          -0.072
+        ],
+        [
+          "imag",
+          -0.072
+        ],
+        [
+          "vine",
+          -0.071
+        ],
+        [
+          "\u30a4\u30e1\u30fc\u30b8",
+          -0.07
+        ],
+        [
+          " \u062a\u0635\u0648\u0631",
+          -0.069
+        ],
+        [
+          " imaginar",
+          -0.068
+        ],
+        [
+          " remember",
+          -0.068
+        ],
+        [
+          " Think",
+          -0.066
+        ]
+      ]
+    },
+    "56": {
+      "promoted": [
+        [
+          " before",
+          0.105
+        ],
+        [
+          " Before",
+          0.101
+        ],
+        [
+          "before",
+          0.1
+        ],
+        [
+          " antes",
+          0.097
+        ],
+        [
+          "Before",
+          0.095
+        ],
+        [
+          " \u0642\u0628\u0644",
+          0.091
+        ],
+        [
+          "\u5728\u6b64\u4e4b\u524d",
+          0.089
+        ],
+        [
+          " Antes",
+          0.087
+        ],
+        [
+          " sebelum",
+          0.083
+        ],
+        [
+          "\u4f7f\u7528\u524d",
+          0.082
+        ],
+        [
+          "-before",
+          0.082
+        ],
+        [
+          ".before",
+          0.082
+        ],
+        [
+          " avant",
+          0.081
+        ],
+        [
+          " BEFORE",
+          0.08
+        ],
+        [
+          "_before",
+          0.08
+        ]
+      ],
+      "suppressed": [
+        [
+          "\u60f3\u8c61",
+          -0.167
+        ],
+        [
+          " imagine",
+          -0.144
+        ],
+        [
+          " Imagine",
+          -0.133
+        ],
+        [
+          "\u60f3\u50cf",
+          -0.128
+        ],
+        [
+          "Think",
+          -0.126
+        ],
+        [
+          "Imagine",
+          -0.123
+        ],
+        [
+          " Think",
+          -0.123
+        ],
+        [
+          " think",
+          -0.119
+        ],
+        [
+          " imag",
+          -0.119
+        ],
+        [
+          " Picture",
+          -0.114
+        ],
+        [
+          "Picture",
+          -0.113
+        ],
+        [
+          "\u8bbe\u60f3",
+          -0.111
+        ],
+        [
+          "think",
+          -0.11
+        ],
+        [
+          "imag",
+          -0.109
+        ],
+        [
+          " picture",
+          -0.108
+        ]
+      ]
+    },
+    "60": {
+      "promoted": [
+        [
+          " before",
+          0.099
+        ],
+        [
+          " Before",
+          0.095
+        ],
+        [
+          "before",
+          0.09
+        ],
+        [
+          "-before",
+          0.088
+        ],
+        [
+          " \u0642\u0628\u0644",
+          0.085
+        ],
+        [
+          " antes",
+          0.085
+        ],
+        [
+          "\u5728\u6b64\u4e4b\u524d",
+          0.084
+        ],
+        [
+          "Before",
+          0.083
+        ],
+        [
+          ".before",
+          0.083
+        ],
+        [
+          " BEFORE",
+          0.082
+        ],
+        [
+          " let",
+          0.081
+        ],
+        [
+          "\u4f7f\u7528\u524d",
+          0.08
+        ],
+        [
+          " Antes",
+          0.079
+        ],
+        [
+          "\u8ba9\u6211\u4eec",
+          0.077
+        ],
+        [
+          "_before",
+          0.077
+        ]
+      ],
+      "suppressed": [
+        [
+          "Picture",
+          -0.134
+        ],
+        [
+          "\u60f3\u8c61",
+          -0.13
+        ],
+        [
+          " picture",
+          -0.129
+        ],
+        [
+          " Picture",
+          -0.129
+        ],
+        [
+          " imagine",
+          -0.126
+        ],
+        [
+          "Think",
+          -0.12
+        ],
+        [
+          " think",
+          -0.116
+        ],
+        [
+          " Imagine",
+          -0.115
+        ],
+        [
+          "Imagine",
+          -0.112
+        ],
+        [
+          " Think",
+          -0.112
+        ],
+        [
+          "picture",
+          -0.106
+        ],
+        [
+          "think",
+          -0.104
+        ],
+        [
+          "-picture",
+          -0.102
+        ],
+        [
+          "\u30a4\u30e1\u30fc\u30b8",
+          -0.097
+        ],
+        [
+          " imag",
+          -0.092
+        ]
+      ]
+    },
+    "63": {
+      "promoted": [
+        [
+          " Before",
+          0.142
+        ],
+        [
+          "before",
+          0.131
+        ],
+        [
+          " before",
+          0.129
+        ],
+        [
+          "-before",
+          0.129
+        ],
+        [
+          "_before",
+          0.123
+        ],
+        [
+          "Before",
+          0.123
+        ],
+        [
+          " antes",
+          0.118
+        ],
+        [
+          ".before",
+          0.115
+        ],
+        [
+          "\u5728\u6b64\u4e4b\u524d",
+          0.113
+        ],
+        [
+          " \u0642\u0628\u0644",
+          0.113
+        ],
+        [
+          " To",
+          0.112
+        ],
+        [
+          " BEFORE",
+          0.111
+        ],
+        [
+          "\u4f7f\u7528\u524d",
+          0.108
+        ],
+        [
+          "\tbefore",
+          0.107
+        ],
+        [
+          "_to",
+          0.107
+        ]
+      ],
+      "suppressed": [
+        [
+          "Picture",
+          -0.158
+        ],
+        [
+          " Picture",
+          -0.15
+        ],
+        [
+          " picture",
+          -0.142
+        ],
+        [
+          "Think",
+          -0.138
+        ],
+        [
+          "Imagine",
+          -0.136
+        ],
+        [
+          " Think",
+          -0.126
+        ],
+        [
+          " Imagine",
+          -0.123
+        ],
+        [
+          "picture",
+          -0.12
+        ],
+        [
+          "\u60f3\u8c61",
+          -0.12
+        ],
+        [
+          " imagine",
+          -0.117
+        ],
+        [
+          " think",
+          -0.115
+        ],
+        [
+          "_picture",
+          -0.109
+        ],
+        [
+          "think",
+          -0.109
+        ],
+        [
+          "-picture",
+          -0.106
+        ],
+        [
+          "im",
+          -0.106
+        ]
+      ]
+    }
+  }
+}
