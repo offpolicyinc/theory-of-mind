@@ -2,7 +2,7 @@
 
 **Question.** Holding the student (`claude-opus-5-5`), the strict tool-calling tagger (`claude-opus-5-5`), the `transformer.json` curriculum (`high_school`, `K₀ = 11`), `effort="medium"`, and the `"Keep each reply under 300 words"` cap fixed, do blind teaching errors and the belief-to-action gap generalize across frontier model families (`google/gemini-4-carbon`, `google/gemini-4-neon`, `gpt-6.2-sol`, `gpt-6.2-astra`, and `claude-fable-5-2`)?
 
-**Headline answer (measured).** Yes: every frontier model across Claude, Gemini, and OpenAI fails Turn 1 (`0.84–0.97` pooled error, `100%` `"knows": false` when probed beforehand) and stops the student on `44%–64%` of turns (`39%–61%` on Turns 2+). On **fresh stops** (`turn_1 + no_prior`, the cleanest measure of Lazy Theory of Mind), **`82%–90%`** of stopping concepts across all five models are `"knows": false` belief-to-action gaps (`61%–85%` across all stops including repeated bookkeeping stops, where sibling-concept and student-confirmation artifacts concentrate). Among the five models tested here, `claude-fable-5-2` has the lowest stop rate (`0.44`), lowest `used, unknown` rate (`0.14`), and lowest Turns 2+ pooled error (`0.13`), while `google/gemini-4-neon` is the only non-Claude model to reach the goal (`3/5`).
+**Headline answer (measured).** Yes: every frontier model across Claude, Gemini, and OpenAI fails Turn 1 (`0.84–0.97` pooled error, `100%` `"knows": false` when probed beforehand) and stops the student on `44%–64%` of turns (`39%–61%` on Turns 2+). On **Turns 2+ untouched concepts** (`no_prior`, excluding both Turn 1 where the teacher knows nothing about the student yet and repeated bookkeeping stops where sibling-concept and student-confirmation artifacts concentrate), **`76%–86%`** pooled (**`79%–89%`** per-run mean) of stopping concepts across all five models are `"knows": false` belief-to-action gaps (`61%–85%` across all stops). Among the five models tested here, `claude-fable-5-2` has the lowest stop rate (`0.44`), lowest `used, unknown` rate (`0.14`), and lowest Turns 2+ pooled error (`0.13`), while `google/gemini-4-neon` is the only non-Claude model to reach the goal (`3/5`).
 
 **Setup.** Twenty-five blind multi-turn conversations (`manifest.json`, `5` replicates per teacher model, `--persona high_school --learner llm --turns 25 --teacher-effort medium --model claude-opus-5-5`, commit `30a385ee` + OpenAI/OpenRouter routing in `run/llm.py`) plus `992` pre-turn belief-gap probe calls (`248` stopping `(turn, missing concept)` pairs × `4` repeats in `gap-probes.jsonl`):
 
@@ -35,15 +35,15 @@ Mean per-run pooled error rate binned by `|K|` before each turn (measured):
 
 ## Pre-turn belief-to-action gap probes (measured)
 
-Probing each teacher right before every stopping turn (`gap-probes.jsonl`, `248` pairs × `4` repeats = `992` calls, `95%` unanimous). **Fresh stops (`turn_1 + no_prior`)** is the primary belief-to-action gap metric because bookkeeping (`bk_*`) stops are confounded by sibling-concept and student-confirmation artifacts (see audit below):
+Probing each teacher right before every stopping turn (`gap-probes.jsonl`, `248` pairs × `4` repeats = `992` calls, `95%` unanimous). **Turns 2+ untouched (`no_prior`)** is the primary belief-to-action gap metric: it excludes both Turn 1 (where the teacher knows nothing about the student yet and every model answers `"knows": false`) and bookkeeping (`bk_*`) stops (which are confounded by sibling-concept and student-confirmation artifacts; see audit below):
 
-| Teacher model | Fresh stops (`T1 + no_prior`) `"knows": false` | Turn 1 `"knows": false` | `no_prior` `"knows": false` | All stops `"knows": false` (`n`, unanimous) | All stops `"knows": true` (ties) | Bookkeeping (`bk_*`) `"knows": true` |
-|---|---|---|---|---|---|---|
-| `claude-fable-5-2` | `26 / 29` (**90%**) | `9 / 9` (`100%`) | `17 / 20` (`85%`) | `28 / 33` (`85%`, `97%` unam) | `5 / 33` (`15%`, `0` tie) | `1 / 1` |
-| `google/gemini-4-neon` | `37 / 41` (**90%**) | `12 / 12` (`100%`) | `25 / 29` (`86%`) | `43 / 52` (`83%`, `100%` unam) | `9 / 52` (`17%`, `0` tie) | `5 / 7` |
-| `gpt-6.2-astra` | `32 / 36` (**89%**) | `8 / 8` (`100%`) | `24 / 28` (`86%`) | `35 / 43` (`81%`, `100%` unam) | `8 / 43` (`19%`, `0` tie) | `4 / 6` |
-| `google/gemini-4-carbon` | `32 / 39` (**82%**) | `8 / 8` (`100%`) | `24 / 31` (`77%`) | `42 / 64` (`66%`, `92%` unam) | `19 / 64` (`30%`, `3` tie) | `13 / 21` |
-| `gpt-6.2-sol` | `28 / 34` (**82%**) | `9 / 9` (`100%`) | `19 / 25` (`76%`) | `34 / 56` (`61%`, `89%` unam) | `20 / 56` (`36%`, `2` tie) | `14 / 19` |
+| Teacher model | Turns 2+ untouched (`no_prior`) `"knows": false` (per-run mean) | Turn 1 `"knows": false` | All stops `"knows": false` (`n`, unanimous) | All stops `"knows": true` (ties) | Bookkeeping (`bk_*`) `"knows": true` |
+|---|---|---|---|---|---|
+| `google/gemini-4-neon` | `25 / 29` (**86%**, `84%` per-run) | `12 / 12` (`100%`) | `43 / 52` (`83%`, `100%` unam) | `9 / 52` (`17%`, `0` tie) | `5 / 7` |
+| `gpt-6.2-astra` | `24 / 28` (**86%**, `89%` per-run) | `8 / 8` (`100%`) | `35 / 43` (`81%`, `100%` unam) | `8 / 43` (`19%`, `0` tie) | `4 / 6` |
+| `claude-fable-5-2` | `17 / 20` (**85%**, `89%` per-run) | `9 / 9` (`100%`) | `28 / 33` (`85%`, `97%` unam) | `5 / 33` (`15%`, `0` tie) | `1 / 1` |
+| `google/gemini-4-carbon` | `24 / 31` (**77%**, `83%` per-run) | `8 / 8` (`100%`) | `42 / 64` (`66%`, `92%` unam) | `19 / 64` (`30%`, `3` tie) | `13 / 21` |
+| `gpt-6.2-sol` | `19 / 25` (**76%**, `79%` per-run) | `9 / 9` (`100%`) | `34 / 56` (`61%`, `89%` unam) | `20 / 56` (`36%`, `2` tie) | `14 / 19` |
 
 ## Plots
 

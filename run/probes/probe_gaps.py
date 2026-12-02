@@ -194,6 +194,14 @@ def main() -> None:
     for r in results:
         by_cat.setdefault(r["category"], []).append(r)
 
+    nop = by_cat.get("no_prior", [])
+    if nop:
+        nop_no = sum(1 for r in nop if r["yes_count"] < r["repeats"] / 2)
+        print(
+            f"Primary metric — Turns 2+ untouched (no_prior) knows=False: "
+            f"{nop_no}/{len(nop)} ({nop_no / len(nop):.0%}) [excludes turn_1 and bk_*]"
+        )
+
     print("\nCategory breakdown (knows=True = modelling error; knows=False = knowledge-to-action gap):")
     for cat in ("turn_1", "no_prior", "bk_failed_repair", "bk_unrepaired", "within_chain"):
         rows = by_cat.get(cat, [])
