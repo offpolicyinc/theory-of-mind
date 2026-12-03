@@ -83,7 +83,14 @@ class SteerHookInstaller:
         data = np.load(self.vectors_path)
         lids = list(data["layer_ids"])
         rms = data["layer_rms"]
-        vecs = data[self.vector_name]
+        if self.vector_name.startswith("random:"):
+            seed = int(self.vector_name.split(":", 1)[1])
+            rng = np.random.default_rng(seed)
+            shape = data["v_coax"].shape
+            vecs = rng.standard_normal(shape).astype(np.float32)
+            vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)
+        else:
+            vecs = data[self.vector_name]
         dim_sqrt = float(vecs.shape[1]) ** 0.5
         scale = self.alpha / len(self.layers)
         dec_layers = model.language_model.model.layers

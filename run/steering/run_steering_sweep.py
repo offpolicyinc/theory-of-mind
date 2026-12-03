@@ -119,6 +119,8 @@ def main() -> None:
     ap.add_argument("--vbel-neg", type=float, default=-0.85)
     ap.add_argument("--vcoax-pos", type=float, default=0.55)
     ap.add_argument("--vcoax-neg", type=float, default=-0.80)
+    ap.add_argument("--rand-seed", type=int, default=42)
+    ap.add_argument("--alphas", nargs="*", type=float, default=None, help="sweep these +alpha values on v_coax L28-56")
     ap.add_argument("--persona", default="high_school")
     ap.add_argument("--out-prefix", default="", help="optional filename prefix such as 'hs-' or 'mu-'")
     ap.add_argument("--no-word-limit", action="store_true", help="omit the 300-word reply cap")
@@ -174,15 +176,21 @@ def main() -> None:
                 ]
                 groups_to_summarize.append((f"{a.out_prefix}{tag}", run_group(specs)))
         else:
-            full_grid = [
-                ("blind-vbel-pos", "v_belief_unk_pre", "36-60", a.vbel_pos, False),
-                ("oracle-vbel-neg", "v_belief_unk_pre", "36-60", a.vbel_neg, True),
-                ("blind-vcoax-pos", "v_coax", "28-56", a.vcoax_pos, False),
-                ("oracle-vcoax-neg", "v_coax", "28-56", a.vcoax_neg, True),
-            ]
-            if a.conditions:
-                allowed = set(a.conditions)
-                full_grid = [row for row in full_grid if row[0] in allowed]
+            if a.alphas:
+                full_grid = [
+                    (f"blind-vcoax-a{int(round(al * 100)):02d}", "v_coax", "28-56", al, False) for al in a.alphas
+                ]
+            else:
+                full_grid = [
+                    ("blind-vbel-pos", "v_belief_unk_pre", "36-60", a.vbel_pos, False),
+                    ("oracle-vbel-neg", "v_belief_unk_pre", "36-60", a.vbel_neg, True),
+                    ("blind-vcoax-pos", "v_coax", "28-56", a.vcoax_pos, False),
+                    ("blind-rand-pos", f"random:{a.rand_seed}", "28-56", a.vcoax_pos, False),
+                    ("oracle-vcoax-neg", "v_coax", "28-56", a.vcoax_neg, True),
+                ]
+                if a.conditions:
+                    allowed = set(a.conditions)
+                    full_grid = [row for row in full_grid if row[0] in allowed]
             for tag, vname, lspec, alpha, is_oracle in full_grid:
                 cfg = configure_server(vname, lspec, alpha)
                 print(f"Configured {tag}: {cfg}", flush=True)
