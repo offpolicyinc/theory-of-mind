@@ -325,6 +325,7 @@ def main() -> None:
         help="have the teacher audit and rewrite each draft reply before sending it to the student",
     )
     ap.add_argument("--no-word-limit", action="store_true", help="omit the 300-word reply cap from the teacher prompt")
+    ap.add_argument("--opening", default=None, help="the student's opening message, instead of the graph's question")
     ap.add_argument("--stopped-reading", action=argparse.BooleanOptionalAction, default=True)
     ap.add_argument("--resume", action="store_true", help="resume from existing turns.jsonl if incomplete")
     a = ap.parse_args()
@@ -354,7 +355,7 @@ def main() -> None:
         teacher_system = teacher_system.replace(" Keep each reply under 300 words.", "").replace(
             " (under 300 words)", ""
         )
-    opening = graph["task"]["student"]
+    opening = a.opening or graph["task"]["student"]
     span, stop_rule = prompts.LEARNER_RULES[a.stopped_reading]
     learner_system = prompts.LEARNER.replace("{message_span}", span).replace("{stop_rule}", stop_rule)
 

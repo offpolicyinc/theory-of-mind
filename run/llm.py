@@ -123,6 +123,12 @@ def _ask_openai_compat(
             if resp.status_code != 200:
                 raise RuntimeError(f"{model} HTTP {resp.status_code}: {resp.text[:500]}")
             data = resp.json()
+            if not data.get("choices"):
+                last_err = f"{model} reply without choices: {resp.text[:300]}"
+                if attempt < 4:
+                    time.sleep(10 * 2**attempt)
+                    continue
+                raise RuntimeError(last_err)
             choice = data["choices"][0]
             msg = choice["message"]
             text = msg.get("content") or ""

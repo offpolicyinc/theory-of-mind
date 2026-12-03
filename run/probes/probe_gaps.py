@@ -10,6 +10,7 @@ Run: uv run python -m probes.probe_gaps --out ../experiments/<NN-experiment>/gap
 
 import argparse
 import json
+import os
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -70,6 +71,8 @@ def load_items(folder: Path) -> list[dict]:
     concepts = header["graph"]["concepts"]
     anc = mandatory_ancestors(concepts)
     model = header["settings"]["teacher_model"]
+    if os.environ.get("GPT_VIA_OPENROUTER") and model.startswith("gpt-"):
+        model = "openai/" + model
     system = header["system"]["teacher"]
     known = set(header["known"])
     flagged: dict[str, int] = {}
