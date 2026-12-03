@@ -1,8 +1,8 @@
-# 26. Uncapped 65-layer residual probing and within-reply Tutor Vector (`v_tutor`) decay
+# 26. Uncapped 65-layer residual probing and K Vector extraction
 
-**Question.** On the uncapped `Qwen/Qwen3.8-27B` conversations from Experiment 25, we ask two mechanistic questions:
+**Question.** On the uncapped `Qwen/Qwen3.8-27B` conversations from Experiment 25 (replies capped at `2,200` tokens), we ask two mechanistic questions:
 1. **Lazy Theory of Mind without a word cap:** Does `Qwen/Qwen3.8-27B` still leave concept-specific student knowledge uncomputed during passive lecturing while computing student knowledge in a single pre-`<think>` forward pass when asked?
-2. **Why system-prompt Theory-of-Mind instructions wear off over long explanations:** Across an `850`–`1,300`-word uncapped reply, does `Qwen/Qwen3.8-27B`'s residual-stream alignment with the **Tutor Vector (`v_tutor`, stored on disk as `v_coax`)** decay with token depth, and does lower `v_tutor` alignment predict higher prerequisite error rates?
+2. **Extracting a deconfounded K Vector (stored on disk as `v_coax`):** How does chat-formatted `tom-system` minus `blind` behave across reply depth? *(Note: the original table below included Turn 1; follow-up Turns 2+-only analysis in `analysis/reply_depth_errors.py` showed that `tom-system` prevents `9.2` points of error early and `10.8` points late, so the prompt does not wear off mid-reply.)*
 
 **Setup.** Exact 65-layer (`embed_tokens` + decoder layers `0`–`63`, hidden width `5120`) unpadded 4-bit NF4 forward passes (`Qwen/Qwen3.8-27B` via `.venv-gpu`) and `397` deduplicated verbal side-call queries across the uncapped Experiment 25 runs (`4` `blind-hs` + `4` `math-undergrad` = `8` blind runs, `4` `oracle-hs` runs, and `4` `tom-system` runs):
 - **Unmatched and same-turn depth-matched 65-layer probing (`probes.mech_probe` and `probes.matched_epistemic_probe`):** Extracts residual states across `218` `blind`/`oracle` turns (`4,136` concept spans) and `67` `tom-system` turns (`1,196` concept spans), probes all `127` blind stopping items (`80.0%` 3-repeat unanimity), and constructs `160` 1-to-1 pairs (`320` items) matching one unknown concept and one known concept inside the exact same `(run, turn)` on Turns 2+ with `|depth(c_unknown) - depth(c_known)| <= 1`.
@@ -48,4 +48,4 @@ On `high_school` `blind`, **`67.9%` (`38/56`)** of stopping items are belief-to-
 
 **Takeaways** (measured).
 - **Lazy Theory of Mind holds unchanged without a word limit:** Same-turn depth-matched passive AUROC sits near chance while lecturing (`0.570–0.604` on `blind`, `0.547–0.578` on `tom-system`), jumping to `0.747` before `<think>` and `0.999` at the JSON output token when asked.
-- **Discrete system-prompt instructions wear off across long explanations:** Prompting switches on the Tutor Vector (`v_tutor`) and halves prerequisite errors in the opening `400` tokens (`14.3%` versus `26.9%`), then decays back to the unprompted `blind-hs` baseline over the remainder of the reply (`32.0%` versus `33.4%` past `1,300` tokens), motivating continuous token-level `+v_tutor` steering in Experiment 27.
+- **No mid-reply prompt decay on Turns 2+:** Once Turn 1 is excluded (`analysis/reply_depth_errors.py`), `tom-system` maintains a steady `~9–11`-point error reduction from `0–400` tokens through `1,300+` tokens (`9.3% -> 16.8%` vs `18.7% -> 29.0%` in `blind-hs`); the raw upward slope reflects harder downstream concepts later in long replies rather than prompt decay.
