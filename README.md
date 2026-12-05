@@ -23,7 +23,7 @@ This project measures whether language-model teachers track and act on what a st
 
 ## Running
 
-From `ideas/theory-of-mind/run/`:
+From `run/`:
 
 ```bash
 # Single teaching conversation (Claude or local Qwen teacher; add --no-word-limit for uncapped Qwen runs)

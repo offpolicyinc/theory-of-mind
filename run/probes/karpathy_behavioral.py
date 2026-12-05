@@ -13,7 +13,7 @@ four zero-API-cost local GPU suites:
 4. Vector-variant comparison (`v_coax` vs `v_karpathy_orth` vs `v_karpathy_pre` vs `v_socratic` vs `v_eli5` at `+0.55`).
 
 Run:
-  cd ideas/theory-of-mind/run && uv run python -m probes.karpathy_behavioral \
+  cd run && uv run python -m probes.karpathy_behavioral \
       --out-dir ../experiments/30-karpathy-vector-anatomy
 """
 

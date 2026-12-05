@@ -40,7 +40,7 @@ def _env_key(name: str) -> str:
     if os.environ.get(name):
         return os.environ[name]
     here = Path(__file__).parent
-    for env_file in (here / ".env", here.parent.parent.parent / ".env"):
+    for env_file in (here / ".env", here.parent / ".env"):
         if not env_file.exists():
             continue
         for line in env_file.read_text().splitlines():
