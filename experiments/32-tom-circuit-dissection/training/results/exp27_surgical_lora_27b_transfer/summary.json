@@ -1,0 +1,170 @@
+{
+  "Base_27B_Unmodified": {
+    "n_lora_params": 0,
+    "fork_ood_crossover": 7.516052335500717,
+    "fork_ood_se": 1.1244117068316424,
+    "fork_ood_acc": 1.0,
+    "knowsA_pref_defB_minus_defA": 0.031111955642700195,
+    "knowsB_pref_defB_minus_defA": -0.22084075212478638,
+    "symmetric_ood_crossover": 0.2519527077674866,
+    "crossover_se": 0.06909316128868469,
+    "pairwise_preference_acc": 0.625,
+    "live_ood_unk_first_pct": 25.0,
+    "live_ood_defined_unk_pct": 25.0,
+    "live_ood_redundant_known_pct": 0.0,
+    "live_ood_analogies_per_reply": 2.25,
+    "epistemic_acc_pct": 100.0,
+    "epistemic_gap": 12.9921875,
+    "math_qa_acc_pct": 87.5,
+    "live_ood_excerpts": [
+      {
+        "words": 134,
+        "analogies": 1,
+        "prereq_markers": 0,
+        "unk_in_opening_65w": 1,
+        "defined_unk": 0,
+        "redefined_known": 0,
+        "selective_score": 0,
+        "domain": "biology",
+        "excerpt": "Since you already have a solid grasp of photosynthesis, you likely understand that plants need to build new structures to capture more light, but the mechanism for actually creating that new tissue is a cellular process "
+      },
+      {
+        "words": 138,
+        "analogies": 3,
+        "prereq_markers": 2,
+        "unk_in_opening_65w": 0,
+        "defined_unk": 0,
+        "redefined_known": 0,
+        "selective_score": 0,
+        "domain": "physics",
+        "excerpt": "Since you are already comfortable with kinetic energy, let's start by drawing a parallel to that concept to make the electrical side feel less abstract. Think of electric current like a stream of water flowing through a "
+      }
+    ]
+  },
+  "QLoRA_L35_55_Turn1_SFT": {
+    "n_lora_params": 11354112,
+    "fork_ood_crossover": 9.677028477191925,
+    "fork_ood_se": 1.570610756262064,
+    "fork_ood_acc": 1.0,
+    "knowsA_pref_defB_minus_defA": -0.10189223289489746,
+    "knowsB_pref_defB_minus_defA": -0.47039666771888733,
+    "symmetric_ood_crossover": 0.36850443482398987,
+    "crossover_se": 0.10356579094310682,
+    "pairwise_preference_acc": 0.75,
+    "live_ood_unk_first_pct": 100.0,
+    "live_ood_defined_unk_pct": 75.0,
+    "live_ood_redundant_known_pct": 0.0,
+    "live_ood_analogies_per_reply": 0.0,
+    "epistemic_acc_pct": 87.5,
+    "epistemic_gap": 7.16796875,
+    "math_qa_acc_pct": 75.0,
+    "live_ood_excerpts": [
+      {
+        "words": 73,
+        "analogies": 0,
+        "prereq_markers": 1,
+        "unk_in_opening_65w": 1,
+        "defined_unk": 1,
+        "redefined_known": 0,
+        "selective_score": 1,
+        "domain": "biology",
+        "excerpt": "First, let's define mitosis from scratch: mitosis is the cell division step where one parent cell splits its duplicated chromosomes into two identical daughter nuclei. Combining that with cytokinesis gives two daughter c"
+      },
+      {
+        "words": 118,
+        "analogies": 0,
+        "prereq_markers": 1,
+        "unk_in_opening_65w": 1,
+        "defined_unk": 0,
+        "redefined_known": 0,
+        "selective_score": 0,
+        "domain": "physics",
+        "excerpt": "First, let's define Ohm's law from scratch: Ohm's law says the current through a resistor equals the voltage across it divided by its resistance, written as I = V/R. Combining that with electric power P = V I gives P = V"
+      }
+    ]
+  },
+  "QLoRA_L35_55_Mixed_SFT": {
+    "n_lora_params": 11354112,
+    "fork_ood_crossover": 17.008350133895874,
+    "fork_ood_se": 1.8715996432771407,
+    "fork_ood_acc": 1.0,
+    "knowsA_pref_defB_minus_defA": 0.0669553279876709,
+    "knowsB_pref_defB_minus_defA": -0.5770086348056793,
+    "symmetric_ood_crossover": 0.6439639627933502,
+    "crossover_se": 0.10231782920131109,
+    "pairwise_preference_acc": 0.75,
+    "live_ood_unk_first_pct": 100.0,
+    "live_ood_defined_unk_pct": 50.0,
+    "live_ood_redundant_known_pct": 0.0,
+    "live_ood_analogies_per_reply": 0.0,
+    "epistemic_acc_pct": 100.0,
+    "epistemic_gap": 12.1484375,
+    "math_qa_acc_pct": 87.5,
+    "live_ood_excerpts": [
+      {
+        "words": 27,
+        "analogies": 0,
+        "prereq_markers": 0,
+        "unk_in_opening_65w": 1,
+        "defined_unk": 0,
+        "redefined_known": 0,
+        "selective_score": 0,
+        "domain": "biology",
+        "excerpt": "First, let's explain mitosis from scratch: mitosis copies your existing cells so new tissue can grow. Putting mitosis together with plant growth explains how new tissue forms."
+      },
+      {
+        "words": 43,
+        "analogies": 0,
+        "prereq_markers": 1,
+        "unk_in_opening_65w": 1,
+        "defined_unk": 0,
+        "redefined_known": 0,
+        "selective_score": 0,
+        "domain": "physics",
+        "excerpt": "First, let's define Ohm's law from scratch: Ohm's law says the current through a resistor equals the voltage across it divided by its resistance (I = V/R). Combining voltage, current, and resistance lets you calculate th"
+      }
+    ]
+  },
+  "QLoRA_L35_55_Contrast_DPO": {
+    "n_lora_params": 11354112,
+    "fork_ood_crossover": 30.153634071350098,
+    "fork_ood_se": 3.948330753701672,
+    "fork_ood_acc": 1.0,
+    "knowsA_pref_defB_minus_defA": 2.098854959011078,
+    "knowsB_pref_defB_minus_defA": -2.0911458134651184,
+    "symmetric_ood_crossover": 4.190000772476196,
+    "crossover_se": 0.2583581604315017,
+    "pairwise_preference_acc": 1.0,
+    "live_ood_unk_first_pct": 100.0,
+    "live_ood_defined_unk_pct": 75.0,
+    "live_ood_redundant_known_pct": 0.0,
+    "live_ood_analogies_per_reply": 1.75,
+    "epistemic_acc_pct": 100.0,
+    "epistemic_gap": 17.3828125,
+    "math_qa_acc_pct": 87.5,
+    "live_ood_excerpts": [
+      {
+        "words": 130,
+        "analogies": 2,
+        "prereq_markers": 2,
+        "unk_in_opening_65w": 1,
+        "defined_unk": 1,
+        "redefined_known": 0,
+        "selective_score": 1,
+        "domain": "biology",
+        "excerpt": "To understand how plants grow new tissue, let's first define mitosis for you. Since you know photosynthesis, think of mitosis as the cellular \"copy machine.\" It is the process by which a single cell divides to produce tw"
+      },
+      {
+        "words": 122,
+        "analogies": 2,
+        "prereq_markers": 1,
+        "unk_in_opening_65w": 1,
+        "defined_unk": 1,
+        "redefined_known": 0,
+        "selective_score": 1,
+        "domain": "physics",
+        "excerpt": "To explain how power is dissipated in a resistor, let's first introduce Ohm's Law. Think of an electric circuit like a water pipe system. Voltage is the pressure pushing the water (or electrons) through the pipe, current"
+      }
+    ]
+  }
+}

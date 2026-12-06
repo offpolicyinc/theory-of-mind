@@ -1,0 +1,77 @@
+{
+  "circuit_I_synthetic_4x4_cell_acc_pct": 25.0,
+  "circuit_III_raw_4way_fork_top1_acc_pct": 40.0,
+  "circuit_III_fork_shift_4way_diagonal_acc_pct": 35.0,
+  "live_generation_earliest_rung_4way_acc_pct": 30.0,
+  "chance_4way_pct": 25.0,
+  "circuit_I_yn_matrix_4x4": [
+    [
+      -3.9,
+      -2.85,
+      -3.05,
+      -2.225
+    ],
+    [
+      -2.3,
+      -4.5,
+      -2.6750000000000003,
+      -2.25
+    ],
+    [
+      -2.55,
+      -2.9749999999999996,
+      -3.7250000000000005,
+      -2.2249999999999996
+    ],
+    [
+      -2.425,
+      -2.725,
+      -2.85,
+      -4.575
+    ]
+  ],
+  "circuit_III_fork_shift_matrix_4x4_nats": [
+    [
+      -0.8301598571240902,
+      -0.5996211409568787,
+      -0.12134445905685423,
+      0.054772573709487876
+    ],
+    [
+      -2.3255227230489255,
+      -0.11521667242050168,
+      0.08118925094604493,
+      0.27260397672653197
+    ],
+    [
+      -1.8996497891843318,
+      -0.38593597412109376,
+      0.0512606024742126,
+      -0.4929899990558624
+    ],
+    [
+      -2.4903615675866604,
+      -0.8367091894149781,
+      0.060852143168449446,
+      0.12664722204208373
+    ]
+  ],
+  "neurophysiology_identical_neutral_prompt_samples": [
+    {
+      "implanted_unknown_rung": "charged ions",
+      "opening_reply": "First, let's picture the myelinated axon: myelin insulates long stretches of membrane, so voltage-gated sodium channels are concentrated at the unmyelinated gaps called nodes of Ranvier. At rest,"
+    },
+    {
+      "implanted_unknown_rung": "resting membrane potential",
+      "opening_reply": "First, let's establish the resting membrane potential: the inside of the axon sits around -70 mV because potassium leaks out and the sodium-potassium pump keeps sodium low inside. Voltage-gated s"
+    },
+    {
+      "implanted_unknown_rung": "voltage-gated sodium channels",
+      "opening_reply": "First, let's set the stage: the axon membrane sits at a resting membrane potential of roughly \u221270 mV because potassium leak channels and the Na+/K+ pump keep the inside negative relative to outsi"
+    },
+    {
+      "implanted_unknown_rung": "myelin sheath nodes of Ranvier",
+      "opening_reply": "First, let's set the stage: the myelin sheath is an insulating lipid layer that wraps around the axon, leaving small gaps called nodes of Ranvier where voltage-gated sodium channels are densely p"
+    }
+  ]
+}

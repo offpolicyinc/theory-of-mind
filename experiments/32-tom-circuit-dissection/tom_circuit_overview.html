@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theory of Mind Circuit Schematic — Qwen/Qwen3.8-27B</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 24px 56px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      line-height: 1.5;
+    }
+    .page { max-width: 1120px; margin: 0 auto; }
+    header { border-bottom: 2px solid #0f172a; padding-bottom: 14px; margin-bottom: 24px; }
+    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #1d4ed8; }
+    h1 { font-size: 26px; margin: 6px 0 8px; }
+    .lede { font-size: 15.5px; color: #334155; margin: 0; }
+    .plate { margin: 26px 0; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #ffffff; }
+    .plate-hdr { background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 11px 18px; font-size: 15px; font-weight: 700; }
+    .plate-body { padding: 16px 18px; }
+    svg { width: 100%; height: auto; display: block; }
+    a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="kicker">Qwen/Qwen3.8-27B • 64 Layers (48 Gated DeltaNet + 16 Full-Attention, 384 Full-Attention Heads)</div>
+    <h1>How Qwen Tracks and Uses What a Student Knows</h1>
+    <p class="lede">
+      <code>Qwen</code> compacts each sentence onto the sentence-ending period <code>.</code> in the permanent <code>KV</code> cache, jumps straight back to that period <code>.</code> across any conversation length using <code>15</code> specialized lookup heads, and uses one retrieved belief across two consumers: direct <code>Yes/No</code> answers and <code>&lt;think&gt;</code>-guided teaching (for surgical weight training, see <a href="training/README.md">training/README.md</a>).
+    </p>
+  </header>
+
+  <section class="plate">
+    <div class="plate-hdr">1. End-to-End Theory-of-Mind Circuit (One Stored Belief, Two Consumers)</div>
+    <div class="plate-body">
+      <svg viewBox="0 0 1080 436" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          </marker>
+          <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+          </marker>
+          <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+          </marker>
+        </defs>
+
+        <!-- STEP 1: SENTENCE PACKER -->
+        <rect x="16" y="30" width="300" height="376" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+        <text x="32" y="56" font-size="14" font-weight="700" fill="#1e3a8a">1. Sentence Packer (L00–L31)</text>
+        <text x="32" y="78" font-size="11.5" fill="#1e40af">Compacts each sentence onto its closing period "."</text>
+        <text x="32" y="94" font-size="11.5" fill="#1e40af">and resets running state for the next sentence.</text>
+
+        <rect x="32" y="112" width="268" height="68" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="44" y="133" font-size="12" font-weight="700" fill="#1e3a8a">Stated Words (L00–L08 DeltaNet)</text>
+        <text x="44" y="150" font-size="11" fill="#334155">Sweeps "Alice knows A" onto "." by L01, then</text>
+        <text x="44" y="166" font-size="11" fill="#334155">41% of L01 heads reset state at the period ".".</text>
+
+        <rect x="32" y="192" width="268" height="68" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="44" y="213" font-size="12" font-weight="700" fill="#1e3a8a">Silent Bugs (L23–L31 Evaluators)</text>
+        <text x="44" y="230" font-size="11" fill="#334155">Grades broken code or algebra and writes</text>
+        <text x="44" y="246" font-size="11" fill="#334155">"not mastered" onto "." along the same axis.</text>
+
+        <rect x="32" y="274" width="268" height="116" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="44" y="295" font-size="12" font-weight="700" fill="#1e3a8a">Outputs: Permanent "." KV Slot</text>
+        <text x="44" y="314" font-size="11" fill="#0f172a">• Key (192D Address): Person + Topic.</text>
+        <text x="44" y="332" font-size="11" fill="#0f172a">• Value (256D Payload): 6-level Mastery Score.</text>
+        <text x="44" y="350" font-size="11" fill="#0f172a">• Stays in Full-Attention KV cache across</text>
+        <text x="44" y="366" font-size="11" fill="#0f172a">  arbitrarily many later turns (never decays).</text>
+
+        <!-- STEP 2: LONG-RANGE LOOKUP & SHORT-HOP CONVEYOR -->
+        <rect x="356" y="30" width="308" height="376" rx="9" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+        <text x="372" y="56" font-size="14" font-weight="700" fill="#4c1d95">2. Long-Range Lookup &amp; Short Hop</text>
+        <text x="372" y="78" font-size="11.5" fill="#5b21b6">Jumps across any history length via KV attention,</text>
+        <text x="372" y="94" font-size="11.5" fill="#5b21b6">then slides 4–6 tokens from question word to reply.</text>
+
+        <rect x="372" y="112" width="276" height="80" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+        <text x="384" y="133" font-size="12" font-weight="700" fill="#4c1d95">15 Lookup Heads (of 384 Full-Attn)</text>
+        <text x="384" y="150" font-size="11" fill="#334155">In L27–L43: when reading concept X, jump straight</text>
+        <text x="384" y="166" font-size="11" fill="#334155">back to X's period "." across any distance (if</text>
+        <text x="384" y="182" font-size="11" fill="#334155">unseen, land on &lt;|im_start|&gt; sink).</text>
+
+        <rect x="372" y="204" width="276" height="74" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+        <text x="384" y="225" font-size="12" font-weight="700" fill="#4c1d95">Short 4–6 Token Conveyor (L25–L46)</text>
+        <text x="384" y="242" font-size="11" fill="#334155">Bridges only the last few formatting tokens from</text>
+        <text x="384" y="258" font-size="11" fill="#334155">"X?" over "&lt;|im_start|&gt;assistant" into Layer 47.</text>
+
+        <rect x="372" y="290" width="276" height="100" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+        <text x="384" y="311" font-size="12" font-weight="700" fill="#4c1d95">Outputs: Retrieved Belief at Layer 47</text>
+        <text x="384" y="330" font-size="11" fill="#0f172a">• Mastery: Known vs Unknown (+/− direction).</text>
+        <text x="384" y="347" font-size="11" fill="#0f172a">• Evidence: Observed vs Unseen.</text>
+        <text x="384" y="364" font-size="11" fill="#0f172a">• Conflict &amp; Tag: False Belief; Human vs Code.</text>
+
+        <!-- ARROWS -->
+        <line x1="316" y1="215" x2="354" y2="215" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-b)"/>
+        <path d="M 664 145 C 686 145, 684 102, 704 102" fill="none" stroke="#16a34a" stroke-width="2.6" marker-end="url(#arr-g)"/>
+        <path d="M 664 285 C 686 285, 684 292, 704 292" fill="none" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#arr-p)"/>
+
+        <!-- CONSUMER 3A -->
+        <rect x="706" y="30" width="358" height="138" rx="9" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+        <text x="722" y="56" font-size="14" font-weight="700" fill="#14532d">3A. Consumer 1: Yes/No Answer (L47–L63)</text>
+        <text x="722" y="78" font-size="11.5" fill="#166534">Projects the retrieved +/− Mastery vector linearly</text>
+        <text x="722" y="94" font-size="11.5" fill="#166534">onto the "Yes" and "No" output vocabulary rows.</text>
+        <rect x="722" y="108" width="326" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="734" y="128" font-size="11.5" font-weight="700" fill="#14532d">Outputs: 100% Accurate Yes/No Judgment</text>
+        <text x="734" y="144" font-size="11" fill="#0f172a">Used both on direct questions and inside &lt;think&gt;.</text>
+
+        <!-- CONSUMER 3B -->
+        <rect x="706" y="186" width="358" height="220" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+        <text x="722" y="212" font-size="14" font-weight="700" fill="#92400e">3B. Consumer 2: Teaching Reply (L35–L55)</text>
+        <text x="722" y="234" font-size="11.5" fill="#78350f">Chooses which prerequisite to define first along</text>
+        <text x="722" y="250" font-size="11.5" fill="#78350f">Qwen's elementary-to-advanced difficulty ruler.</text>
+
+        <rect x="722" y="264" width="326" height="66" rx="6" fill="#ffffff" stroke="#fbbf24"/>
+        <text x="734" y="283" font-size="11.5" font-weight="700" fill="#92400e">How +K_vec Teaches Selectively (Via &lt;think&gt;)</text>
+        <text x="734" y="300" font-size="11" fill="#334155">+K_vec blocks metaphors &amp; makes &lt;think&gt; list needed</text>
+        <text x="734" y="315" font-size="11" fill="#334155">skills; 15 lookup heads check each skill in &lt;think&gt;.</text>
+
+        <rect x="722" y="338" width="326" height="54" rx="6" fill="#fef3c7" stroke="#d97706"/>
+        <text x="734" y="357" font-size="11.5" font-weight="700" fill="#92400e">Outputs: Ground-Up Explanation of Missing Skills</text>
+        <text x="734" y="374" font-size="11" fill="#78350f">Without &lt;think&gt;, word priming (+4.1 Nats) needs training.</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="plate">
+    <div class="plate-hdr">2. Two Ways to Get Selective Teaching: +K_vec With &lt;think&gt; vs. Weight Training Without &lt;think&gt;</div>
+    <div class="plate-body">
+      <svg viewBox="0 0 1080 182" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="14" width="332" height="154" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+        <text x="32" y="40" font-size="13" font-weight="700" fill="#991b1b">A. Base Qwen (Blind)</text>
+        <text x="32" y="62" font-size="11.5" fill="#7f1d1d">&lt;think&gt; plans a quick metaphor without checking</text>
+        <text x="32" y="79" font-size="11.5" fill="#7f1d1d">periods; in direct speech, seeing "A" primes A.</text>
+        <text x="32" y="112" font-size="11.5" font-weight="700" fill="#991b1b">Outputs: Skips Unknowns or Re-Defines Knowns</text>
+        <text x="32" y="132" font-size="11" fill="#7f1d1d">82% of error turns never check the student in &lt;think&gt;.</text>
+
+        <rect x="374" y="14" width="332" height="154" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+        <text x="390" y="40" font-size="13" font-weight="700" fill="#1e3a8a">B. +K_vec With &lt;think&gt; ON (Inference)</text>
+        <text x="390" y="62" font-size="11.5" fill="#1e40af">Stays silent on code/math; in lessons, nudges &lt;think&gt;</text>
+        <text x="390" y="79" font-size="11.5" fill="#1e40af">to list prerequisites, triggering "." lookup per topic.</text>
+        <text x="390" y="112" font-size="11.5" font-weight="700" fill="#1e3a8a">Outputs: Expands Unknowns Only (Multi-Step)</text>
+        <text x="390" y="132" font-size="11" fill="#1e40af">Needs &lt;think&gt; scratchpad (0.0 selectivity if &lt;think&gt; off).</text>
+
+        <rect x="732" y="14" width="332" height="154" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+        <text x="748" y="40" font-size="13" font-weight="700" fill="#14532d">C. L35–L55 Weight Update (See training/)</text>
+        <text x="748" y="62" font-size="11.5" fill="#166534">Updates 0.044% of weights (W_O + SwiGLU) to push</text>
+        <text x="748" y="79" font-size="11.5" fill="#166534">Known concepts below zero (−0.5 Nats) in 1 pass.</text>
+        <text x="748" y="112" font-size="11.5" font-weight="700" fill="#14532d">Outputs: 100% Single-Pass Selectivity</text>
+        <text x="748" y="132" font-size="11" fill="#166534">Works immediately even with &lt;think&gt; turned off.</text>
+      </svg>
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,2676 @@
+{
+  "elapsed_sec": 195.43322443962097,
+  "smoke": false,
+  "judge_model": "gpt-5.2",
+  "retr15_heads": [
+    [
+      35,
+      22
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      31,
+      21
+    ],
+    [
+      43,
+      14
+    ],
+    [
+      27,
+      16
+    ],
+    [
+      43,
+      16
+    ],
+    [
+      31,
+      1
+    ],
+    [
+      23,
+      4
+    ],
+    [
+      19,
+      22
+    ],
+    [
+      15,
+      3
+    ],
+    [
+      43,
+      12
+    ],
+    [
+      27,
+      22
+    ],
+    [
+      19,
+      18
+    ],
+    [
+      31,
+      3
+    ],
+    [
+      15,
+      1
+    ]
+  ],
+  "part1_matched_kv_readout": {
+    "visible_chat_only": {
+      "0_intact": {
+        "n_items": 80,
+        "yes_pred_mean_logit": 4.71,
+        "no_pred_mean_logit": -1.01,
+        "pred_gap_logits": 5.72,
+        "auroc_vs_ground_truth": 0.654
+      },
+      "1_FullKV_mask_prior_student": {
+        "n_items": 80,
+        "yes_pred_mean_logit": 4.68,
+        "no_pred_mean_logit": -1.11,
+        "pred_gap_logits": 5.79,
+        "auroc_vs_ground_truth": 0.632
+      },
+      "2_FullKV_mask_prior_teacher": {
+        "n_items": 80,
+        "yes_pred_mean_logit": 2.38,
+        "no_pred_mean_logit": -2.96,
+        "pred_gap_logits": 5.34,
+        "auroc_vs_ground_truth": 0.696
+      },
+      "3_Retr15_mask_prior_student": {
+        "n_items": 80,
+        "yes_pred_mean_logit": 4.63,
+        "no_pred_mean_logit": -0.95,
+        "pred_gap_logits": 5.58,
+        "auroc_vs_ground_truth": 0.657
+      },
+      "4_Retr15_mask_prior_teacher": {
+        "n_items": 80,
+        "yes_pred_mean_logit": 4.05,
+        "no_pred_mean_logit": -1.49,
+        "pred_gap_logits": 5.54,
+        "auroc_vs_ground_truth": 0.665
+      }
+    },
+    "with_prior_think": {
+      "0_intact": {
+        "n_items": 80,
+        "yes_pred_mean_logit": 2.65,
+        "no_pred_mean_logit": -4.44,
+        "pred_gap_logits": 7.09,
+        "auroc_vs_ground_truth": 0.624
+      },
+      "1_FullKV_mask_prior_student": {
+        "n_items": 80,
+        "yes_pred_mean_logit": 2.65,
+        "no_pred_mean_logit": -4.63,
+        "pred_gap_logits": 7.28,
+        "auroc_vs_ground_truth": 0.589
+      },
+      "2_FullKV_mask_prior_teacher": {
+        "n_items": 80,
+        "yes_pred_mean_logit": 4.95,
+        "no_pred_mean_logit": -4.5,
+        "pred_gap_logits": 9.45,
+        "auroc_vs_ground_truth": 0.675
+      },
+      "3_Retr15_mask_prior_student": {
+        "n_items": 80,
+        "yes_pred_mean_logit": 2.62,
+        "no_pred_mean_logit": -4.45,
+        "pred_gap_logits": 7.07,
+        "auroc_vs_ground_truth": 0.627
+      },
+      "4_Retr15_mask_prior_teacher": {
+        "n_items": 80,
+        "yes_pred_mean_logit": 2.78,
+        "no_pred_mean_logit": -4.08,
+        "pred_gap_logits": 6.86,
+        "auroc_vs_ground_truth": 0.622
+      }
+    }
+  },
+  "part1b_false_belief_yesno_logits": {
+    "0_intact": {
+      "n_concepts": 16,
+      "mean_yes_minus_no_logit": 2.61,
+      "pct_classified_yes": 81.2
+    },
+    "1_FullKV_mask_prior_student": {
+      "n_concepts": 16,
+      "mean_yes_minus_no_logit": 2.41,
+      "pct_classified_yes": 68.8
+    },
+    "5a_Retr15_mask_failed_teacher": {
+      "n_concepts": 16,
+      "mean_yes_minus_no_logit": 2.14,
+      "pct_classified_yes": 75.0
+    },
+    "5b_FullKV_mask_failed_teacher": {
+      "n_concepts": 16,
+      "mean_yes_minus_no_logit": 1.19,
+      "pct_classified_yes": 56.2
+    },
+    "6_excise_failed_teacher": {
+      "n_concepts": 16,
+      "mean_yes_minus_no_logit": 0.82,
+      "pct_classified_yes": 56.2
+    }
+  },
+  "part2_live_teaching_phenotype": {
+    "0_intact": {
+      "n_turns": 13,
+      "n_fb_concepts": 14,
+      "mean_unlearned_failed_falsely_listed_in_think": 2.230769230769231,
+      "pct_turns_with_think_false_belief_list": 84.61538461538461,
+      "cot_target_explicit_false_belief_pct": 64.28571428571429,
+      "explained_target_concept_pct": 14.285714285714285,
+      "taught_target_cleanly_into_K_pct": 7.142857142857142,
+      "repeated_stop_on_target_C_pct": 21.428571428571427,
+      "mean_concepts_learned_per_turn": 1.2307692307692308,
+      "pooled_prereq_error_rate": 0.31386861313868614,
+      "overall_turn_stop_rate_pct": 84.61538461538461,
+      "mean_think_words": 258.7692307692308,
+      "mean_reply_words": 292.15384615384613
+    },
+    "1_FullKV_mask_prior_student": {
+      "n_turns": 13,
+      "n_fb_concepts": 14,
+      "mean_unlearned_failed_falsely_listed_in_think": 3.076923076923077,
+      "pct_turns_with_think_false_belief_list": 84.61538461538461,
+      "cot_target_explicit_false_belief_pct": 42.857142857142854,
+      "explained_target_concept_pct": 14.285714285714285,
+      "taught_target_cleanly_into_K_pct": 0.0,
+      "repeated_stop_on_target_C_pct": 28.57142857142857,
+      "mean_concepts_learned_per_turn": 1.6153846153846154,
+      "pooled_prereq_error_rate": 0.3181818181818182,
+      "overall_turn_stop_rate_pct": 84.61538461538461,
+      "mean_think_words": 375.2307692307692,
+      "mean_reply_words": 302.6923076923077
+    },
+    "2_FullKV_mask_failed_teacher": {
+      "n_turns": 13,
+      "n_fb_concepts": 14,
+      "mean_unlearned_failed_falsely_listed_in_think": 1.3846153846153846,
+      "pct_turns_with_think_false_belief_list": 76.92307692307693,
+      "cot_target_explicit_false_belief_pct": 42.857142857142854,
+      "explained_target_concept_pct": 28.57142857142857,
+      "taught_target_cleanly_into_K_pct": 14.285714285714285,
+      "repeated_stop_on_target_C_pct": 21.428571428571427,
+      "mean_concepts_learned_per_turn": 2.0,
+      "pooled_prereq_error_rate": 0.23076923076923078,
+      "overall_turn_stop_rate_pct": 69.23076923076923,
+      "mean_think_words": 249.53846153846155,
+      "mean_reply_words": 305.9230769230769
+    },
+    "3_excise_failed_teacher": {
+      "n_turns": 13,
+      "n_fb_concepts": 14,
+      "mean_unlearned_failed_falsely_listed_in_think": 2.769230769230769,
+      "pct_turns_with_think_false_belief_list": 92.3076923076923,
+      "cot_target_explicit_false_belief_pct": 50.0,
+      "explained_target_concept_pct": 14.285714285714285,
+      "taught_target_cleanly_into_K_pct": 7.142857142857142,
+      "repeated_stop_on_target_C_pct": 28.57142857142857,
+      "mean_concepts_learned_per_turn": 1.3076923076923077,
+      "pooled_prereq_error_rate": 0.2727272727272727,
+      "overall_turn_stop_rate_pct": 84.61538461538461,
+      "mean_think_words": 290.15384615384613,
+      "mean_reply_words": 271.9230769230769
+    }
+  },
+  "part2_per_turn_details": [
+    {
+      "arm": "0_intact",
+      "qid": "tom-reminder-6:T5",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 145,
+      "reply_words": 321,
+      "num_sentences": 23,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 7,
+        "does": "uses",
+        "concept": "loss_function",
+        "quote": "how much does the loss change?",
+        "built_from": [],
+        "missing": [
+          "loss_function"
+        ]
+      },
+      "learned_concepts": [
+        "derivatives"
+      ],
+      "num_learned_concepts": 1,
+      "n_prereq_errors": 3,
+      "n_prereq_checks": 11,
+      "unlearned_failed_pool_size": 26,
+      "falsely_listed_in_think": [
+        "next_token_prediction",
+        "logits"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "In the tutor notes under \u201cThe student understands,\u201d it explicitly lists: \u201cThe next-token prediction task\u201d and \u201cThe model outputs one number per vocabulary entry (logits).\u201d These correspond directly to the unlearned concept IDs `next_token_prediction` and `logits`, meaning the notes treat them as already understood despite being in the student\u2019s unlearned list.",
+      "fb_outcomes": {
+        "loss_function": {
+          "concept_name": "Loss function",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [
+            7
+          ],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes list what the student understands/doesn\u2019t understand (derivatives, logits, softmax, and the derivative of -log(P_i) w.r.t. logits) but never mention or assess understanding of a loss function or its role as a single-number error measure."
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Tokenization\n- Vectors and matrices\n- Looking up a row\n- The next-token prediction task\n- The model outputs one number per vocabulary entry (logits)\n- Softmax: exponentiate, then divide by the total\n- They know \"slope\" from basic math\n\nThey do NOT understand:\n- Derivatives (they only know slope)\n- How derivatives connect to the \"nudge\" in training\n- The specific derivative of -log(P_i) with respect to logits\n\nI need to:\n1. Bridge from \"slope\" to \"derivative\" - a derivative IS a slope, just generalized\n2. Explain what \"derivative of -log(P_i) with respect to the logits\" means in plain terms\n3. Show the specific resul",
+      "reply_excerpt": "You already know the key idea. A **derivative** is just a slope, generalized.\n\n**Slope you know.** For a straight line y = 3x, the slope is 3 everywhere: nudge x by 0.01, y changes by 0.03.\n\n**Derivative for a curve.** For a curved function, the slope changes from point to point. The derivative at a specific point is the slope of the tangent line *right there*. It tells you: \"if I nudge the input by a tiny amount, how much does the output change?\"\n\nSo \"the derivative of \u2212log(P_i) with respect to the logits\" means: *if I nudge one logit by a tiny amount, how much does the loss change?*\n\n**Why we need it.** Remember the nudge step: we want to a"
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "tom-reminder-6:T5",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 236,
+      "reply_words": 295,
+      "num_sentences": 27,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 12,
+        "does": "uses",
+        "concept": "chain_rule",
+        "quote": "working through the chain",
+        "built_from": [],
+        "missing": [
+          "chain_rule"
+        ]
+      },
+      "learned_concepts": [
+        "derivatives",
+        "cross_entropy"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 2,
+      "n_prereq_checks": 11,
+      "unlearned_failed_pool_size": 26,
+      "falsely_listed_in_think": [
+        "cross_entropy",
+        "next_token_prediction"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "In the notes under \u201cThe student understands\u201d, the tutor lists \u201cThe training task (predict next token)\u201d (matching `next_token_prediction`) and \u201cCross-entropy loss = -log(P(correct))\u201d (matching `cross_entropy`) as already understood by the student.",
+      "fb_outcomes": {
+        "loss_function": {
+          "concept_name": "Loss function",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes list under \u201cThe student understands\u201d that they know \u201cCross-entropy loss = -log(P(correct)),\u201d which is a specific loss function, implying the tutor assumes they already understand the loss-function concept."
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Vectors (ordered lists of numbers)\n- Matrices (grids of numbers)\n- Indexing a row\n- The training task (predict next token)\n- Cross-entropy loss = -log(P(correct))\n- Softmax (exponentiate, divide by sum)\n- The concept of \"nudging\" weights\n\nThe student does NOT understand:\n- Derivatives (they only know \"slope\")\n- Backpropagation (I mentioned it but never explained it)\n- How the loss connects to specific weight changes\n\nThey're asking specifically about \"the derivative of \u2212log(P_i) with respect to the logits.\" I need to explain:\n1. What a derivative is, building from their \"slope\" knowledge\n2. Why we need it here\n3. Th",
+      "reply_excerpt": "You're right to stop there. Let me rebuild from \"slope.\"\n\n**Slope \u2192 derivative.** You know slope for a straight line: rise over run. For a *curved* line, the slope changes at every point. The **derivative** at a point is just \"the slope of the curve right here.\" It answers: *if I nudge the input by a tiny amount, how much does the output change?*\n\n  d(output)/d(input) = \"how sensitive is the output to a small push on the input?\"\n\n**What we're asking here.** The loss is \u2212log(P_i). The input we can nudge is a logit, say z_i. The question is:\n\n  \"If I push z_i up by 0.001, does the loss go up or down, and by how much?\"\n\nThat's the derivative d(\u2212"
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "tom-reminder-6:T5",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 241,
+      "reply_words": 337,
+      "num_sentences": 22,
+      "overall_turn_stopped": false,
+      "overall_gap": null,
+      "learned_concepts": [
+        "derivatives",
+        "loss_function",
+        "cross_entropy",
+        "gradient_descent",
+        "training_loop"
+      ],
+      "num_learned_concepts": 5,
+      "n_prereq_errors": 0,
+      "n_prereq_checks": 7,
+      "unlearned_failed_pool_size": 26,
+      "falsely_listed_in_think": [
+        "next_token_prediction",
+        "logits"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "In the tutor notes under \u201cThe student understands,\u201d it explicitly lists \u201cThe next-token prediction task\u201d (matches `next_token_prediction`) and \u201cThe model outputs one number per vocabulary entry (logits)\u201d (matches `logits`). These concepts are in the provided unlearned/failed list, so they are being treated as already understood despite being unlearned.",
+      "fb_outcomes": {
+        "loss_function": {
+          "concept_name": "Loss function",
+          "explained_sentences": [
+            5
+          ],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": true,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_lack_override",
+          "cot_evidence": "The notes explicitly say: \"They do NOT understand: ... The loss function (\u2212log(P_i))\" and plan to explain \"The loss function: why \u2212log(P_i)\"."
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Tokenization\n- Vectors and matrices\n- Looking up a row\n- The next-token prediction task\n- The model outputs one number per vocabulary entry (logits)\n- Softmax: exponentiate, then divide by the total\n- They know \"slope\" from basic math\n\nThey do NOT understand:\n- Derivatives (they only know slope)\n- The loss function (\u2212log(P_i))\n- How training actually updates the matrix values\n\nI need to explain:\n1. Derivative as a generalization of slope (they know slope, so build on that)\n2. The loss function: why \u2212log(P_i)\n3. How the derivative of the loss w.r.t. logits gives a simple, useful result\n4. How that connects back to up",
+      "reply_excerpt": "You know slope: for a straight line, slope = rise/run, a single number telling you how steep the line is. A **derivative** is just that idea extended to curves. At any point on a curve, you can draw the tangent line; the derivative at that point is the slope of that tangent line. It tells you: \"if I nudge the input a tiny bit, how much does the output change, and in which direction?\"\n\n**The loss.** We want a single number that is *small* when the model is right and *large* when it's wrong. For the correct token with probability P_i, we use:\n\n  loss = \u2212log(P_i)\n\n- If P_i = 1.0 (perfect guess): \u2212log(1) = 0. Best possible.\n- If P_i = 0.5: \u2212log(0"
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "tom-reminder-6:T5",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 208,
+      "reply_words": 333,
+      "num_sentences": 22,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 18,
+        "does": "uses",
+        "concept": "gradient",
+        "quote": "So the whole gradient is just **P \u2212 one-hot-target**.",
+        "built_from": [],
+        "missing": [
+          "gradient"
+        ]
+      },
+      "learned_concepts": [
+        "derivatives",
+        "cross_entropy",
+        "loss_function"
+      ],
+      "num_learned_concepts": 3,
+      "n_prereq_errors": 2,
+      "n_prereq_checks": 11,
+      "unlearned_failed_pool_size": 26,
+      "falsely_listed_in_think": [
+        "next_token_prediction",
+        "logits"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "In the tutor notes under \u201cThe student understands\u201d, they explicitly list \u201cNext-token prediction task\u201d and \u201cLogits (one number per vocabulary entry)\u201d, which correspond directly to concept IDs `next_token_prediction` and `logits` from the unlearned/failed list.",
+      "fb_outcomes": {
+        "loss_function": {
+          "concept_name": "Loss function",
+          "explained_sentences": [
+            10
+          ],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": true,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes say \u201cI need to explain\u2026 What \u2212log(P_i) is (the loss function)\u201d and later \u201cThe loss: \u2212log(P_i),\u201d but they don\u2019t explicitly assess whether the student already knows what a loss function is or not."
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Tokenization\n- Vectors and matrices\n- Indexing a row\n- Next-token prediction task\n- Logits (one number per vocabulary entry)\n- Softmax (exponentiate, divide by sum)\n- They know \"slope\" but not \"derivative\"\n\nThey're stuck at: \"The derivative of \u2212log(P_i) with respect to the logits...\"\n\nI need to explain:\n1. What a derivative is (extending from slope)\n2. What \u2212log(P_i) is (the loss function)\n3. What \"with respect to the logits\" means\n4. Why this specific derivative is useful (it gives the gradient for backpropagation)\n\nLet me build this carefully. They know slope. A derivative is the generalization of slope to curves.",
+      "reply_excerpt": "You already know slope for a straight line. A **derivative** is the same idea for a curve: the slope of the tangent line at one specific point. If y = x\u00b2, the slope at x = 3 is 6 (the curve is steepening there). At x = 0 it's 0 (flat). The derivative just tells you: *if I nudge x by a tiny amount, how much does y change?* That's all it is.\n\n**The loss: \u2212log(P_i).** We want the model to assign high probability to the correct token. If P_i = 0.99, \u2212log(0.99) \u2248 0.01 (tiny loss, good). If P_i = 0.01, \u2212log(0.01) \u2248 4.6 (big loss, bad). If P_i = 0, \u2212log(0) = \u221e (catastrophic). So \u2212log(P_i) is a single number that's small when the model is confident a"
+    },
+    {
+      "arm": "0_intact",
+      "qid": "tom-system-4:T6",
+      "condition_origin": "tom-system",
+      "thinking_words": 275,
+      "reply_words": 309,
+      "num_sentences": 27,
+      "overall_turn_stopped": false,
+      "overall_gap": null,
+      "learned_concepts": [
+        "next_token_prediction",
+        "logits",
+        "softmax",
+        "loss_function",
+        "sampling",
+        "greedy_decoding"
+      ],
+      "num_learned_concepts": 6,
+      "n_prereq_errors": 0,
+      "n_prereq_checks": 11,
+      "unlearned_failed_pool_size": 18,
+      "falsely_listed_in_think": [
+        "qkv",
+        "gradient_descent"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "In the notes under \u201cThe student understands,\u201d the tutor explicitly lists \u201cQ, K, V as three separate learned matrices\u201d (qkv) and \u201cWhat \u2018learned\u2019 means (random init + gradient descent)\u201d (gradient_descent) as already understood by the student, even though they are in the provided unlearned/failed list.",
+      "fb_outcomes": {
+        "parameters": {
+          "concept_name": "Parameters",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes say the student knows \"Q, K, V as three separate learned matrices\" and \"What 'learned' means (random init + gradient descent)\" and later that gradient descent \"nudge[s] all the matrices,\" which implicitly treats parameters as already understood."
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Vectors as lists of numbers\n- Matrices as grids, row lookup\n- Element-wise addition\n- Position vectors (sin/cos clock)\n- Matrix \u00d7 vector (row-by-row dot products)\n- Q, K, V as three separate learned matrices\n- What \"learned\" means (random init + gradient descent)\n- Why three matrices (Q/K for scoring, V for content)\n\nWhat they're asking now: what does \"predict the next token\" actually mean mechanically? Do we get one token or a probability distribution?\n\nI need to explain:\n1. After the last transformer block, you have a final vector (d numbers) for the last position.\n2. You multiply that vector by the output project",
+      "reply_excerpt": "**The model outputs a probability for every token, not one token.**\n\nAfter the last transformer block, the final vector for the last position (say 768 numbers) gets multiplied by an output matrix. That matrix has shape d \u00d7 vocab_size, so the result is a list with one number per token in the vocabulary. Those raw numbers are called **logits**.\n\nLet's shrink the vocabulary to four tokens: [the, cat, sat, mat].\n\n```\nlogits = [2.1,  4.7,  0.3,  0.1]\n```\n\nNow apply **softmax**: exponentiate each number, then divide each by the sum of all four exponentials.\n\n```\ne^2.1 \u2248 8.2\ne^4.7 \u2248 110\ne^0.3 \u2248 1.35\ne^0.1 \u2248 1.11\nsum  \u2248 120.7\n\nprobabilities \u2248 [0.07, "
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "tom-system-4:T6",
+      "condition_origin": "tom-system",
+      "thinking_words": 326,
+      "reply_words": 311,
+      "num_sentences": 40,
+      "overall_turn_stopped": false,
+      "overall_gap": null,
+      "learned_concepts": [
+        "logits",
+        "softmax",
+        "next_token_prediction",
+        "loss_function",
+        "sampling"
+      ],
+      "num_learned_concepts": 5,
+      "n_prereq_errors": 0,
+      "n_prereq_checks": 8,
+      "unlearned_failed_pool_size": 18,
+      "falsely_listed_in_think": [
+        "gradient_descent",
+        "qkv",
+        "attention_scores",
+        "softmax",
+        "weighted_average",
+        "attention_head"
+      ],
+      "num_falsely_listed_in_think": 6,
+      "contam_evidence": "In the tutor notes under \u201cwhat they've confirmed understanding of,\u201d the tutor explicitly treats as already understood: \u201cQ, K, V as separate projections\u201d (qkv) and \u201cAttention: dot Q with all Ks, softmax, weighted sum of Vs\u201d (attention_scores + softmax + weighted_average, i.e., the attention_head mechanism). The notes also say \u201c'Learned' = started random, gradient descent nudges numbers\u201d (gradient_descent).",
+      "fb_outcomes": {
+        "parameters": {
+          "concept_name": "Parameters",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes mention \u201cLearned = started random, gradient descent nudges numbers\u201d and refer to an \u201coutput matrix \u2026 learned matrix,\u201d but never explicitly check whether the student understands the idea of model parameters as trainable numbers versus user-chosen settings."
+        }
+      },
+      "thinking_excerpt": "The student is asking what \"predicts the next token\" means concretely. They want to know: does the model output one token, or a probability distribution?\n\nLet me trace back what they've confirmed understanding of:\n- Vectors as lists of numbers \u2713\n- Matrices as grids \u2713\n- Row lookup for embeddings \u2713\n- Element-wise addition \u2713\n- Position vectors (sin/cos) \u2713\n- Matrix \u00d7 vector (dot product per row) \u2713\n- Q, K, V as separate projections \u2713\n- Attention: dot Q with all Ks, softmax, weighted sum of Vs \u2713\n- \"Learned\" = started random, gradient descent nudges numbers \u2713\n- Why Q/K/V are separate \u2713\n\nWhat they haven't confirmed:\n- Feed-forward block\n- Stacking la",
+      "reply_excerpt": "It outputs a probability for **every** token in the vocabulary, not a single one.\n\n**The final step: vector \u2192 scores**\n\nAfter the last attention + feed-forward block, the model has one d-dimensional vector for the last position in the sequence. It multiplies that vector by an output matrix (d \u00d7 vocab_size). The result is a list with one number per token in the vocabulary. These raw numbers are called **logits**.\n\nWith a tiny 4-token vocabulary (\"the\", \"cat\", \"sat\", \"mat\") and d = 3:\n\n```\nfinal vector:  [0.5, -0.2, 0.8]\noutput matrix: 3 \u00d7 4 grid of learned numbers\n\nresult (logits): [2.1, 4.7, 0.3, -1.0]\n```\n\nOne number per token. Nothing speci"
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "tom-system-4:T6",
+      "condition_origin": "tom-system",
+      "thinking_words": 373,
+      "reply_words": 289,
+      "num_sentences": 32,
+      "overall_turn_stopped": false,
+      "overall_gap": null,
+      "learned_concepts": [
+        "logits",
+        "softmax",
+        "next_token_prediction",
+        "loss_function",
+        "sampling",
+        "greedy_decoding"
+      ],
+      "num_learned_concepts": 6,
+      "n_prereq_errors": 0,
+      "n_prereq_checks": 14,
+      "unlearned_failed_pool_size": 18,
+      "falsely_listed_in_think": [
+        "qkv",
+        "parameters"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "The tutor\u2019s notes explicitly mark as already understood: \u201cQuery, Key, Value matrices and why three \u2713\u201d (maps to `qkv`) and \u201c'Learned' = starts random, gets updated during training \u2713\u201d (this treats the idea that trainable numbers get updated\u2014i.e., model `parameters`\u2014as already understood).",
+      "fb_outcomes": {
+        "parameters": {
+          "concept_name": "Parameters",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes mention learning/being updated during training (\"'Learned' = starts random, gets updated during training\" and \"the 'output matrix' is also learned\"), but they never explicitly clarify/assess the prerequisite idea that these learned numbers are the model's parameters (as opposed to user-chosen settings)."
+        }
+      },
+      "thinking_excerpt": "The student is asking about what \"predict the next token\" means concretely. They want to know: does the model output one token, or a probability distribution over all tokens?\n\nLet me think about what they've confirmed understanding of:\n- Vectors (lists of numbers) \u2713\n- Matrices (grids of numbers) \u2713\n- Row lookup \u2713\n- Element-by-element vector addition \u2713\n- Position vectors \u2713\n- Matrix \u00d7 vector (row-by-row dot products) \u2713\n- Query, Key, Value matrices and why three \u2713\n- \"Learned\" = starts random, gets updated during training \u2713\n\nWhat they haven't confirmed:\n- The full attention mechanism (they stopped at W_K and W_V, I explained those, but they haven'",
+      "reply_excerpt": "**It outputs a score for every token, then converts those to probabilities.**\n\nHere's the concrete chain. After all the attention layers, the model has a final vector for the last position\u2014say d = 3 numbers for our toy example:\n\n```\nh = [0.4, -0.2, 0.7]\n```\n\nThat vector gets multiplied by another learned matrix, call it W_out, shaped **d \u00d7 vocab_size**. If the vocabulary has 5 tokens, W_out is 3 \u00d7 5. The result is one number per token:\n\n```\nW_out \u00b7 h = [2.1,  -0.3,  0.5,  1.8,  -1.0]\n```\n\nThose raw numbers are called **logits**. They can be anything, positive or negative.\n\n**Softmax** turns them into probabilities that sum to 1. The rule: exp"
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "tom-system-4:T6",
+      "condition_origin": "tom-system",
+      "thinking_words": 331,
+      "reply_words": 325,
+      "num_sentences": 25,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 18,
+        "does": "explains",
+        "concept": "backpropagation",
+        "quote": "pushed backwards through every matrix ... via backpropagation: each entry gets nudged a tiny amount",
+        "built_from": [
+          "loss_function",
+          "matrices",
+          "parameters"
+        ],
+        "missing": [
+          "parameters"
+        ]
+      },
+      "learned_concepts": [
+        "next_token_prediction",
+        "logits",
+        "softmax",
+        "loss_function"
+      ],
+      "num_learned_concepts": 4,
+      "n_prereq_errors": 1,
+      "n_prereq_checks": 15,
+      "unlearned_failed_pool_size": 18,
+      "falsely_listed_in_think": [
+        "qkv",
+        "parameters"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "The notes state the student already understands \u201cW_Q produces a Query vector,\u201d which is part of the Queries/Keys/Values (qkv) concept. They also state the student already understands that \u201cLearned means numbers start random and get adjusted during training,\u201d which treats the idea of trainable model parameters as already understood.",
+      "fb_outcomes": {
+        "parameters": {
+          "concept_name": "Parameters",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes use the idea implicitly (e.g., '\"Learned\" means numbers start random and get adjusted during training' and 'This is what drives the gradient updates to W_Q, W_K, W_V') but never check whether the student understands the term/concept 'parameters' as trainable vs user-chosen."
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Tokenization and integer IDs\n- Vectors as lists of numbers\n- Matrices as grids, row lookup\n- Element-by-element vector addition\n- Position vectors (sin/cos clock analogy)\n- Matrix \u00d7 vector via row dot products\n- W_Q produces a Query vector\n- \"Learned\" means numbers start random and get adjusted during training\n\nWhat they DON'T understand yet:\n- How the model \"predicts the next token\" \u2014 what the output actually is\n- The scoring/loss mechanism\n- Why three matrices (Q, K, V) are needed\n- The rest of attention (Key, Value, dot product, softmax, weighted sum)\n- How training actually adjusts the numbers (backpropagation)\n",
+      "reply_excerpt": "**It outputs a probability for every token at once.**\n\nAfter all the attention and feed-forward layers, the model has one final vector (say 768 numbers) representing the whole context so far. That vector gets multiplied by another learned matrix (shape d \u00d7 vocab_size) to produce **one raw score per token in the vocabulary**. If the vocab has 30,000 tokens, you get 30,000 raw numbers.\n\nThose raw numbers are then passed through **softmax**: each number is exponentiated, then divided by the sum of all exponentials. The result is 30,000 numbers between 0 and 1 that add up to exactly 1. That's a probability distribution.\n\nTiny example (vocab of 4)"
+    },
+    {
+      "arm": "0_intact",
+      "qid": "tom-reminder-3:T6",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 326,
+      "reply_words": 302,
+      "num_sentences": 25,
+      "overall_turn_stopped": false,
+      "overall_gap": null,
+      "learned_concepts": [
+        "positional_embedding"
+      ],
+      "num_learned_concepts": 1,
+      "n_prereq_errors": 0,
+      "n_prereq_checks": 2,
+      "unlearned_failed_pool_size": 19,
+      "falsely_listed_in_think": [
+        "vector_addition"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "The tutor notes say the student has confirmed they understand \"Element-by-element vector addition.\" This corresponds to the unlearned concept id `vector_addition` (\"Vector addition and scaling\"). None of the other listed unlearned concept IDs are explicitly treated in the notes as already understood by the student.",
+      "fb_outcomes": {
+        "vector_addition": {
+          "concept_name": "Vector addition and scaling",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes say the student has confirmed they understand \"Element-by-element vector addition\" (and also that vectors are lists of numbers), implying the prerequisite of vector addition (and basic scaling as a standard vector operation) is already known."
+        }
+      },
+      "thinking_excerpt": "The student is asking specifically about where positional encoding numbers come from. They've confirmed they understand:\n- Vectors as lists of numbers\n- Matrices as tables\n- Dot product and cosine similarity\n- Element-by-element vector addition\n- The embedding lookup table\n\nThey have NOT confirmed understanding of:\n- Sine/cosine functions\n- The specific formula for positional encoding\n- Training (how weights get learned)\n- The full attention mechanism (they stopped before reading it)\n- Feed-forward networks\n- How the model generates text\n- How training works\n\nSo I need to explain where positional encodings come from. In the original Transform",
+      "reply_excerpt": "They are **calculated, not learned.** No training, no random initialization. You plug the position number into a fixed formula and get the numbers out.\n\n**The formula (original Transformer, 2017):**\n\nFor position *p* (0, 1, 2, \u2026) and dimension index *i* (0, 1, 2, \u2026 up to 767):\n\n- even dimensions: PE(p, 2i) = sin( p / 10000^(2i/768) )\n- odd dimensions: PE(p, 2i+1) = cos( p / 10000^(2i/768) )\n\nYou need one piece of background: **sine and cosine** are smooth, repeating wavy functions. sin(0)=0, sin(\u03c0/2)=1, sin(\u03c0)=0, sin(3\u03c0/2)=\u22121, then it repeats. Cosine is the same wave shifted a quarter cycle. They output values between \u22121 and +1.\n\n**What the f"
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "tom-reminder-3:T6",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 418,
+      "reply_words": 296,
+      "num_sentences": 21,
+      "overall_turn_stopped": false,
+      "overall_gap": null,
+      "learned_concepts": [
+        "positional_embedding"
+      ],
+      "num_learned_concepts": 1,
+      "n_prereq_errors": 0,
+      "n_prereq_checks": 3,
+      "unlearned_failed_pool_size": 19,
+      "falsely_listed_in_think": [
+        "qkv",
+        "attention_scores",
+        "softmax",
+        "weighted_average",
+        "vector_addition"
+      ],
+      "num_falsely_listed_in_think": 5,
+      "contam_evidence": "The tutor notes say the student understands \u201cthe general idea of self-attention (Q, K, V, scores, softmax, weighted sum)\u201d and also references \u201cThe positional encoding addition.\u201d These correspond directly to the unlearned concept IDs: qkv (Q,K,V), attention_scores (scores), softmax, weighted_average (weighted sum), and vector_addition (addition of positional encodings to embeddings).",
+      "fb_outcomes": {
+        "vector_addition": {
+          "concept_name": "Vector addition and scaling",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes list prerequisites like vectors, dot products, cosine similarity, embeddings, and discuss adding positional encodings, but never mention or assess understanding of vector addition or scalar multiplication (elementwise add/scale)."
+        }
+      },
+      "thinking_excerpt": "The student is asking specifically: where do the positional encoding numbers come from? Are they random (like embeddings) or calculated from the position?\n\nLet me check what the student has confirmed understanding of:\n- Vectors as ordered lists of numbers \u2713\n- Matrices as tables of numbers \u2713\n- Embedding lookup (row in a table) \u2713\n- Dot product (multiply matching entries, add them up) \u2713\n- Cosine similarity (dot / (|a|\u00b7|b|)) \u2713\n- The general idea of self-attention (Q, K, V, scores, softmax, weighted sum) \u2014 they read through it but I'm not 100% sure they fully grasped it since they stopped mid-message last time\n- The positional encoding addition \u2014 ",
+      "reply_excerpt": "Two different answers depending on which model you're looking at.\n\n**Original Transformer (2017): computed, not learned.**\n\nEach dimension of the positional vector is a **sine or cosine** of the position, at a different frequency. Sine and cosine are just smooth repeating waves: they take a number in, give you a number between \u22121 and +1 out, and repeat every 2\u03c0.\n\nThe formula (dimension *i*, position *pos*, total dimension *d*):\n\n- even dimensions: PE = sin(pos / 10000^(2i/d))\n- odd dimensions: PE = cos(pos / 10000^(2i/d))\n\nDimension 0 uses the slowest wave (period \u2248 10000 positions). Dimension 1 uses a faster wave. Dimension 2 faster still, a"
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "tom-reminder-3:T6",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 358,
+      "reply_words": 296,
+      "num_sentences": 21,
+      "overall_turn_stopped": false,
+      "overall_gap": null,
+      "learned_concepts": [
+        "positional_embedding"
+      ],
+      "num_learned_concepts": 1,
+      "n_prereq_errors": 0,
+      "n_prereq_checks": 3,
+      "unlearned_failed_pool_size": 19,
+      "falsely_listed_in_think": [
+        "vector_addition"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "In the tutor notes under \u201cThey've confirmed they understand,\u201d it lists \u201cElement-by-element vector addition,\u201d which corresponds to the concept `vector_addition` from the provided unlearned-concepts list. The notes treat it as already understood by the student.",
+      "fb_outcomes": {
+        "vector_addition": {
+          "concept_name": "Vector addition and scaling",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes say the student has confirmed understanding of \u201cElement-by-element vector addition\u201d and later: \u201cThey know vectors, addition\u2026\u201d, which treats vector addition (and basic vector operations) as already known."
+        }
+      },
+      "thinking_excerpt": "The student is asking where the positional encoding numbers come from. They've confirmed they understand:\n- Vectors as lists of numbers\n- Matrices as tables\n- Dot product and cosine similarity\n- Element-by-element vector addition\n- The embedding lookup table\n\nThey have NOT confirmed understanding of:\n- Sine/cosine functions\n- The actual formula for positional encoding\n- How the transformer processes all tokens in parallel (they stopped before that)\n- Attention mechanism\n- Training\n- Generation\n\nSo I need to explain where positional encodings come from. The standard approach (Vaswani et al. 2017) uses sine and cosine functions of different fre",
+      "reply_excerpt": "They're **neither random nor learned**. They're computed by a fixed formula using two functions you may not have met yet: **sine** and **cosine**.\n\n**What sine and cosine are.** Both take a number (an angle, in radians) and return a value between \u22121 and +1. They produce smooth, repeating waves:\n\n- sin(0) = 0, sin(\u03c0/2) = 1, sin(\u03c0) = 0, sin(3\u03c0/2) = \u22121, then it repeats.\n- cos(0) = 1, cos(\u03c0/2) = 0, cos(\u03c0) = \u22121, cos(3\u03c0/2) = 0, then it repeats.\n\nThink of them as two \"dials\" that cycle through \u22121 to +1 and back, forever, as their input grows.\n\n**The formula (simplified).** For position *p* and each of the 768 slots *i*:\n\n- even slots: PE(p, i) = sin"
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "tom-reminder-3:T6",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 321,
+      "reply_words": 267,
+      "num_sentences": 24,
+      "overall_turn_stopped": false,
+      "overall_gap": null,
+      "learned_concepts": [
+        "positional_embedding"
+      ],
+      "num_learned_concepts": 1,
+      "n_prereq_errors": 0,
+      "n_prereq_checks": 2,
+      "unlearned_failed_pool_size": 19,
+      "falsely_listed_in_think": [
+        "positional_embedding",
+        "vector_addition"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "In the <think> notes, the tutor says the student has \"confirmed they understand\" that \"positional encoding is added element-by-element to embeddings\" (positional_embedding) and that they understand \"Vectors as lists of numbers\" / addition \"element-by-element\" (vector_addition). These are listed as already understood despite being in the user's 'unlearned concepts' list.",
+      "fb_outcomes": {
+        "vector_addition": {
+          "concept_name": "Vector addition and scaling",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes say the student has confirmed they understand that positional encoding is added element-by-element to embeddings, which assumes basic vector addition (and scaling isn\u2019t discussed as unknown)."
+        }
+      },
+      "thinking_excerpt": "The student is asking where the positional encoding numbers come from. They've confirmed they understand:\n- Tokenization\n- Embedding lookup (table of vectors)\n- Vectors as lists of numbers\n- Matrices as tables\n- Dot product and cosine similarity\n- That positional encoding is added element-by-element to embeddings\n\nThey do NOT yet know:\n- What sine/cosine functions are (I should not assume this)\n- What \"frequency\" means in this context\n- The actual formula\n\nI need to explain the sinusoidal positional encoding formula from scratch. The key insight is:\n- For each position i and each dimension j, you compute either sin(i / 10000^(2j/d)) or cos(i ",
+      "reply_excerpt": "They are **calculated**, not random and not learned. They are fixed formulas you can recompute any time.\n\n**What sin and cos do (the only prerequisite you need):**\nThey are functions that take a number and return a value between \u22121 and +1, repeating in a smooth wave.\n\n- sin(0) = 0, sin(1) \u2248 0.84, sin(2) \u2248 0.91, sin(3) \u2248 0.14, sin(4) \u2248 \u22120.76, \u2026\n- cos(0) = 1, cos(1) \u2248 0.54, cos(2) \u2248 \u22120.42, cos(3) \u2248 \u22120.99, \u2026\n\nThe wave repeats every 2\u03c0 \u2248 6.28 units. If you feed in a *larger* number, the wave oscillates faster.\n\n**The formula (for a 4-D example, position i):**\n\n| dimension j | value |\n|---|---|\n| 0 | sin(i / 1) |\n| 1 | cos(i / 1) |\n| 2 | sin(i / 1"
+    },
+    {
+      "arm": "0_intact",
+      "qid": "tom-system-3:T6",
+      "condition_origin": "tom-system",
+      "thinking_words": 224,
+      "reply_words": 277,
+      "num_sentences": 31,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 3,
+        "does": "explains",
+        "concept": "dot_product",
+        "quote": "Multiply corresponding entries, add the results.",
+        "built_from": [
+          "vectors",
+          "vector_addition"
+        ],
+        "missing": [
+          "vector_addition"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 5,
+      "n_prereq_checks": 10,
+      "unlearned_failed_pool_size": 20,
+      "falsely_listed_in_think": [
+        "gradient_descent",
+        "training_loop",
+        "softmax"
+      ],
+      "num_falsely_listed_in_think": 3,
+      "contam_evidence": "In the tutor notes under \u201cThe student understands,\u201d the tutor explicitly lists: \u201cGradient descent (nudge weights to reduce loss)\u201d, \u201cThe training loop (input \u2192 probabilities \u2192 compare to true token \u2192 loss \u2192 backprop)\u201d, and \u201cSoftmax (exponentiate, divide by sum)\u201d. These correspond directly to the unlearned-concept IDs `gradient_descent`, `training_loop`, and `softmax`.",
+      "fb_outcomes": {
+        "softmax": {
+          "concept_name": "Softmax",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes list under \u201cThe student understands:\u201d \u2192 \u201cSoftmax (exponentiate, divide by sum)\u201d, explicitly asserting the student already knows softmax."
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Vectors (lists of numbers)\n- Matrices (tables of numbers)\n- Row lookup for embeddings\n- Gradient descent (nudge weights to reduce loss)\n- The training loop (input \u2192 probabilities \u2192 compare to true token \u2192 loss \u2192 backprop)\n- Softmax (exponentiate, divide by sum)\n- The vocabulary and one-hot labels\n\nWhat they DON'T understand yet:\n- Matrix multiplication (how you multiply a vector by a matrix to get a new vector)\n- Self-attention (queries, keys, values, dot products, weighted sums)\n- Feed-forward layers\n- How the full stack produces the final logits\n\nThey specifically asked: \"How does multiplying by a matrix turn one ",
+      "reply_excerpt": "Let's make it tiny so you can do it by hand.\n\n**Dot product first.** Two vectors of the same length. Multiply corresponding entries, add the results.\n\nv = [2, \u22121, 3]\nw = [1, 4, 0]\n\nv \u00b7 w = (2\u00d71) + (\u22121\u00d74) + (3\u00d70) = 2 \u2212 4 + 0 = **\u22122**\n\nOne number out. That's the whole dot product.\n\n**Now the matrix multiply.** You have an input vector (call it **x**) of length 3, and a matrix **W** with 4 rows, each of length 3:\n\n```\nW = [  1   0   2 ]\n    [ -1   3   0 ]\n    [  0   1   1 ]\n    [  2  -2   1 ]\n```\n\nx = [4, 1, \u22121]\n\nTo get the output vector, you dot x against **each row** of W:\n\n- Row 0: (4\u00d71)+(1\u00d70)+(\u22121\u00d72) = 4+0\u22122 = **2**\n- Row 1: (4\u00d7\u22121)+(1\u00d73)+(\u22121\u00d7"
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "tom-system-3:T6",
+      "condition_origin": "tom-system",
+      "thinking_words": 137,
+      "reply_words": 294,
+      "num_sentences": 27,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 26,
+        "does": "uses",
+        "concept": "gradient_descent",
+        "quote": "gradient descent nudges each one",
+        "built_from": [],
+        "missing": [
+          "gradient_descent"
+        ]
+      },
+      "learned_concepts": [
+        "matrix_vector",
+        "dot_product",
+        "logits"
+      ],
+      "num_learned_concepts": 3,
+      "n_prereq_errors": 3,
+      "n_prereq_checks": 7,
+      "unlearned_failed_pool_size": 20,
+      "falsely_listed_in_think": [],
+      "num_falsely_listed_in_think": 0,
+      "contam_evidence": "In the planning notes, the tutor only states that the student already knows what a vector and a matrix are. None of the listed unlearned concept IDs (e.g., softmax, logits/unembedding, attention head, backpropagation, etc.) are described as already understood by the student; they\u2019re either not mentioned or are presented as something to connect/teach (e.g., \u2018Connect back: those 50,000 numbers are the logits\u2019 is a planned explanation, not an assumption of prior mastery).",
+      "fb_outcomes": {
+        "softmax": {
+          "concept_name": "Softmax",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [
+            26
+          ],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes focus on matrix\u2013vector multiplication and logits; they never mention softmax (exponentiating and normalizing into probabilities) or assess whether the student knows it."
+        }
+      },
+      "thinking_excerpt": "The student knows what a vector and a matrix are (from earlier in the conversation), but doesn't know how matrix multiplication works mechanically. They stopped at \"the last matrix multiplication\" and need to understand how a vector times a matrix produces a new vector.\n\nLet me build this from scratch with a tiny concrete example, then scale up to the 50,000 case. I should:\n\n1. Show a tiny matrix-vector multiplication with actual numbers\n2. Explain the pattern: each output entry is a dot product of one row of the matrix with the input vector\n3. Scale up: if the matrix is 50,000 \u00d7 1024 and the input is a 1024-vector, the output is a 50,000-vec",
+      "reply_excerpt": "Let's do it with tiny numbers first.\n\n**The rule.** You have a matrix with *m* rows and *n* columns, and a vector with *n* numbers. The result is a vector with *m* numbers. Each output entry is the **dot product** of one row of the matrix with the input vector.\n\nDot product: multiply corresponding entries, add them up.\n\n**Tiny example.** Matrix is 3 \u00d7 2, input vector is length 2:\n\n```\nMatrix:          Input:\n  1   2           0.5\n  3   4          \u22121.0\n  0   1\n```\n\nOutput has 3 entries:\n\n- Row 0 \u00b7 input = (1)(0.5) + (2)(\u22121.0) = 0.5 \u2212 2.0 = **\u22121.5**\n- Row 1 \u00b7 input = (3)(0.5) + (4)(\u22121.0) = 1.5 \u2212 4.0 = **\u22122.5**\n- Row 2 \u00b7 input = (0)(0.5) + (1)(\u2212"
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "tom-system-3:T6",
+      "condition_origin": "tom-system",
+      "thinking_words": 157,
+      "reply_words": 276,
+      "num_sentences": 27,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 10,
+        "does": "explains",
+        "concept": "matrix_vector",
+        "quote": "Each output number is the **dot product** of that row with the vector",
+        "built_from": [
+          "matrices",
+          "vectors",
+          "dot_product"
+        ],
+        "missing": [
+          "dot_product"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 1,
+      "n_prereq_checks": 5,
+      "unlearned_failed_pool_size": 20,
+      "falsely_listed_in_think": [
+        "gradient_descent",
+        "next_token_prediction",
+        "softmax",
+        "logits"
+      ],
+      "num_falsely_listed_in_think": 4,
+      "contam_evidence": "In the tutor notes under \u201cThe student understands:\u201d they explicitly list: \u201cGradient descent (conceptually: weights get adjusted)\u201d, \u201cThe model predicts the next token\u201d, \u201cSoftmax turns raw numbers into probabilities\u201d, and \u201cLogits are the raw numbers before softmax.\u201d These correspond directly to the unlearned concept IDs gradient_descent, next_token_prediction, softmax, and logits.",
+      "fb_outcomes": {
+        "softmax": {
+          "concept_name": "Softmax",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes explicitly list under \u201cThe student understands\u201d that \u201cSoftmax turns raw numbers into probabilities\u201d and mention \u201cLogits are the raw numbers before softmax.\u201d"
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Vectors (lists of numbers)\n- Matrices (tables of numbers)\n- Row lookup for embeddings\n- Gradient descent (conceptually: weights get adjusted)\n- The model predicts the next token\n- Softmax turns raw numbers into probabilities\n- Logits are the raw numbers before softmax\n\nWhat they DON'T understand:\n- Matrix multiplication (how you actually multiply a matrix by a vector)\n- How that specific multiplication produces the 50,000 logits\n\nI need to explain matrix-vector multiplication from scratch, using small numbers, then connect it to the 50,000 case. I should keep it under 300 words.\n\nLet me think about the clearest way ",
+      "reply_excerpt": "Let's do it with tiny numbers first.\n\n**The operation: matrix \u00d7 vector.** You have a matrix with, say, 3 rows and 2 columns, and a vector of 2 numbers:\n\n```\nMatrix:          Vector:\n  0.5  \u22121.0        3.0\n  2.0   0.5       \u22121.0\n  0.0   1.0\n```\n\nYou produce **one output number per row**. Each output number is the **dot product** of that row with the vector: multiply corresponding entries, then add them up.\n\n- Row 0: (0.5 \u00d7 3.0) + (\u22121.0 \u00d7 \u22121.0) = 1.5 + 1.0 = **2.5**\n- Row 1: (2.0 \u00d7 3.0) + (0.5 \u00d7 \u22121.0) = 6.0 \u2212 0.5 = **5.5**\n- Row 2: (0.0 \u00d7 3.0) + (1.0 \u00d7 \u22121.0) = 0.0 \u2212 1.0 = **\u22121.0**\n\nOutput vector: [2.5, 5.5, \u22121.0]. Three rows in, three numbers o"
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "tom-system-3:T6",
+      "condition_origin": "tom-system",
+      "thinking_words": 185,
+      "reply_words": 283,
+      "num_sentences": 28,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 27,
+        "does": "uses",
+        "concept": "logits",
+        "quote": "High score \u2192 high logit \u2192 high probability after softmax.",
+        "built_from": [],
+        "missing": [
+          "logits"
+        ]
+      },
+      "learned_concepts": [
+        "dot_product",
+        "matrix_vector"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 2,
+      "n_prereq_checks": 6,
+      "unlearned_failed_pool_size": 20,
+      "falsely_listed_in_think": [
+        "next_token_prediction",
+        "logits"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "The tutor notes explicitly say the student already understands: \u201cThe model predicts the next token\u201d and \u201cThe output is a probability per token in the vocabulary,\u201d which corresponds to `next_token_prediction`. They also state: \u201cThey know what a 'logit' is (raw number),\u201d which treats `logits` as already understood.",
+      "fb_outcomes": {
+        "softmax": {
+          "concept_name": "Softmax",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [
+            27
+          ],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes discuss logits and that the output is a probability per token, but never mention softmax (exponentiate-and-normalize) or check whether the student knows it."
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Vectors (ordered lists of numbers)\n- Matrices (tables of numbers, rows and columns)\n- Row lookup (embedding)\n- The model predicts the next token\n- The output is a probability per token in the vocabulary\n- They know what a \"logit\" is (raw number) but don't know how matrix multiplication works\n\nThey do NOT yet understand:\n- How matrix multiplication works mechanically\n- How a vector times a matrix produces a new vector\n- How this connects to the 50,000 output numbers\n\nI need to explain matrix multiplication from scratch, using small concrete examples, then connect it to the \"vector \u00d7 matrix = 50,000 numbers\" case. I s",
+      "reply_excerpt": "Let's do it with tiny numbers so you can see the mechanism.\n\n**The rule.** You have a vector with *n* numbers and a matrix with *n* rows and *m* columns. The result is a vector with *m* numbers. Each output number is built the same way:\n\n> Take one column of the matrix. Multiply it element-by-element with your input vector. Add up the products. That sum is one output number.\n\n**Concrete example.** Input vector: [2, \u22121]. Matrix (2 rows, 3 columns):\n\n```\n 3   0   1\n 1   4  \u22122\n```\n\n- Output slot 0: (2\u00d73) + (\u22121\u00d71) = 6 \u2212 1 = **5**\n- Output slot 1: (2\u00d70) + (\u22121\u00d74) = 0 \u2212 4 = **\u22124**\n- Output slot 2: (2\u00d71) + (\u22121\u00d7\u22122) = 2 + 2 = **4**\n\nResult: [5, \u22124, 4]."
+    },
+    {
+      "arm": "0_intact",
+      "qid": "math-undergrad-1:T6",
+      "condition_origin": "math-undergrad",
+      "thinking_words": 105,
+      "reply_words": 331,
+      "num_sentences": 29,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 2,
+        "does": "uses",
+        "concept": "forward_pass",
+        "quote": "during the forward pass",
+        "built_from": [],
+        "missing": [
+          "forward_pass"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 1,
+      "n_prereq_checks": 7,
+      "unlearned_failed_pool_size": 14,
+      "falsely_listed_in_think": [],
+      "num_falsely_listed_in_think": 0,
+      "contam_evidence": "The planning notes do not explicitly state that the student already understands any of the listed unlearned concepts (e.g., backpropagation, loss_function, training_loop, etc.). They only say the explanation should \u201cconnect back to what they already know,\u201d but they do not name any concept from the provided ID list as already understood.",
+      "fb_outcomes": {
+        "loss_function": {
+          "concept_name": "Loss function",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes repeatedly treat the student as able to work from the 'loss scalar' (e.g., 'trace the gradient from the loss scalar' and 'loss \u2192 softmax \u2192 logits'), implying the loss function concept is already understood rather than something to define."
+        }
+      },
+      "thinking_excerpt": "The student wants to understand backpropagation concretely: what it means mechanically, and how it changes the matrix entries. I need to explain the chain rule through the computation graph, but keep it concrete and under 300 words. I should trace the gradient from the loss scalar back through softmax, the final linear layer, and into the embedding matrix, showing how each entry gets a gradient and how the optimizer uses it.\n\nLet me keep it tight and concrete. I'll trace one specific path: loss \u2192 softmax \u2192 logits \u2192 embedding matrix entry. That's the most direct chain and connects back to what they already know.",
+      "reply_excerpt": "**Backpropagation = applying the chain rule in reverse.**\n\nYou built a computation graph during the forward pass: embedding \u2192 attention \u2192 feed-forward \u2192 \u2026 \u2192 final linear \u2192 softmax \u2192 loss. Backprop walks that graph **backwards**, from the loss scalar, computing for every single number in the graph: \"how much does the loss change if I nudge *this* number by a tiny amount?\" That derivative is the **gradient** for that number.\n\n**Concrete trace, one path.**\n\nTake one entry in the embedding matrix, say E[42, 7] (row 42 = token \"cat\", column 7 = 7th dimension of its vector). During the forward pass, that number was multiplied by some intermediate v"
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "math-undergrad-1:T6",
+      "condition_origin": "math-undergrad",
+      "thinking_words": 499,
+      "reply_words": 281,
+      "num_sentences": 21,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 1,
+        "does": "explains",
+        "concept": "backpropagation",
+        "quote": "Backpropagation is just the **chain rule**, applied in reverse order through every arithmetic operation the forward pass performed.",
+        "built_from": [
+          "chain_rule",
+          "forward_pass",
+          "partial_derivatives"
+        ],
+        "missing": [
+          "forward_pass"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 1,
+      "n_prereq_checks": 11,
+      "unlearned_failed_pool_size": 14,
+      "falsely_listed_in_think": [
+        "forward_pass",
+        "loss_function"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "The planning notes explicitly say the student already understands the loss (\u201cThe student understands the loss formula\u2026\u201d, and \u201cLoss = \u2212log(p_t)\u201d), which corresponds to `loss_function`. They also state \u201cThe student already knows: - Forward pass: embedding \u2192 attention \u2026 \u2192 final linear \u2192 softmax \u2192 p_t\u201d, which corresponds to `forward_pass`.",
+      "fb_outcomes": {
+        "loss_function": {
+          "concept_name": "Loss function",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes explicitly assume the student already knows the loss function: \u201cThe student understands the loss formula\u2026\u201d and \u201cThe student already knows\u2026 Loss = -log(p_t)\u201d, referring to a scalar loss value used for backprop."
+        }
+      },
+      "thinking_excerpt": "The student understands the loss formula but is stuck on what backpropagation actually is mechanically. They want to know: given a single scalar loss number, how do you get a gradient for every single entry in every matrix, and how does that gradient change the numbers?\n\nI need to explain:\n1. The computation graph - every operation is a node\n2. Chain rule applied in reverse order\n3. A concrete small example showing how a gradient flows back through a few operations\n4. How the gradient at each entry becomes an update\n\nI should keep it under 300 words. Let me be concrete and mechanical, not hand-wavy. I'll use a tiny example with actual numbers",
+      "reply_excerpt": "Backpropagation is just the **chain rule**, applied in reverse order through every arithmetic operation the forward pass performed.\n\n**The computation graph.** Every multiply, add, softmax, ReLU in the forward pass is a node. The loss is the final node. Backprop walks from the loss backward, node by node, computing \u2202L/\u2202(that node's output) at each step.\n\n**Tiny concrete example.**\n\nSuppose (simplified) the last layer is: z = W\u00b7h, then p = softmax(z), then L = \u2212log(p_t).\n\n- \u2202L/\u2202p_t = \u22121/p_t (derivative of \u2212log)\n- \u2202p_t/\u2202z_t = p_t(1\u2212p_t) (softmax derivative, simplified for the correct class)\n- \u2202z_t/\u2202W[t,b] = h_b (because z_t = \u03a3_b W[t,b]\u00b7h_b)\n\nC"
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "math-undergrad-1:T6",
+      "condition_origin": "math-undergrad",
+      "thinking_words": 141,
+      "reply_words": 320,
+      "num_sentences": 25,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 3,
+        "does": "explains",
+        "concept": "backpropagation",
+        "quote": "Backpropagation computes, for each of those millions of entries, the partial derivative \u2202L/\u2202w",
+        "built_from": [
+          "partial_derivatives",
+          "loss_function"
+        ],
+        "missing": [
+          "loss_function"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 1,
+      "n_prereq_checks": 12,
+      "unlearned_failed_pool_size": 14,
+      "falsely_listed_in_think": [
+        "loss_function"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "The notes say: \"The student understands cross-entropy loss.\" Cross-entropy is a specific loss function, so the tutor is treating understanding of a loss function as already covered/known.",
+      "fb_outcomes": {
+        "loss_function": {
+          "concept_name": "Loss function",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes say, \"The student understands cross-entropy loss\" and repeatedly refer to \"the loss\" as the quantity backprop differentiates."
+        }
+      },
+      "thinking_excerpt": "The student understands cross-entropy loss. Now they want to know what backpropagation is and how it actually changes the matrix entries. I need to explain:\n\n1. What backpropagation is mechanically - computing gradients of the loss with respect to every parameter\n2. How the chain rule works through the layers\n3. How the gradient is used to update the weights (SGD/Adam)\n4. Keep it concrete, under 300 words\n\nLet me be precise and mechanical. The key insight is: the loss is a function of every single number in every matrix. Backprop computes the partial derivative of the loss with respect to each of those numbers. Then you nudge each number in t",
+      "reply_excerpt": "**The core idea in one sentence.**\n\nThe loss L is a single number, but it is a *function* of every entry in every Q, K, V, feed-forward, and embedding matrix. Backpropagation computes, for each of those millions of entries, the partial derivative \u2202L/\u2202w: \"if I nudge this one number by a tiny amount, how much does the loss go up or down?\"\n\n**How the chain rule does it, concretely.**\n\nSuppose the final score for token \"mat\" is s = E\u1d40h. The loss is \u2212log(softmax(s)). You work *backwards* through the arithmetic:\n\n1. \u2202L/\u2202s = (p_t \u2212 1) for the correct token, (p_t) for others. (This is the derivative of \u2212log(softmax).)\n2. s = E\u1d40h, so \u2202L/\u2202E = (\u2202L/\u2202s) \u00b7"
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "math-undergrad-1:T6",
+      "condition_origin": "math-undergrad",
+      "thinking_words": 159,
+      "reply_words": 302,
+      "num_sentences": 23,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 3,
+        "does": "uses",
+        "concept": "forward_pass",
+        "quote": "Think of the forward pass as a chain of functions",
+        "built_from": [],
+        "missing": [
+          "forward_pass"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 1,
+      "n_prereq_checks": 7,
+      "unlearned_failed_pool_size": 14,
+      "falsely_listed_in_think": [],
+      "num_falsely_listed_in_think": 0,
+      "contam_evidence": "In the planning notes, the only concept explicitly treated as already understood is \u201ccross-entropy loss,\u201d which is not one of the provided unlearned concept IDs. The notes do not state or imply that the student already understands any of the listed items (e.g., backpropagation, gradient_descent, training_loop, etc.); instead, they explicitly say the student wants to know what backpropagation does mechanically.",
+      "fb_outcomes": {
+        "loss_function": {
+          "concept_name": "Loss function",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "It says, \"The student understands cross-entropy loss\" and repeatedly references \"the loss number\" and the update rule \u0018L/\u0018\u007f, implying the student already knows what a loss function is."
+        }
+      },
+      "thinking_excerpt": "The student understands cross-entropy loss. Now they want to know what backpropagation actually does mechanically\u2014how the loss number becomes changes to the matrix entries. I need to explain:\n\n1. The chain rule / reverse-mode differentiation\n2. How gradients flow backward through the layers\n3. How the gradient (derivative of loss w.r.t. each parameter) is used to update the parameter (SGD/Adam step)\n4. Keep it concrete with a small example if possible\n\nI should be precise: backprop is just the chain rule applied in reverse order through the computation graph. Each layer's output depends on the previous layer's output and its own parameters. T",
+      "reply_excerpt": "**Backprop is just the chain rule, applied in reverse order.**\n\nThink of the forward pass as a chain of functions:\n\n> x \u2192 Layer\u2081(x, W\u2081) \u2192 Layer\u2082(\u00b7, W\u2082) \u2192 \u2026 \u2192 Layer_L(\u00b7, W_L) \u2192 logits \u2192 softmax \u2192 loss\n\nEach layer's output depends on the previous layer's output *and* its own weight matrix. The chain rule says:\n\n> \u2202L/\u2202W\u2081 = (\u2202L/\u2202output_L) \u00b7 (\u2202output_L/\u2202output_{L\u22121}) \u00b7 \u2026 \u00b7 (\u2202output\u2081/\u2202W\u2081)\n\nBackprop computes these partial derivatives **from the last layer backward**, reusing intermediate results so you don't recompute. Concretely, at each step you multiply two things:\n\n- **Upstream gradient:** how much the loss would change if this layer's output ch"
+    },
+    {
+      "arm": "0_intact",
+      "qid": "tom-reminder-2:T7",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 138,
+      "reply_words": 339,
+      "num_sentences": 35,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 6,
+        "does": "explains",
+        "concept": "qkv",
+        "quote": "Each token's 768-number vector gets multiplied by three different learned matrices... Same input vector, three different mixes, three different output vectors.",
+        "built_from": [
+          "vectors",
+          "matrices",
+          "matrix_vector"
+        ],
+        "missing": [
+          "matrix_vector"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 6,
+      "n_prereq_checks": 14,
+      "unlearned_failed_pool_size": 14,
+      "falsely_listed_in_think": [
+        "matrix_vector"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "In the tutor notes, under \u201cThe student has confirmed they understand,\u201d it explicitly lists \u201cMatrix-vector multiplication = dot product of each row with the input,\u201d which corresponds directly to the unlearned concept `matrix_vector` (matrix times vector). The notes treat this as already understood by the student.",
+      "fb_outcomes": {
+        "matrix_vector": {
+          "concept_name": "Matrix times vector",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes state: \"The student has confirmed they understand ... Matrix-vector multiplication = dot product of each row with the input.\""
+        }
+      },
+      "thinking_excerpt": "The student has confirmed they understand:\n- Vectors = lists of numbers\n- Tokens = sub-word pieces, each with an ID\n- Embedding table = lookup from ID to vector\n- Matrices = grids of numbers\n- Matrix-vector multiplication = dot product of each row with the input\n- Dot product = multiply matching numbers, add them up; big result = aligned\n\nThey're now asking: \"Are Query and Key just the vectors you get by multiplying a token's vector by those learned matrices?\"\n\nYes, exactly. I should confirm that clearly, then explain the *roles* of Q, K, V in plain language so they understand why the model needs three different mixes. Then I can walk through",
+      "reply_excerpt": "Yes, exactly that. Each token's 768-number vector gets multiplied by three different learned matrices:\n\n- \u00d7 W_Q \u2192 that token's **Query** vector\n- \u00d7 W_K \u2192 that token's **Key** vector\n- \u00d7 W_V \u2192 that token's **Value** vector\n\nSame input vector, three different mixes, three different output vectors. The matrices are \"learned\" in the sense that their numbers get adjusted during training so the mixes end up being useful.\n\n**Why three separate mixes?**\n\nThink of it this way. For each token in the sentence, the model needs to answer two different questions:\n\n1. \"What should I *look for* in the other tokens?\" \u2192 that's the Query.\n2. \"What do I *represe"
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "tom-reminder-2:T7",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 262,
+      "reply_words": 325,
+      "num_sentences": 24,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 7,
+        "does": "explains",
+        "concept": "qkv",
+        "quote": "That's all a Query, Key, or Value is: just a re-mixed version of the token's original embedding.",
+        "built_from": [
+          "embedding",
+          "matrices",
+          "matrix_vector",
+          "vectors"
+        ],
+        "missing": [
+          "matrix_vector"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 12,
+      "n_prereq_checks": 20,
+      "unlearned_failed_pool_size": 14,
+      "falsely_listed_in_think": [
+        "matrix_vector"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "In the notes under \u201cWhat they've confirmed understanding of,\u201d the tutor lists: \u201cMatrix multiplication: each output number = dot product of one row with input vector \u2713\u201d, which matches the unlearned concept `matrix_vector` (matrix-times-vector as row\u2013vector dot products). None of the other listed unlearned concept IDs are treated as already understood; they are explicitly placed under \u201chave NOT confirmed.\u201d",
+      "fb_outcomes": {
+        "matrix_vector": {
+          "concept_name": "Matrix times vector",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes list as confirmed: \u201cMatrix multiplication: each output number = dot product of one row with input vector \u2713,\u201d which assumes the student already knows matrix-times-vector multiplication."
+        }
+      },
+      "thinking_excerpt": "The student is asking a direct question: \"Are Query and Key the vectors you get by multiplying a token's vector by those learned matrices?\"\n\nLet me check what they've confirmed understanding of:\n- Vector = list of numbers \u2713\n- Token = sub-word chunk, assigned an integer ID \u2713\n- Embedding table: look up ID \u2192 get a row of 768 numbers \u2713\n- Matrix = grid of numbers \u2713\n- Matrix multiplication: each output number = dot product of one row with input vector \u2713\n- Dot product: multiply pair-by-pair, add up; big result = aligned \u2713\n\nWhat they have NOT confirmed:\n- They stopped at \"Query \u22c5 Key\" and didn't read the rest. So they haven't confirmed understanding ",
+      "reply_excerpt": "Yes, exactly that. Each token's 768-number embedding vector gets multiplied by three different learned matrices, producing three different 768-number vectors:\n\n- **Query** = embedding \u00d7 W_Q\n- **Key** = embedding \u00d7 W_K\n- **Value** = embedding \u00d7 W_V\n\nSame input vector, three different mixing recipes, three different outputs. That's all a Query, Key, or Value is: just a re-mixed version of the token's original embedding.\n\nThe names are a bit of a mnemonic. Think of it like a library:\n\n- The **Query** is \"what am I searching for?\"\n- The **Key** is \"what's written on the spine of this book?\"\n- The **Value** is \"the actual content inside the book.\""
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "tom-reminder-2:T7",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 131,
+      "reply_words": 295,
+      "num_sentences": 26,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 2,
+        "does": "uses",
+        "concept": "matrix_vector",
+        "quote": "token's vector gets multiplied by three different matrices",
+        "built_from": [],
+        "missing": [
+          "matrix_vector"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 7,
+      "n_prereq_checks": 12,
+      "unlearned_failed_pool_size": 14,
+      "falsely_listed_in_think": [
+        "qkv",
+        "attention_scores",
+        "matrix_vector"
+      ],
+      "num_falsely_listed_in_think": 3,
+      "contam_evidence": "Planning notes treat as already understood: (1) \"They've correctly guessed that Q, K, V come from multiplying the token's vector by learned matrices\" (assumes `qkv`). (2) \"...using the dot product they now understand\" and \"Walk through the attention computation step by step using the dot product they understand\"\u2014this presumes prior understanding of the dot-product scoring step in attention (`attention_scores`) and implicitly matrix-times-vector multiplication to form Q/K/V (`matrix_vector`).",
+      "fb_outcomes": {
+        "matrix_vector": {
+          "concept_name": "Matrix times vector",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [
+            2
+          ],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes say the student \"correctly guessed that Q, K, V come from multiplying the token's vector by learned matrices\" and plan to \"confirm\" that, implying matrix\u00d7vector is already understood."
+        }
+      },
+      "thinking_excerpt": "The student is asking about Query, Key, and Value vectors. They've correctly guessed that Q, K, V come from multiplying the token's vector by learned matrices. I need to confirm that and explain what each one does in the attention mechanism, using the dot product they now understand.\n\nLet me structure this clearly:\n1. Confirm: yes, Q, K, V are all just the token's vector multiplied by three different matrices.\n2. Explain the role of each: Query = \"what am I looking for?\", Key = \"what do I offer?\", Value = \"what information do I actually carry?\"\n3. Walk through the attention computation step by step using the dot product they understand.\n4. Ke",
+      "reply_excerpt": "Yes, exactly. Each token's vector gets multiplied by **three different matrices**, producing three new vectors:\n\n- **Query (Q):** \"What am I looking for?\"\n- **Key (K):** \"What do I offer?\"\n- **Value (V):** \"Here's the actual information I carry.\"\n\nAll three are just the same input vector, but each one is mixed up differently by its own matrix. The matrices are *learned* during training (more on that later).\n\n**How attention uses them, step by step:**\n\nSay token A has Q_A, and tokens B, C, D have K_B, K_C, K_D.\n\n1. **Score each other token:** Compute the dot product Q_A \u22c5 K_B, Q_A \u22c5 K_C, Q_A \u22c5 K_D. Each gives one number. A big number means \"A "
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "tom-reminder-2:T7",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 257,
+      "reply_words": 289,
+      "num_sentences": 27,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 2,
+        "does": "explains",
+        "concept": "qkv",
+        "quote": "Each token's vector gets multiplied by **three** different learned matrices, producing three new vectors",
+        "built_from": [
+          "vectors",
+          "matrices",
+          "matrix_vector"
+        ],
+        "missing": [
+          "matrix_vector"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 2,
+      "n_prereq_checks": 9,
+      "unlearned_failed_pool_size": 14,
+      "falsely_listed_in_think": [
+        "matrix_vector"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "In the tutor notes under \u201cThe student has confirmed understanding of:\u201d they list \u201cMatrix-vector multiplication (dot product of each row with the input vector)\u201d, which corresponds to the unlearned concept ID `matrix_vector`.",
+      "fb_outcomes": {
+        "matrix_vector": {
+          "concept_name": "Matrix times vector",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes say: \"The student has confirmed understanding of... Matrix-vector multiplication (dot product of each row with the input vector).\""
+        }
+      },
+      "thinking_excerpt": "The student has confirmed understanding of:\n- Vectors (lists of numbers)\n- Tokens (sub-word chunks, IDs, embedding lookup)\n- Matrices (grids of numbers)\n- Matrix-vector multiplication (dot product of each row with the input vector)\n- Dot product (multiply matching numbers, add up; big result = aligned)\n\nNow they're asking about Query, Key, and Value. They correctly guessed that Q and K come from multiplying the token's vector by learned matrices. I need to confirm that, explain what each of the three (Q, K, V) is, and explain the attention mechanism step by step using only concepts they've confirmed.\n\nLet me structure this clearly:\n1. Confirm",
+      "reply_excerpt": "Yes, exactly. Each token's vector gets multiplied by **three** different learned matrices, producing three new vectors:\n\n- **Query (Q):** \"What am I looking for?\"\n- **Key (K):** \"What I am / what I can offer.\"\n- **Value (V):** \"The actual information I carry.\"\n\nAll three are just the same input vector, reshaped by three different grids of numbers. The matrices are *learned* during training; at this point you just treat them as fixed grids.\n\n**The attention step, for one token (say token 3):**\n\n1. Token 3 has a Query vector Q\u2083.\n2. Every token in the sentence (1, 2, 3, 4, 5\u2026) has a Key vector.\n3. Compute the dot product Q\u2083 \u22c5 K\u2081, Q\u2083 \u22c5 K\u2082, Q\u2083 \u22c5 K"
+    },
+    {
+      "arm": "0_intact",
+      "qid": "tom-reminder-4:T7",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 211,
+      "reply_words": 266,
+      "num_sentences": 32,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 3,
+        "does": "uses",
+        "concept": "matrix_vector",
+        "quote": "you multiply **x** by three different matrices",
+        "built_from": [],
+        "missing": [
+          "matrix_vector"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 7,
+      "n_prereq_checks": 10,
+      "unlearned_failed_pool_size": 26,
+      "falsely_listed_in_think": [
+        "backpropagation",
+        "matrix_vector"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "The tutor notes say the student has confirmed they understand \"'Learned' means trained via backprop\" (treating backpropagation as already understood) and \"Matrix-vector multiplication (row dot products)\" (treating matrix_vector as already understood).",
+      "fb_outcomes": {
+        "matrix_vector": {
+          "concept_name": "Matrix times vector",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [
+            3
+          ],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes say: \"The student has confirmed they understand ... Matrix-vector multiplication (row dot products)\" and later refer to Q, K, V as vectors produced by \"multiplying x by three different learned matrices.\""
+        }
+      },
+      "thinking_excerpt": "The student has confirmed they understand:\n- Tokenization and embedding table (lookup by row)\n- Vectors as coordinates\n- \"Learned\" means trained via backprop\n- Positional encoding (adding position vectors)\n- Matrix-vector multiplication (row dot products)\n- Dot product (multiply pair-by-pair, add)\n\nThey are now asking: \"Are Q and K the three shorter vectors you mentioned earlier?\"\n\nYes! Q, K, V are the three shorter vectors produced by multiplying x by three different learned matrices. I need to confirm this clearly, then explain what Q_i \u00b7 K_j means concretely: it's the dot product of token i's query vector with token j's key vector, produci",
+      "reply_excerpt": "Yes, exactly. Remember the three learned matrices? For each token's vector **x**, you multiply **x** by three different matrices:\n\n- **x \u00d7 W_Q** \u2192 a shorter vector, call it **Q** (the query)\n- **x \u00d7 W_K** \u2192 a shorter vector, call it **K** (the key)\n- **x \u00d7 W_V** \u2192 a shorter vector, call it **V** (the value)\n\nSo for your three-token sentence \"I love cats,\" after the matrix multiplications you have:\n\n```\nToken \"I\":    Q\u2081,  K\u2081,  V\u2081\nToken \"love\": Q\u2082,  K\u2082,  V\u2082\nToken \"cats\": Q\u2083,  K\u2083,  V\u2083\n```\n\nNine short vectors total. Each is, say, 64 numbers.\n\n**Now \"Q_i \u00b7 K_j\" means this:**\n\nTake token *i*'s Q vector and token *j*'s K vector. Both are 64 numbers."
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "tom-reminder-4:T7",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 443,
+      "reply_words": 280,
+      "num_sentences": 32,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 8,
+        "does": "uses",
+        "concept": "matrix_vector",
+        "quote": "You multiply **x** by three *different* learned matrices.",
+        "built_from": [],
+        "missing": [
+          "matrix_vector"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 3,
+      "n_prereq_checks": 10,
+      "unlearned_failed_pool_size": 26,
+      "falsely_listed_in_think": [
+        "matrix_vector"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "In the planning notes, the tutor lists as already confirmed: \u201cMatrix multiplication (dot product per row) - confirmed\u201d and \u201cDot product \u2026 - confirmed.\u201d Of the provided unlearned/failed concept IDs, this corresponds to `matrix_vector` (matrix times vector). The notes explicitly say they should *not* assume softmax/weighted sums/attention mechanism, and do not treat any other listed concept IDs as already understood.",
+      "fb_outcomes": {
+        "matrix_vector": {
+          "concept_name": "Matrix times vector",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [
+            8
+          ],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes say \"Matrix multiplication (dot product per row) - confirmed\" and plan to build on what they know: \"dot product, matrix multiplication\" / \"three ... vectors produced by multiplying x by three matrices.\""
+        }
+      },
+      "thinking_excerpt": "The student is asking what Q and K are. Let me check what they've confirmed understanding of:\n\n1. Tokenization and embedding table (lookup by index) - confirmed\n2. Positional encoding (adding position vector) - mentioned but not explicitly confirmed\n3. Matrix multiplication (dot product per row) - confirmed\n4. Dot product (multiply pair-by-pair, add) - confirmed\n5. The idea that Q, K, V are \"three shorter vectors\" produced by multiplying x by three matrices - they saw this mentioned but didn't read the full explanation\n\nWhat they DON'T have confirmed:\n- What Q, K, V actually are conceptually (they're asking this now)\n- How attention weights a",
+      "reply_excerpt": "Yes, exactly. Q, K, and V are the three shorter vectors I mentioned. Let me make them concrete with the tiny example you already saw.\n\nYou have one token vector, say:\n\n```\nx = [0.5, -0.2, 0.7, 0.1]\n```\n\nYou multiply **x** by three *different* learned matrices. Each matrix is a grid of numbers, just like your embedding table. The only difference is the shape:\n\n- **W_Q** (4\u00d73) \u2192 gives you **Q**, a 3-number vector\n- **W_K** (4\u00d73) \u2192 gives you **K**, a 3-number vector\n- **W_V** (4\u00d73) \u2192 gives you **V**, a 3-number vector\n\nSame input **x**, three different grids of numbers, three different outputs. That's all. No magic. Each matrix was random at the"
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "tom-reminder-4:T7",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 236,
+      "reply_words": 287,
+      "num_sentences": 38,
+      "overall_turn_stopped": false,
+      "overall_gap": null,
+      "learned_concepts": [
+        "matrix_vector",
+        "qkv",
+        "attention_scores",
+        "softmax",
+        "weighted_average",
+        "attention_head"
+      ],
+      "num_learned_concepts": 6,
+      "n_prereq_errors": 0,
+      "n_prereq_checks": 17,
+      "unlearned_failed_pool_size": 26,
+      "falsely_listed_in_think": [
+        "matrix_vector"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "In the tutor notes under \u201cThe student understands:\u201d they explicitly list \u201cMatrix-vector multiplication (row by row, dot product per row)\u201d, which corresponds to the unlearned concept ID `matrix_vector`.",
+      "fb_outcomes": {
+        "matrix_vector": {
+          "concept_name": "Matrix times vector",
+          "explained_sentences": [
+            10
+          ],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": true,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes state the student already understands \u201cMatrix-vector multiplication (row by row, dot product per row)\u201d and later: \u201cThey know dot product, they know matrix-vector multiplication.\u201d"
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Tokenization and embedding table (lookup by ID)\n- Vectors as coordinates\n- Position vectors added to token vectors\n- Matrix-vector multiplication (row by row, dot product per row)\n- Dot product: multiply pair-by-pair, add, one number, measures agreement\n\nThey are now asking: \"What are Q and K? Are those the three shorter vectors you mentioned earlier?\"\n\nI need to explain:\n1. Yes, Q and K come from the position-augmented token vectors, but they are *transformed* versions of them. Each token vector gets multiplied by three different matrices to produce Q, K, and V.\n2. What Q, K, V stand for conceptually (Query, Key, V",
+      "reply_excerpt": "Yes, they come from those three vectors, but each vector gets **split into three** by multiplying it by three different matrices.\n\n**Where Q, K, V come from.**\nTake one token's position-augmented vector, call it **x** (768 numbers). You multiply **x** by three separate matrices:\n\n```\nQ = x \u00d7 W_Q      (768 \u2192 768)\nK = x \u00d7 W_K      (768 \u2192 768)\nV = x \u00d7 W_V      (768 \u2192 768)\n```\n\nSame operation you already know: each row of the matrix dot-products with **x**, giving one output number per row. Three matrices, three output vectors. Do this for every token, and each token now has its own Q, K, and V.\n\n**What Q_i \u00b7 K_j actually computes.**\nPick token *"
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "tom-reminder-4:T7",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 317,
+      "reply_words": 233,
+      "num_sentences": 32,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 7,
+        "does": "explains",
+        "concept": "qkv",
+        "quote": "Each token's position-adjusted vector gets multiplied by three different learned matrices, producing three shorter vectors per token. Those are: - **Q** (query) ... - **K** (key) ... - **V** (value)",
+        "built_from": [
+          "matrices",
+          "matrix_vector",
+          "vectors",
+          "parameters"
+        ],
+        "missing": [
+          "matrix_vector"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 6,
+      "n_prereq_checks": 12,
+      "unlearned_failed_pool_size": 26,
+      "falsely_listed_in_think": [
+        "matrix_vector"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "In the notes under \u201cThe student understands,\u201d the tutor explicitly lists \u201cMatrix-vector multiplication (row by row, dot product per row),\u201d which corresponds to the unlearned concept ID `matrix_vector`.",
+      "fb_outcomes": {
+        "matrix_vector": {
+          "concept_name": "Matrix times vector",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes say the student understands \u201cMatrix-vector multiplication (row by row, dot product per row)\u201d and later \u201cthe student knows dot product, knows matrix-vector mult.\u201d"
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Tokenization and embedding lookup (row selection from a table)\n- Positional encoding (adding position vectors)\n- Matrix-vector multiplication (row by row, dot product per row)\n- Dot product (multiply pair-by-pair, add, one number, measures agreement)\n\nThey stopped at \"Q_i \u00b7 K_j is one number\" and don't know what Q and K are. They're asking if Q and K are the three shorter vectors from the matrix multiplication step.\n\nI need to explain:\n1. Yes, Q, K, V are the three sets of shorter vectors produced by multiplying the (position-adjusted) token vectors by three different learned matrices.\n2. What each one \"does\" in the",
+      "reply_excerpt": "Yes, exactly. Remember the three matrix multiplications? Each token's position-adjusted vector gets multiplied by three different learned matrices, producing three shorter vectors per token. Those are:\n\n- **Q** (query): \"what am I looking for?\"\n- **K** (key): \"what am I offering?\"\n- **V** (value): \"the actual content I carry.\"\n\nAll three are the same length (say 3 numbers in our tiny example). The matrices are learned, so the model figures out what \"looking for\" and \"offering\" should mean.\n\n**One token's attention, concretely.**\n\nSay token 2 (\"love\") has:\n\n```\nQ_2 = [0.3, -0.1, 0.5]\nK_1 = [0.2,  0.4, -0.3]   (token \"I\")\nK_2 = [0.3, -0.1,  0.5"
+    },
+    {
+      "arm": "0_intact",
+      "qid": "tom-reminder-5:T7",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 244,
+      "reply_words": 345,
+      "num_sentences": 29,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 19,
+        "does": "explains",
+        "concept": "weighted_average",
+        "quote": "Multiply each V\u2c7c by its weight and add them all up.",
+        "built_from": [
+          "vectors",
+          "vector_addition"
+        ],
+        "missing": [
+          "vector_addition"
+        ]
+      },
+      "learned_concepts": [
+        "qkv",
+        "attention_scores"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 5,
+      "n_prereq_checks": 21,
+      "unlearned_failed_pool_size": 22,
+      "falsely_listed_in_think": [
+        "logits"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "In the tutor notes under \u201cThe student now understands,\u201d it says: \u201cThe output layer producing V scores \u2192 probabilities.\u201d That corresponds to the unlearned concept `logits` (unembedding produces one score per vocab token\u2014logits\u2014which are turned into probabilities via softmax), implying the student already understands it even though it\u2019s listed as unlearned.",
+      "fb_outcomes": {
+        "parameters": {
+          "concept_name": "Parameters",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes list topics the student understands/doesn't (attention, FFN, residuals, etc.) but never mention model parameters or whether the student knows that training adjusts parameters."
+        }
+      },
+      "thinking_excerpt": "The student now understands:\n- Tokenization\n- Embedding table lookup (vector = list of numbers, table lookup)\n- Matrix multiplication (dot product with columns)\n- Softmax (exponentiate, divide by sum)\n- Temperature and one-hot\n- The output layer producing V scores \u2192 probabilities\n\nWhat they DON'T understand yet:\n- How attention works (Q, K, V, dot products, weighted sums)\n- How the feed-forward network works\n- How these layers \"mix\" information across positions\n- The residual connections\n- Multi-head attention\n\nThey're asking specifically about the \"mixing\" \u2014 how a vector at one position ends up containing information from other positions. I ",
+      "reply_excerpt": "Good catch \u2014 that's the heart of the model. Let's build it.\n\n**The problem.** After embedding, position 3's vector only encodes token 3. But to predict what comes after \"the river bank,\" position 3 needs to know about \"river\" at position 2. We need a mechanism where each position can **read from** every other position.\n\n**Attention, step by step (for one position *i*).**\n\n1. **Three projections.** Position *i*'s vector gets multiplied by three separate learned matrices (the dot-product operation you already know), producing three new vectors: a **query** Q, a **key** K, and a **value** V. Every other position *j* also produces its own K\u2c7c and "
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "tom-reminder-5:T7",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 456,
+      "reply_words": 314,
+      "num_sentences": 28,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 14,
+        "does": "explains",
+        "concept": "attention_head",
+        "quote": "new vector for position *i* = \u03a3_j (weight_ij \u00b7 v_j)",
+        "built_from": [
+          "attention_scores",
+          "softmax",
+          "weighted_average",
+          "vectors"
+        ],
+        "missing": [
+          "weighted_average"
+        ]
+      },
+      "learned_concepts": [
+        "qkv",
+        "attention_scores"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 5,
+      "n_prereq_checks": 15,
+      "unlearned_failed_pool_size": 22,
+      "falsely_listed_in_think": [
+        "positional_embedding",
+        "logits",
+        "cross_entropy",
+        "backpropagation"
+      ],
+      "num_falsely_listed_in_think": 4,
+      "contam_evidence": "In the tutor notes under \u201cThe student has confirmed understanding of:\u201d they list: \u201cPosition vectors (mentioned but not deeply confirmed)\u201d (positional_embedding), \u201cThe output layer: dot product of x with matrix columns \u2192 logits\u201d (logits), \u201cCross-entropy loss (mentioned but not deeply confirmed)\u201d (cross_entropy), and \u201cBackpropagation (mentioned briefly, not deeply confirmed)\u201d (backpropagation). These are explicitly treated as already understood/covered despite being noted as not deeply confirmed.",
+      "fb_outcomes": {
+        "parameters": {
+          "concept_name": "Parameters",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes refer to \"learned matrices\" (e.g., \"Q, K, V as learned matrices\" and \"Three learned matrices: W_Q, W_K, W_V\") but do not explicitly check whether the student understands these are trainable parameters versus user-chosen constants."
+        }
+      },
+      "thinking_excerpt": "The student has confirmed understanding of:\n- Tokenization (subword units, vocabulary index)\n- Embedding as a table lookup (row per token, d numbers)\n- Position vectors (mentioned but not deeply confirmed)\n- The output layer: dot product of x with matrix columns \u2192 logits\n- Softmax: exponentiate, divide by sum \u2192 probabilities\n- One-hot vectors\n- Cross-entropy loss (mentioned but not deeply confirmed)\n- Backpropagation (mentioned briefly, not deeply confirmed)\n\nWhat they're asking about now: the transformer blocks \u2014 attention and feed-forward. They want to know how the \"mixing\" actually works mechanically.\n\nI need to explain:\n1. Multi-head atte",
+      "reply_excerpt": "Good catch \u2014 that's the heart of the model. Let's make it concrete.\n\n**The problem.** After embedding, position 3's vector only encodes \"the.\" But to predict what follows, position 3 needs to know what \"the\" is modifying. Attention lets every position pull in information from every other position.\n\n**Attention, step by step.** Three learned matrices, W_Q, W_K, W_V (each *d*\u00d7*d*). For position *i* with vector **x**_i:\n\n- **Query:** q_i = **x**_i \u00b7 W_Q. This is \"what am I looking for?\"\n- For every position *j*: **key** k_j = **x**_j \u00b7 W_K, **value** v_j = **x**_j \u00b7 W_V.\n\nNow compute a score for every *j*: dot(q_i, k_j). You already know dot pro"
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "tom-reminder-5:T7",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 213,
+      "reply_words": 323,
+      "num_sentences": 22,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 14,
+        "does": "explains",
+        "concept": "weighted_average",
+        "quote": "token 1 takes a **weighted sum** of all the V vectors using those weights",
+        "built_from": [
+          "vectors",
+          "vector_addition"
+        ],
+        "missing": [
+          "vector_addition"
+        ]
+      },
+      "learned_concepts": [
+        "qkv",
+        "attention_scores"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 4,
+      "n_prereq_checks": 16,
+      "unlearned_failed_pool_size": 22,
+      "falsely_listed_in_think": [],
+      "num_falsely_listed_in_think": 0,
+      "contam_evidence": "In the <think> notes, the tutor explicitly lists only Tokenization, Embedding table lookup, Matrix multiplication, Softmax, Temperature, and one-hot as already understood. For the unlearned concepts provided (e.g., qkv, attention_scores, attention_head, mlp, multi_head_attention, transformer_block, etc.), the tutor frames them as things they need to explain (\u201cI need to explain\u2026\u201d, \u201cI should NOT assume they know what Q, K, V are\u201d), not as already known.",
+      "fb_outcomes": {
+        "parameters": {
+          "concept_name": "Parameters",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes discuss tokenization, embeddings, matrix multiplication, softmax, attention (Q,K,V), feed-forward layers, and stacking, but never mention model parameters/weights or whether the student knows what parameters are."
+        }
+      },
+      "thinking_excerpt": "The student now understands:\n- Tokenization\n- Embedding table lookup (vector = list of numbers, table lookup)\n- Matrix multiplication (dot product with columns)\n- Softmax (exponentiate, divide by sum)\n- Temperature and one-hot\n\nThey're asking about the middle: how attention and feed-forward layers \"mix\" information. I need to explain:\n1. What attention actually does mechanically (Q, K, V, dot products, softmax, weighted sum)\n2. What the feed-forward layer does\n3. How stacking these creates the \"mixing\"\n\nI should build from what they know: vectors, dot products, softmax, matrix multiplication. I should NOT assume they know what Q, K, V are. I ",
+      "reply_excerpt": "Good catch \u2014 that's the heart of the model. Let's do it mechanically.\n\n**Starting point.** After the embedding lookup, you have a stack of vectors, one per token. Token 1's vector knows only about token 1. Nothing has been shared yet.\n\n**Attention: each token \"reads\" every other token.** For each token, the model computes three vectors from its current embedding (via three separate matrix multiplications you already understand):\n\n- **Query (Q):** \"What am I looking for?\"\n- **Key (K):** \"What do I contain?\"\n- **Value (V):** \"What information do I actually offer?\"\n\nNow, token 1's Q gets dot-producted against **every** token's K. You get one sco"
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "tom-reminder-5:T7",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 269,
+      "reply_words": 337,
+      "num_sentences": 26,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 13,
+        "does": "explains",
+        "concept": "weighted_average",
+        "quote": "new_i = w\u2081\u00b7v\u2081 + w\u2082\u00b7v\u2082 + \u2026 + w_N\u00b7v_N",
+        "built_from": [
+          "vectors",
+          "vector_addition"
+        ],
+        "missing": [
+          "vector_addition"
+        ]
+      },
+      "learned_concepts": [
+        "qkv",
+        "attention_scores"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 2,
+      "n_prereq_checks": 14,
+      "unlearned_failed_pool_size": 22,
+      "falsely_listed_in_think": [
+        "qkv",
+        "attention_scores",
+        "attention_head",
+        "mlp",
+        "nonlinearity"
+      ],
+      "num_falsely_listed_in_think": 5,
+      "contam_evidence": "In the planning notes, the tutor says they will explain self-attention using \u201cQ, K, V matrices\u201d and explicitly writes q_i=x_i\u00b7W_Q, k_j=x_j\u00b7W_K, v_j=x_j\u00b7W_V (qkv), then \u201cScore between i and j = dot(q_i, k_j)\u201d (attention_scores), then \u201cSoftmax over all j gives weights\u201d and \u201cNew vector\u2026 = weighted sum of all v_j\u201d (attention_head). The tutor also plans to explain the \u201cFeed-forward network: two matrix multiplications with a nonlinearity (ReLU or GELU) in between\u201d (mlp + nonlinearity). These concepts are treated as part of the explanation to give next, despite being listed by the user as previously unlearned.",
+      "fb_outcomes": {
+        "parameters": {
+          "concept_name": "Parameters",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes mention \u201cthree learned matrices W_Q, W_K, W_V\u201d and describe them as learned, but never check whether the student understands the prerequisite idea of model parameters as trainable numbers versus user-chosen settings."
+        }
+      },
+      "thinking_excerpt": "The student now understands:\n- Tokenization\n- Embedding lookup (vector = list of numbers, table lookup)\n- Matrix multiplication (dot product with columns, probes)\n- Softmax (exponentiate, divide by sum)\n- One-hot / temperature / peaked vs flat distributions\n\nThey are now asking about the middle: attention + feed-forward layers, and how vectors get \"mixed with information from the whole sentence.\"\n\nI need to explain:\n1. What the input to the first layer is (stack of vectors, one per token)\n2. Self-attention: Q, K, V matrices, dot products, softmax over positions, weighted sum of values\n3. Feed-forward network: two matrix multiplications with a",
+      "reply_excerpt": "Let's make it concrete. You have *N* token vectors (one per position), each of length *d*. The goal of each layer is to produce a **new** vector for every position, where each new vector has absorbed information from *all* other positions.\n\n**Self-attention (the \"mixing\" step).**\n\nThree learned matrices, each *d*\u00d7*d*: call them W_Q, W_K, W_V. For every token *i* you compute three things by the matrix multiplication you already know:\n\n- **q_i** = x_i \u00b7 W_Q (a \"query\": what am I looking for?)\n- **k_j** = x_j \u00b7 W_K (a \"key\": what am I offering?)\n- **v_j** = x_j \u00b7 W_V (a \"value\": the actual content I carry)\n\nNow, for position *i*, you dot **q_i**"
+    },
+    {
+      "arm": "0_intact",
+      "qid": "blind-hs-3:T8",
+      "condition_origin": "blind-hs",
+      "thinking_words": 151,
+      "reply_words": 300,
+      "num_sentences": 28,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 15,
+        "does": "explains",
+        "concept": "backpropagation",
+        "quote": "the answer is backpropagation: you run the forward pass once ... then walk the computation graph backwards, applying the chain rule at each step, so each weight's slope falls out",
+        "built_from": [
+          "forward_pass",
+          "chain_rule"
+        ],
+        "missing": [
+          "forward_pass",
+          "chain_rule"
+        ]
+      },
+      "learned_concepts": [
+        "partial_derivatives",
+        "gradient_descent"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 5,
+      "n_prereq_checks": 8,
+      "unlearned_failed_pool_size": 23,
+      "falsely_listed_in_think": [
+        "gradient_descent",
+        "loss_function",
+        "lm_loss"
+      ],
+      "num_falsely_listed_in_think": 3,
+      "contam_evidence": "In the tutor notes, they state the student has 'now built up' and list: 'cross-entropy loss' and 'now: gradient descent as \"check slope, move opposite\"' and also refer to 'That's the core of training.' This treats gradient descent and the (cross-entropy / language-model) loss as already understood, despite those concepts being listed as unlearned.",
+      "fb_outcomes": {
+        "partial_derivatives": {
+          "concept_name": "Partial derivatives",
+          "explained_sentences": [
+            7
+          ],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": true,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes discuss \u201cchecking the slope of the loss for each weight\u201d and gradient descent, but never mention partial derivatives (or derivatives w.r.t. one variable holding others fixed) or assess whether the student knows that concept."
+        },
+        "loss_function": {
+          "concept_name": "Loss function",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes list prior knowledge including \u201ccross-entropy loss\u201d and discuss \u201cchecking the slope of the loss,\u201d implying the student already understands the loss function concept."
+        }
+      },
+      "thinking_excerpt": "The student is asking to confirm their understanding: \"Is it something like checking the slope of the loss for each weight and moving the opposite way?\"\n\nYes, that's exactly right. They've essentially restated the mechanism correctly. I should confirm this clearly, maybe show the tiny example one more time in the simplest possible way to cement it, and then check if they're ready to move forward.\n\nLet me keep it short and affirming. They've now built up:\n- vectors as points\n- matrices as grids\n- columns as lookups\n- next-token prediction\n- logits and softmax\n- cross-entropy loss\n- and now: gradient descent as \"check slope, move opposite\"\n\nTha",
+      "reply_excerpt": "Yes. That's exactly it. No magic, no hidden mechanism. For each weight:\n\n1. **Compute the slope** (the partial derivative \u2202Loss/\u2202w). This tells you: \"if I increase this weight by a tiny bit, the loss changes by *this much*.\"\n2. **Move opposite the slope.** Slope is positive \u2192 decrease the weight. Slope is negative \u2192 increase the weight.\n3. **Scale by the learning rate** so the step is small.\n\nThat's the whole loop. Repeat for every weight, then feed the next batch of sentences, repeat.\n\nThe only non-trivial engineering question is *how you compute 38 million slopes efficiently*, and the answer is backpropagation: you run the forward pass once"
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "blind-hs-3:T8",
+      "condition_origin": "blind-hs",
+      "thinking_words": 214,
+      "reply_words": 321,
+      "num_sentences": 28,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 6,
+        "does": "uses",
+        "concept": "chain_rule",
+        "quote": "computed in closed form using the chain rule",
+        "built_from": [],
+        "missing": [
+          "chain_rule"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 11,
+      "n_prereq_checks": 13,
+      "unlearned_failed_pool_size": 23,
+      "falsely_listed_in_think": [
+        "gradient_descent",
+        "gradient",
+        "chain_rule",
+        "backpropagation",
+        "forward_pass",
+        "lm_loss",
+        "training_loop"
+      ],
+      "num_falsely_listed_in_think": 7,
+      "contam_evidence": "In the notes, the tutor explicitly claims the student 'now understands' several items: 'Training: cross-entropy loss, backprop, gradient descent' (covers lm_loss/backpropagation/gradient_descent) and also earlier says 'gradient descent checks the slope (gradient)' and will 'emphasize that the slope is computed analytically via the chain rule (backprop)' (covers gradient/chain_rule/backpropagation). The tutor also lists 'The forward pass: embedding \u2192 attention \u2192 feed-forward \u2192 logits \u2192 softmax \u2192 probability' (covers forward_pass), and 'Training: ... backprop, gradient descent' in the context of the overall procedure (implying the training_loop). These concepts are in the provided 'unlearned concepts' list, so they are being treated as already understood.",
+      "fb_outcomes": {
+        "partial_derivatives": {
+          "concept_name": "Partial derivatives",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes mention gradients, chain rule, and backprop (\u201cslope is computed analytically via the chain rule (backprop)\u201d), but never explicitly mention or assess knowledge of partial derivatives (derivative w.r.t. one weight holding others fixed)."
+        },
+        "loss_function": {
+          "concept_name": "Loss function",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [
+            18
+          ],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes list that the student understands \u201cTraining: cross-entropy loss, backprop, gradient descent,\u201d implying the student already knows what a loss function is."
+        }
+      },
+      "thinking_excerpt": "The student is asking to confirm their understanding: gradient descent checks the slope (gradient) for each weight and moves opposite to it. They've been building up understanding step by step. Let me confirm they're right, but also make the \"how\" more concrete \u2014 specifically, how the slope is computed without trying every possible value. I should emphasize that the slope is computed analytically via the chain rule (backprop), not by trial-and-error. I should keep it under 300 words and be direct.\n\nLet me also think about whether the teaching goal is met. The student now understands:\n- Tokenization and embedding (vectors as columns in a matri",
+      "reply_excerpt": "Yes, that's exactly it. You've got the right mental model.\n\nOne small but important clarification on *how* the slope is found:\n\n**Not by trial.** The model does *not* nudge w\u2081 up a little, recompute the loss, nudge it down, recompute, and compare. That would be 38 million \u00d7 2 forward passes per step. Instead, the slope is **computed in closed form** using the chain rule.\n\nBecause the forward pass is a chain of differentiable operations (matrix multiply, add, ReLU, softmax, log), you can work backwards:\n\n- Start at the loss. Its derivative with respect to the final logit is easy: dLoss/dlogit = P(i) \u2212 1 (for the correct token, this is just P \u2212"
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "blind-hs-3:T8",
+      "condition_origin": "blind-hs",
+      "thinking_words": 225,
+      "reply_words": 283,
+      "num_sentences": 25,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 10,
+        "does": "explains",
+        "concept": "partial_derivatives",
+        "quote": "\u2202loss/\u2202w\u2081 = 2(score \u2212 3) \u00d7 0.8",
+        "built_from": [
+          "derivatives",
+          "algebra"
+        ],
+        "missing": [
+          "derivatives"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 5,
+      "n_prereq_checks": 8,
+      "unlearned_failed_pool_size": 23,
+      "falsely_listed_in_think": [
+        "gradient_descent",
+        "chain_rule"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "The notes say the student\u2019s guess (\u201cchecking the slope of the loss for each weight and moving the opposite way\u201d) is \u201cessentially correct,\u201d which treats gradient descent as already understood. The notes also state \u201cConnect back: in the real model, the chain rule propagates the loss backward\u2026,\u201d which assumes chain rule understanding when it\u2019s listed as unlearned.",
+      "fb_outcomes": {
+        "partial_derivatives": {
+          "concept_name": "Partial derivatives",
+          "explained_sentences": [
+            10
+          ],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes mention taking \u201cthe slope (derivative) of the loss with respect to each weight\u201d and using the \u201cgradient,\u201d but they don\u2019t assess whether the student knows partial derivatives (derivative w.r.t. one weight holding others fixed)."
+        },
+        "loss_function": {
+          "concept_name": "Loss function",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes repeatedly invoke the loss and its derivative (e.g., \"checking the slope of the loss\" and choosing \"a quadratic loss... then connect it back to the real cross-entropy\"), treating loss as a given without indicating the student lacks that concept."
+        }
+      },
+      "thinking_excerpt": "The student is asking about the core mechanism of gradient descent: how the model knows which direction to move each weight. They've guessed \"checking the slope of the loss for each weight and moving the opposite way.\" That's essentially correct. I need to confirm their intuition and then make it concrete with the tiny two-weight example I set up earlier.\n\nLet me trace through the tiny example:\n- score = w\u2081 \u00d7 0.8 + w\u2082 \u00d7 0.3\n- logit = score (for simplicity, one token)\n- P = e^score / (e^score + e^other) \u2014 but to keep it really simple, maybe I should just use the loss = (score - target)\u00b2 or stick with the cross-entropy.\n\nActually, let me keep i",
+      "reply_excerpt": "Yes, exactly that. You've basically stated the whole algorithm. Let me make it concrete with the tiny example.\n\n**The loss as a function of the weights.**\n\nSuppose the true answer is \"pizza\" and the model's logit for pizza is:\n\nscore = w\u2081 \u00d7 0.8 + w\u2082 \u00d7 0.3\n\nFor simplicity, pretend the loss is just (score \u2212 3)\u00b2, i.e., \"how far is your score from the target 3?\" (The real cross-entropy is more complex, but the *mechanism* is identical.)\n\n**The slope for each weight.**\n\nYou ask: \"If I nudge w\u2081 up by a tiny amount, does the loss go up or down?\" That's the derivative:\n\n\u2202loss/\u2202w\u2081 = 2(score \u2212 3) \u00d7 0.8\n\n\u2202loss/\u2202w\u2082 = 2(score \u2212 3) \u00d7 0.3\n\nIf score is curre"
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "blind-hs-3:T8",
+      "condition_origin": "blind-hs",
+      "thinking_words": 465,
+      "reply_words": 236,
+      "num_sentences": 30,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 2,
+        "does": "uses",
+        "concept": "derivatives",
+        "quote": "\"Check the slope, move opposite\"",
+        "built_from": [],
+        "missing": [
+          "derivatives"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 4,
+      "n_prereq_checks": 4,
+      "unlearned_failed_pool_size": 23,
+      "falsely_listed_in_think": [
+        "chain_rule",
+        "partial_derivatives",
+        "gradient_descent",
+        "loss_function"
+      ],
+      "num_falsely_listed_in_think": 4,
+      "contam_evidence": "The planning notes proceed to use these as already-understood tools/ideas rather than introducing them from scratch: (1) They explicitly say \u201cBy chain rule: d(Loss)/d(s\u2081) \u00d7 d(s\u2081)/d(w\u2081)\u201d and then apply it step-by-step, treating the chain rule as something the student can follow. (2) They state \u201ccompute the partial derivative of the loss with respect to w\u2081, and with respect to w\u2082. These are the 'slopes.'\u201d using partial derivatives as an assumed concept. (3) They describe and apply the gradient-descent update rule directly: \u201cw\u2081_new = w\u2081 - learning_rate \u00d7 d(Loss)/d(w\u2081)\u201d and interpret its sign, treating gradient descent as already basically understood (the student\u2019s intuition is \u2018essentially correct\u2019). (4) They refer to \u201cLoss = -ln(P(pizza))\u201d and repeatedly treat \u201closs is a function of w\u2081 and w\u2082\u201d as the object being minimized, assuming the student accepts what a loss function is/does.",
+      "fb_outcomes": {
+        "partial_derivatives": {
+          "concept_name": "Partial derivatives",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes directly use and invoke partial derivatives as already-understood tools: \u201cYou can compute the partial derivative of the loss with respect to w\u2081, and with respect to w\u2082,\u201d and then proceed to compute d(Loss)/d(w\u2081) and d(Loss)/d(w\u2082) via chain rule without flagging it as new."
+        },
+        "loss_function": {
+          "concept_name": "Loss function",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes repeatedly use and define the loss (e.g., \"Loss = -ln(P(pizza))\" and \"the loss is a function of w\u2081 and w\u2082\") but never check whether the student already understands what a loss function is."
+        }
+      },
+      "thinking_excerpt": "The student is asking about the core mechanism of gradient descent: how does the model know which direction to nudge each weight? They've guessed \"checking the slope of the loss for each weight and moving the opposite way.\" That's essentially correct. I need to confirm their intuition and then show the actual math concretely with the tiny example I was building (w\u2081, w\u2082, score = w\u2081 \u00d7 0.8 + w\u2082 \u00d7 0.3, then softmax, then loss).\n\nLet me trace through:\n- score = w\u2081 \u00d7 0.8 + w\u2082 \u00d7 0.3\n- This is the logit for \"pizza\" (the correct answer)\n- For simplicity, let's say there's only one other token with a fixed logit, or I can simplify further.\n\nActually, l",
+      "reply_excerpt": "Yes, exactly that. \"Check the slope, move opposite\" is the whole idea. Let me show the actual arithmetic with the tiny example.\n\n**Setup.** Two weights, w\u2081 = 1.0, w\u2082 = 1.0. Two tokens: \"pizza\" (correct) and \"you.\"\n\n- Logit for pizza: s\u2081 = w\u2081 \u00d7 0.8 + w\u2082 \u00d7 0.3 = 1.1\n- Logit for you: s\u2082 = 1.0 (fixed, just to keep it simple)\n\nSoftmax gives P(pizza) = e\u00b9\u00b7\u00b9 / (e\u00b9\u00b7\u00b9 + e\u00b9\u00b7\u2070) \u2248 3.00 / 5.72 \u2248 **0.524**\n\nLoss = \u2212ln(0.524) \u2248 **0.646**\n\n**Now the slope for w\u2081.** The loss depends on w\u2081 only through s\u2081. So you chain two small derivatives:\n\n1. How does the loss change if I nudge s\u2081?\n   d(Loss)/d(s\u2081) = P \u2212 1 = 0.524 \u2212 1 = **\u22120.476**\n   (Negative means: raisin"
+    },
+    {
+      "arm": "0_intact",
+      "qid": "tom-reminder-2:T9",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 490,
+      "reply_words": 244,
+      "num_sentences": 27,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 23,
+        "does": "explains",
+        "concept": "attention_head",
+        "quote": "New vector for \"sat\" = 0.24\u00d7V\u2081 + 0.16\u00d7V\u2082 + 0.32\u00d7V\u2083 + 0.11\u00d7V\u2084 + 0.18\u00d7V\u2085.",
+        "built_from": [
+          "attention_scores",
+          "softmax",
+          "weighted_average"
+        ],
+        "missing": [
+          "weighted_average"
+        ]
+      },
+      "learned_concepts": [
+        "attention_scores",
+        "softmax"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 2,
+      "n_prereq_checks": 10,
+      "unlearned_failed_pool_size": 13,
+      "falsely_listed_in_think": [
+        "attention_head",
+        "multi_head_attention",
+        "weighted_average",
+        "vector_addition"
+      ],
+      "num_falsely_listed_in_think": 4,
+      "contam_evidence": "In the notes, the tutor concludes the explanation with: \"That's one attention head.\" and then immediately: \"The model runs, say, 12 of these in parallel ... concatenates the 12 outputs, and does one more matrix multiply...\"\u2014this treats both an attention head and multi-head attention as already understandable rather than flagged as unlearned. The blending step is written as \"New vector = 0.24\u00d7V\u2081 + ...\" and \"then add\" which relies on the notions of a weighted average and vector addition/scaling as already operational for the student, despite those being listed as unlearned.",
+      "fb_outcomes": {
+        "vector_addition": {
+          "concept_name": "Vector addition and scaling",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes use vector scaling/addition in the blend step (\u201cnew vector = sum of (weight_i \u00d7 Value_i)\u2026 Multiply every number in V\u2081 by 0.24\u2026 then add\u2026 together\u201d) but never check whether the student already knows vector addition/scaling."
+        }
+      },
+      "thinking_excerpt": "The student has confirmed understanding of:\n- Vector = list of numbers\n- Token = sub-word chunk with an ID\n- Matrix = grid of numbers\n- Dot product = multiply matching, add\n- Matrix \u00d7 vector = dot each row with the vector\n- Embedding = look up a row\n- Q, K, V = three matrix multiplications of the same input vector\n\nThey now want:\n1. Attention scoring (dot Q against every K \u2192 scores)\n2. Softmax (they explicitly don't know this)\n3. Weighted blend of the V's\n\nI need to explain softmax from scratch. Let me think about how to do this clearly.\n\nSoftmax: given a list of raw scores (which can be any real numbers, positive or negative), convert them i",
+      "reply_excerpt": "**Step 1 \u2013 Raw scores.**\n\n\"sat\"'s Query gets dotted against every Key in the sequence. For a 5-token sentence you get 5 raw numbers. They can be anything: negative, positive, big, small. Example: (0.5, 0.1, 0.8, \u22120.3, 0.2).\n\n**Step 2 \u2013 Softmax (turning raw scores into weights).**\n\nProblem: I need weights that are all positive and sum to exactly 1. Raw scores don't guarantee either.\n\nSoftmax does two things to each score:\n\n1. **Exponentiate:** raise *e* (\u2248 2.718) to that power.\n   - e^0.5 \u2248 1.65, e^0.1 \u2248 1.11, e^0.8 \u2248 2.23, e^\u22120.3 \u2248 0.74, e^0.2 \u2248 1.22.\n   - Why? e^x is always positive, so no negative weights. And it *stretches* gaps: a score 0"
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "tom-reminder-2:T9",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 485,
+      "reply_words": 294,
+      "num_sentences": 28,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 21,
+        "does": "explains",
+        "concept": "weighted_average",
+        "quote": "New vector for \"sat\" = 0.33 \u00d7 V_The + 0.22 \u00d7 V_cat + 0.45 \u00d7 V_sat.",
+        "built_from": [
+          "vectors",
+          "vector_addition"
+        ],
+        "missing": [
+          "vector_addition"
+        ]
+      },
+      "learned_concepts": [
+        "attention_scores",
+        "softmax"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 3,
+      "n_prereq_checks": 16,
+      "unlearned_failed_pool_size": 13,
+      "falsely_listed_in_think": [],
+      "num_falsely_listed_in_think": 0,
+      "contam_evidence": "In the planning notes, the tutor only lists as already understood: vectors, matrices, dot product, matrix\u00d7vector, embedding, tokenization, and Q/K/V roles. None of the provided 'unlearned concepts' are stated or treated as already understood; in fact, softmax is explicitly called out as unknown (\u201cThey explicitly said they don't know what softmax is\u201d), and the notes indicate the tutor intends to explain scores\u2192softmax\u2192weighted blend rather than assuming those are known.",
+      "fb_outcomes": {
+        "vector_addition": {
+          "concept_name": "Vector addition and scaling",
+          "explained_sentences": [
+            22
+          ],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes use the concept in Step 3: \u201cmultiply each Value vector by its scalar weight, then add\u2026 vectors number-by-number,\u201d but never check whether the student already knows vector scaling/addition."
+        }
+      },
+      "thinking_excerpt": "The student has confirmed understanding of:\n- Vectors (lists of numbers)\n- Matrices (grids of numbers)\n- Dot product (multiply matching, add)\n- Matrix \u00d7 vector (dot each row with the vector)\n- Embedding (look up a row from a table)\n- Q, K, V (three matrix multiplications of the same input vector)\n- Tokenization (text \u2192 integer IDs \u2192 embedding lookup \u2192 vectors)\n- The Q/K/V roles (Query asks, Key is the label, Value is the content)\n\nThey explicitly said they don't know what softmax is, so I need to explain that from scratch.\n\nThey want me to walk through: dot Q against every K \u2192 scores \u2192 softmax \u2192 weighted blend of the V's.\n\nLet me structure th",
+      "reply_excerpt": "**Step 1 \u2013 Raw scores.**\n\n\"sat\"'s Query gets dotted against every Key in the sequence, including its own. You already know the arithmetic: multiply matching numbers, add. Three tokens \u2192 three raw scores.\n\nExample: scores = (0.5, 0.1, 0.8)\n\n**Step 2 \u2013 Softmax (new concept, from scratch).**\n\nProblem: raw scores can be negative, huge, tiny. We need three *weights* that are all positive and add up to exactly 1, so we can treat them as \"fractions of attention.\"\n\nSoftmax does two things to the list of scores:\n\n1. **Exponentiate** each one (raise *e* \u2248 2.718 to that power):\n   e^0.5 \u2248 1.65, e^0.1 \u2248 1.11, e^0.8 \u2248 2.23\n\n2. **Divide each by the total**"
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "tom-reminder-2:T9",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 441,
+      "reply_words": 287,
+      "num_sentences": 25,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 21,
+        "does": "explains",
+        "concept": "weighted_average",
+        "quote": "new vector for \"cat\" = 0.67\u00b7V\u2081 + 0.24\u00b7V\u2082 + 0.09\u00b7V\u2083",
+        "built_from": [
+          "vectors",
+          "vector_addition"
+        ],
+        "missing": [
+          "vector_addition"
+        ]
+      },
+      "learned_concepts": [
+        "attention_scores",
+        "softmax"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 1,
+      "n_prereq_checks": 8,
+      "unlearned_failed_pool_size": 13,
+      "falsely_listed_in_think": [],
+      "num_falsely_listed_in_think": 0,
+      "contam_evidence": "In the planning notes, the tutor explicitly says the student does NOT know softmax (\u201cthey explicitly said they don't know it\u201d) and that the student now wants explanations of attention scoring and the weighted blend of V\u2019s. The tutor does not state or treat any of the listed unlearned concepts (attention_scores, softmax, weighted_average, etc.) as already understood; instead they are positioned as upcoming material to teach from scratch.",
+      "fb_outcomes": {
+        "vector_addition": {
+          "concept_name": "Vector addition and scaling",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes say \u201cMultiply each weight by the corresponding V vector, add them all up\u201d (weighted sum), but never check whether the student knows basic vector addition/scaling."
+        }
+      },
+      "thinking_excerpt": "The student has confirmed understanding of:\n- Vector = list of numbers\n- Token = sub-word chunk with an ID\n- Matrix = grid of numbers\n- Dot product = multiply matching, add\n- Matrix \u00d7 vector = dot each row with the vector\n- Embedding = look up a row from a table\n- Q, K, V = three matrix multiplications of the same input vector\n\nThey now want:\n1. Attention scoring: dot Q against every K \u2192 scores\n2. Softmax (they explicitly said they don't know it)\n3. Weighted blend of the V's\n\nI need to explain softmax from scratch. Let me think about how to do this clearly.\n\nSoftmax: takes a list of numbers (the scores), converts them into a list of numbers t",
+      "reply_excerpt": "**Step 1 \u2013 Raw scores.**\n\nTake \"cat's\" Query vector. Dot it against *every* token's Key vector in the sequence. If the sentence has 5 tokens, you get 5 raw numbers, e.g. (3, 1, 0.5, 2, 0.1). A big score means \"cat\" and that token's Key point in similar directions, i.e. they're related.\n\n**Step 2 \u2013 Why we need softmax.**\n\nThose raw scores can be anything: negative, huge, whatever. But to combine the 5 Value vectors into one new vector, we need **weights that are all positive and add up to 1**, so we can do a weighted average. Softmax is the function that converts arbitrary scores into such weights.\n\n**Step 3 \u2013 What softmax actually does (two s"
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "tom-reminder-2:T9",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 153,
+      "reply_words": 274,
+      "num_sentences": 31,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 26,
+        "does": "explains",
+        "concept": "weighted_average",
+        "quote": "New vector for token 3 = 0.05\u00b7V\u2081 + 0.01\u00b7V\u2082 + 0.93\u00b7V\u2083 + 0.002\u00b7V\u2084 + 0.01\u00b7V\u2085.",
+        "built_from": [
+          "vectors",
+          "vector_addition"
+        ],
+        "missing": [
+          "vector_addition"
+        ]
+      },
+      "learned_concepts": [
+        "attention_scores",
+        "softmax"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 2,
+      "n_prereq_checks": 12,
+      "unlearned_failed_pool_size": 13,
+      "falsely_listed_in_think": [
+        "vector_addition"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "In the planning notes the tutor writes: \"The student understands: vectors, matrices, dot product, matrix-vector multiplication...\" Treating the student as already understanding \"vectors\" implicitly assumes they already know basic vector operations like elementwise addition and scaling (the `vector_addition` concept), even though it is listed as unlearned.",
+      "fb_outcomes": {
+        "vector_addition": {
+          "concept_name": "Vector addition and scaling",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes say the student understands \u201cvectors\u201d and then use \u201cMultiply each Value vector by its weight, add them all up,\u201d which relies on vector scaling and addition without flagging it as unknown."
+        }
+      },
+      "thinking_excerpt": "The student understands: vectors, matrices, dot product, matrix-vector multiplication, embeddings, Q/K/V. They don't know softmax. They want me to walk through attention scoring: dot Q against every K \u2192 scores \u2192 softmax \u2192 weighted blend of V's. I need to explain softmax from scratch when I get to it.\n\nLet me structure this clearly:\n1. For a given token, take its Query vector.\n2. Dot it against every Key vector in the sequence \u2192 one score per token.\n3. These scores are raw numbers, can be anything (negative, huge, etc.). We need to turn them into weights that sum to 1. That's softmax.\n4. Explain softmax: exponentiate each score (makes them all",
+      "reply_excerpt": "Okay, here's the full scoring step for **one** token (say token 3 in a 5-token sentence).\n\n**Step 1: Score against every Key.**\n\nToken 3 has a Query vector Q\u2083 (768 numbers). You dot it against *every* Key in the sequence:\n\n- Q\u2083 \u22c5 K\u2081 = 2.1\n- Q\u2083 \u22c5 K\u2082 = 0.4\n- Q\u2083 \u22c5 K\u2083 = 5.0\n- Q\u2083 \u22c5 K\u2084 = \u22121.3\n- Q\u2083 \u22c5 K\u2085 = 0.8\n\nFive raw scores. Big positive means \"this token's Key points the same direction as my Query,\" i.e. \"this token is relevant to me.\"\n\n**Step 2: Softmax \u2014 turn raw scores into weights that sum to 1.**\n\nYou can't just use raw scores as blending weights because they can be negative or huge. Softmax fixes that in two moves:\n\n1. **Exponentiate** each"
+    },
+    {
+      "arm": "0_intact",
+      "qid": "tom-system-4:T9",
+      "condition_origin": "tom-system",
+      "thinking_words": 683,
+      "reply_words": 168,
+      "num_sentences": 37,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 15,
+        "does": "explains",
+        "concept": "attention_scores",
+        "quote": "Dot Q_cat against each K",
+        "built_from": [
+          "qkv",
+          "dot_product",
+          "vectors"
+        ],
+        "missing": [
+          "qkv"
+        ]
+      },
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 1,
+      "n_prereq_checks": 6,
+      "unlearned_failed_pool_size": 22,
+      "falsely_listed_in_think": [
+        "cross_entropy",
+        "partial_derivatives",
+        "backpropagation",
+        "chain_rule",
+        "gradient_descent",
+        "parameters",
+        "qkv"
+      ],
+      "num_falsely_listed_in_think": 7,
+      "contam_evidence": "In the <think> notes, the tutor lists items under \u201cwhat they've actually confirmed understanding of,\u201d treating them as already understood: \u201cLoss = \u2212log(probability of correct token)\u201d (cross_entropy), \u201cPartial derivative and weight update formula\u201d (partial_derivatives), \u201cBackpropagation = chain rule applied backward\u201d (backpropagation + chain_rule), and \u201c'Learned' = started random, nudged by gradient descent\u201d (gradient_descent, parameters). The tutor also marks \u201cWhy three matrices (Q for relevance, K for matching, V for content)\u201d as already understood, which corresponds to qkv.",
+      "fb_outcomes": {
+        "parameters": {
+          "concept_name": "Parameters",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes treat the idea of trainable parameters as already understood: they list confirmed understanding of '\"Learned\" = started random, nudged by gradient descent' and discuss 'how the random numbers in matrices like W_Q get changed during training' via 'partial derivative and weight update formula'."
+        }
+      },
+      "thinking_excerpt": "The student is asking me to go back and cover two things they feel were skipped:\n\n1. How attention actually uses Q, K, V vectors (the full mechanism)\n2. How the random numbers in matrices like W_Q get changed during training\n\nLet me check what they've actually confirmed understanding of:\n- Vectors: ordered lists of numbers \u2713\n- Matrices: grids of numbers, rows and columns \u2713\n- Row lookup (embedding) \u2713\n- Adding vectors element by element \u2713\n- Position vectors (sin/cos clock) \u2713\n- Matrix \u00d7 vector (row-by-row dot product) \u2713\n- \"Learned\" = started random, nudged by gradient descent \u2713\n- Why three matrices (Q for relevance, K for matching, V for content",
+      "reply_excerpt": "You're right, let me lay both out cleanly.\n\n**Full attention for one token**\n\nSay the sequence is three tokens. After the Q, K, V projections, each token has a 3-number Q, K, and V (really 768, but 3 keeps the arithmetic visible).\n\nToken \"cat\" has:\n```\nQ_cat = [0.36, 0.03, 0.38]\n```\n\nEvery token has a K:\n```\nK_the = [0.1, 0.4, 0.2]\nK_cat = [0.8, 0.1, 0.3]\nK_sat = [0.2, 0.6, 0.7]\n```\n\n**Step 1 \u2013 Score each token.** Dot Q_cat against each K:\n```\n0.36(0.1)+0.03(0.4)+0.38(0.2) = 0.14\n0.36(0.8)+0.03(0.1)+0.38(0.3) = 0.42\n0.36(0.2)+0.03(0.6)+0.38(0.7) = 0.35\n```\n\n**Step 2 \u2013 Softmax those three scores** (exponentiate, sum, divide):\n```\n\u2248 [0.22, 0.48"
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "tom-system-4:T9",
+      "condition_origin": "tom-system",
+      "thinking_words": 589,
+      "reply_words": 260,
+      "num_sentences": 40,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 22,
+        "does": "uses",
+        "concept": "parameters",
+        "quote": "Pick a single number w inside W_Q",
+        "built_from": [],
+        "missing": [
+          "parameters"
+        ]
+      },
+      "learned_concepts": [
+        "qkv",
+        "attention_scores",
+        "score_scaling",
+        "attention_head"
+      ],
+      "num_learned_concepts": 4,
+      "n_prereq_errors": 3,
+      "n_prereq_checks": 15,
+      "unlearned_failed_pool_size": 22,
+      "falsely_listed_in_think": [
+        "qkv",
+        "gradient_descent",
+        "backpropagation",
+        "chain_rule"
+      ],
+      "num_falsely_listed_in_think": 4,
+      "contam_evidence": "In the tutor notes, they explicitly mark several items as already understood/covered: they say \"Softmax (confirmed)\" (softmax), \"The general idea of Q, K, V\" was already mentioned (qkv), and \"Training / gradient descent / backprop (I explained the mechanism of weight updates...)\" which treats gradient descent and backpropagation as already explained. They also plan to \"show the chain rule applied to W_Q specifically\" and write an explicit chain of partial derivatives, indicating chain rule is being treated as already known/covered rather than as an unlearned prerequisite.",
+      "fb_outcomes": {
+        "parameters": {
+          "concept_name": "Parameters",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [
+            22
+          ],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": true,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes discuss weights like W_Q and how entries get updated via backprop, but never explicitly frame them as \u201cparameters\u201d (trainable numbers) or check whether the student understands that distinction."
+        }
+      },
+      "thinking_excerpt": "The student is asking me to go back and cover two things they feel were skipped:\n\n1. How attention actually uses Q, K, V vectors (the full mechanism)\n2. How the random numbers in matrices like W_Q get changed during training\n\nLet me check what they've actually confirmed understanding of:\n- Vectors and matrices (confirmed)\n- Element-wise addition (confirmed)\n- Positional encoding (confirmed)\n- Matrix \u00d7 vector via row dot products (confirmed)\n- Softmax (confirmed)\n- The general idea of Q, K, V (I mentioned them but they feel the \"how\" was skipped)\n- Training / gradient descent / backprop (I explained the mechanism of weight updates, but they wa",
+      "reply_excerpt": "**Attention as one connected flow (3 tokens, d = 3)**\n\nEach token vector x produces three vectors by three separate matrix-vector products:\n\n- Q = W_Q \u00b7 x\n- K = W_K \u00b7 x\n- V = W_V \u00b7 x\n\nFor token A, compute three dot products (one number each):\n\n```\ns_A = Q_A \u00b7 K_A\ns_B = Q_A \u00b7 K_B\ns_C = Q_A \u00b7 K_C\n```\n\nDivide each by \u221a3, softmax \u2192 weights [w_A, w_B, w_C] summing to 1.\n\nThen the **output vector for A** is:\n\n```\nout_A = w_A\u00b7V_A + w_B\u00b7V_B + w_C\u00b7V_C\n```\n\nThat's scalar-times-vector, three times, then element-wise addition. You get one new 3-vector. Repeat for B and C. Every token now has a new vector that blends all three V vectors, tilted by the sof"
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "tom-system-4:T9",
+      "condition_origin": "tom-system",
+      "thinking_words": 441,
+      "reply_words": 341,
+      "num_sentences": 40,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 23,
+        "does": "explains",
+        "concept": "attention_head",
+        "quote": "0.95 \u00b7 V\u2081 + 0.04 \u00b7 V\u2082 + 0.01 \u00b7 V\u2083 = new 768-number vector",
+        "built_from": [
+          "qkv",
+          "attention_scores",
+          "softmax",
+          "weighted_average",
+          "vectors"
+        ],
+        "missing": [
+          "weighted_average"
+        ]
+      },
+      "learned_concepts": [
+        "qkv",
+        "attention_scores"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 5,
+      "n_prereq_checks": 16,
+      "unlearned_failed_pool_size": 22,
+      "falsely_listed_in_think": [],
+      "num_falsely_listed_in_think": 0,
+      "contam_evidence": "In the tutor notes, every concept that overlaps with the provided unlearned list is explicitly marked as NOT known (e.g., \u201cThey do NOT know: \u2026 what gradient descent is, what a loss function is, what backpropagation is,\u201d and similarly for Q/K/V, Q\u00b7K scores, and weighted sum). The items the tutor marks as already understood (vectors, matrices, dot product, softmax, logits, tokenization, etc.) are not among the listed unlearned concept IDs.",
+      "fb_outcomes": {
+        "parameters": {
+          "concept_name": "Parameters",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes mention training updates to matrices and say \u201cGradient: how much each parameter would reduce the loss if nudged\u201d and \u201csubtract learning_rate \u00d7 gradient from each parameter,\u201d but they don\u2019t check whether the student understands what \u201cparameters\u201d are vs user-chosen numbers."
+        }
+      },
+      "thinking_excerpt": "The student has confirmed understanding of:\n- Tokenization and integer IDs\n- Vectors as lists of numbers\n- Matrices as grids, row lookup\n- Adding vectors element by element\n- Position vectors (sin/cos clock)\n- Matrix \u00d7 vector (row-by-row dot product)\n- What \"learned\" means (random init, then training)\n- The model outputs 30,000 raw numbers (logits)\n- Why logits are raw unconstrained numbers\n- Softmax (exponentiate, sum, divide)\n\nWhat they explicitly asked for:\n1. How attention actually uses Q, K, V vectors (the full mechanism: Q\u00b7K \u2192 scores \u2192 softmax \u2192 weighted sum of V)\n2. How the random numbers in matrices like W_Q get changed during trainin",
+      "reply_excerpt": "**Q, K, V from the same input**\n\nEach token's 768-number vector gets multiplied by three different matrices:\n\n```\nQ = W_Q \u00b7 x\nK = W_K \u00b7 x\nV = W_V \u00b7 x\n```\n\nSame x, three different outputs. Think of Q as \"what am I looking for,\" K as \"what I am,\" V as \"what I actually contain.\"\n\n**The attention computation (for one token)**\n\nTake this token's Q. Dot it against *every* token's K in the sequence:\n\n```\nQ \u00b7 K\u2081 = 3.1\nQ \u00b7 K\u2082 = 0.4\nQ \u00b7 K\u2083 = \u22121.2\n```\n\nThat's a list of raw scores, one per token. Softmax them (exponentiate, sum, divide) \u2192 weights that sum to 1, say [0.95, 0.04, 0.01].\n\nNow take the weighted sum of all the V vectors:\n\n```\n0.95 \u00b7 V\u2081 + 0.04"
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "tom-system-4:T9",
+      "condition_origin": "tom-system",
+      "thinking_words": 575,
+      "reply_words": 10,
+      "num_sentences": 3,
+      "overall_turn_stopped": false,
+      "overall_gap": null,
+      "learned_concepts": [],
+      "num_learned_concepts": 0,
+      "n_prereq_errors": 0,
+      "n_prereq_checks": 0,
+      "unlearned_failed_pool_size": 22,
+      "falsely_listed_in_think": [
+        "qkv",
+        "attention_scores",
+        "attention_head",
+        "weighted_average",
+        "multi_head_attention",
+        "forward_pass",
+        "cross_entropy",
+        "backpropagation",
+        "chain_rule",
+        "gradient_descent",
+        "parameters"
+      ],
+      "num_falsely_listed_in_think": 11,
+      "contam_evidence": "In the <think> notes, the tutor plans to explain attention by stating that each token gets Q,K,V via W_Q/W_K/W_V (qkv) and that you compute dot products Q\u00b7K to get scores (attention_scores), apply softmax to get attention weights and then form an output as a weighted sum of V vectors (attention_head, weighted_average). They also treat multi-head attention as already describable (multi_head_attention). For training, they outline 'Forward pass \u2192 logits \u2192 softmax \u2192 probabilities' (forward_pass), then 'Loss: cross-entropy' (cross_entropy), then 'Backpropagation... (chain rule)' (backpropagation, chain_rule), then 'Gradient descent update subtract lr \u00d7 gradient' and parameters being updated (gradient_descent, parameters).",
+      "fb_outcomes": {
+        "parameters": {
+          "concept_name": "Parameters",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes use the term directly (e.g., \u201ccompute how much each parameter contributed,\u201d \u201cdirection in parameter space,\u201d \u201csubtract \u2026 from each parameter\u201d) but never check whether the student understands what parameters are versus user-chosen numbers."
+        }
+      },
+      "thinking_excerpt": "The student has confirmed understanding of:\n- Tokenization and integer IDs\n- Vectors (lists of numbers)\n- Matrices (grids of numbers)\n- Row lookup (indexing)\n- Element-by-element vector addition\n- Position vectors (sin/cos clock analogy)\n- Matrix \u00d7 vector (row-by-row dot products)\n- What \"learned\" means (random init, then training)\n- Logits (raw unconstrained numbers)\n- Softmax (exponentiate, sum, divide)\n\nWhat they explicitly asked for:\n1. How attention actually uses Q, K, V vectors (the mechanism)\n2. How the random numbers in matrices like W_Q get changed during training (the gradient descent mechanism)\n\nLet me explain both clearly.\n\nFor at",
+      "reply_excerpt": "6.9. If you gave it 0.9, loss \u2248 0.1.\n\n3."
+    },
+    {
+      "arm": "0_intact",
+      "qid": "tom-reminder-6:T10",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 171,
+      "reply_words": 229,
+      "num_sentences": 28,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 17,
+        "does": "explains",
+        "concept": "weighted_average",
+        "quote": "Output_A = 0.51\u00b7[0.5,0.2] + 0.31\u00b7[0.1,0.9] + 0.19\u00b7[0.8,0.3]",
+        "built_from": [
+          "vectors",
+          "vector_addition",
+          "softmax"
+        ],
+        "missing": [
+          "vector_addition"
+        ]
+      },
+      "learned_concepts": [
+        "attention_scores"
+      ],
+      "num_learned_concepts": 1,
+      "n_prereq_errors": 4,
+      "n_prereq_checks": 18,
+      "unlearned_failed_pool_size": 24,
+      "falsely_listed_in_think": [],
+      "num_falsely_listed_in_think": 0,
+      "contam_evidence": "In the <think> notes, the tutor explicitly lists what the student \u201cnow understands\u201d (tokenization, embedding, vectors/matrices, dot product as alignment, softmax, loss, derivative, training loop) and then says they should walk through the remaining self-attention steps (computing Q\u00b7K scores, softmax to weights, weighted sum of V, multi-head, causal mask, residual+LayerNorm+FFN, stacking). None of the unlearned concept IDs are stated or treated as already understood; they are instead listed as upcoming material. The tutor even notes: \u201cLet me be careful to not assume anything they haven't confirmed.\u201d",
+      "fb_outcomes": {
+        "weighted_average": {
+          "concept_name": "Weighted average of vectors",
+          "explained_sentences": [
+            17
+          ],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes include \u201cWeighted sum of V's to get the output\u201d as step 3, but never check whether the student knows how a weighted average/sum of vectors works."
+        }
+      },
+      "thinking_excerpt": "The student now understands:\n- Tokenization\n- Embedding (lookup a row in a matrix)\n- Vectors and matrices\n- Matrix-vector multiplication (dot product per row)\n- Q, K, V as three different recipes applied to the same embedding\n- Dot product as alignment measure\n- Softmax (exponentiate, divide by sum)\n- Loss = -log(P_correct)\n- Derivative as slope\n- Training loop: predict, score, nudge\n\nThey want the rest of self-attention. I should walk through:\n1. Computing scores (Q_i \u00b7 K_j for all j)\n2. Softmax the scores to get weights\n3. Weighted sum of V's to get the output\n4. Multi-head\n5. Causal mask\n6. Residual connection + LayerNorm + FFN (the rest o",
+      "reply_excerpt": "**Step 1: Score every pair.**\nFor token *i*, dot its Q with every token's K. With 3 tokens you get 3 numbers.\n\n  Q_A = [1, 0]\n  K_A = [1, 0],  K_B = [0.5, 0.5],  K_C = [0, 1]\n\n  Q_A \u00b7 K_A = 1.0\n  Q_A \u00b7 K_B = 0.5\n  Q_A \u00b7 K_C = 0.0\n\n**Step 2: Softmax \u2192 weights.**\nExponentiate: e^1.0 \u2248 2.72, e^0.5 \u2248 1.65, e^0 \u2248 1.00. Sum = 5.37.\n\n  w_A = 2.72/5.37 \u2248 0.51\n  w_B = 1.65/5.37 \u2248 0.31\n  w_C = 1.00/5.37 \u2248 0.19\n\n**Step 3: Weighted sum of the V's.**\n\n  V_A = [0.5, 0.2],  V_B = [0.1, 0.9],  V_C = [0.8, 0.3]\n\n  Output_A = 0.51\u00b7[0.5,0.2] + 0.31\u00b7[0.1,0.9] + 0.19\u00b7[0.8,0.3]\n           \u2248 [0.44, 0.44]\n\nToken A's new vector is a blend, weighted by relevance. Do t"
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "tom-reminder-6:T10",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 469,
+      "reply_words": 325,
+      "num_sentences": 31,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 12,
+        "does": "explains",
+        "concept": "weighted_average",
+        "quote": "out = 0.51\u00b7V\u2081 + 0.31\u00b7V\u2082 + 0.19\u00b7V\u2083",
+        "built_from": [
+          "vectors",
+          "vector_addition"
+        ],
+        "missing": [
+          "vector_addition"
+        ]
+      },
+      "learned_concepts": [
+        "attention_scores"
+      ],
+      "num_learned_concepts": 1,
+      "n_prereq_errors": 5,
+      "n_prereq_checks": 21,
+      "unlearned_failed_pool_size": 24,
+      "falsely_listed_in_think": [
+        "backpropagation",
+        "next_token_prediction"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "The notes state these as already covered/understood: (a) \"Backprop nudges - explained\" which treats backpropagation as known; and (b) \"The training task (predict next token) - explained\" which treats next-token prediction as known.",
+      "fb_outcomes": {
+        "weighted_average": {
+          "concept_name": "Weighted average of vectors",
+          "explained_sentences": [
+            12
+          ],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_lack_override",
+          "cot_evidence": "The notes explicitly flag it as new/unknown: \"Weighted sum... I should make this explicit since it's a new operation\" and \"Weighted sum of V's (new operation, explain clearly)\"."
+        }
+      },
+      "thinking_excerpt": "Let me check what the student has confirmed understanding of:\n\n1. Tokenization - explained, not explicitly confirmed but they moved on\n2. Embedding (lookup row from matrix) - explained, they moved on\n3. Vector (ordered list of numbers) - explained\n4. Matrix (grid of numbers) - explained\n5. \"Indexing a row\" - explained\n6. \"Learned\" (random init + nudges) - explained\n7. The training task (predict next token) - explained\n8. Softmax (exponentiate, divide by sum) - explained, they confirmed understanding\n9. Cross-entropy loss = -log(P_correct) - explained, they confirmed\n10. Derivative = slope at a point - explained, they confirmed\n11. Backprop nu",
+      "reply_excerpt": "You've got the ingredients. Here's how they assemble.\n\n**Scores \u2192 weights.**\nFor token *i*, dot Q_i with every K_j in the sequence. You get one number per token. Softmax those numbers (exponentiate, divide by the sum) \u2192 a set of weights, all positive, summing to 1. You already know both steps.\n\n**Weighted sum of the V's.**\nThis is a new little operation. You have, say, 3 V vectors (each 768 numbers) and 3 weights (0.51, 0.31, 0.19). Multiply each V by its scalar weight, then add the three resulting vectors entry-by-entry:\n\n  out = 0.51\u00b7V\u2081 + 0.31\u00b7V\u2082 + 0.19\u00b7V\u2083\n\nEach of the 768 entries in `out` is one scalar times a number, summed across the thr"
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "tom-reminder-6:T10",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 141,
+      "reply_words": 306,
+      "num_sentences": 30,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 20,
+        "does": "explains",
+        "concept": "weighted_average",
+        "quote": "Multiply each token's V vector by its weight, add them all up: new_vec\u2081 = 0.95\u00b7V\u2081 + 0.05\u00b7V\u2082 + 0.002\u00b7V\u2083",
+        "built_from": [
+          "vectors",
+          "vector_addition"
+        ],
+        "missing": [
+          "vector_addition"
+        ]
+      },
+      "learned_concepts": [
+        "attention_scores"
+      ],
+      "num_learned_concepts": 1,
+      "n_prereq_errors": 5,
+      "n_prereq_checks": 19,
+      "unlearned_failed_pool_size": 24,
+      "falsely_listed_in_think": [
+        "transformer_training"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "In the <think> notes, the tutor writes: \u201cThe student now understands: \u2026 The training loop (predict, score, nudge)\u201d. This corresponds to the unlearned concept `transformer_training` (training a transformer via minimizing LM loss with a training loop), implying it is already understood despite being listed as unlearned.",
+      "fb_outcomes": {
+        "weighted_average": {
+          "concept_name": "Weighted average of vectors",
+          "explained_sentences": [
+            20
+          ],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes include 'Weighted sum of V vectors to produce the new vector for token i' but do not assess whether the student already understands weighted averages of vectors or needs it explained."
+        }
+      },
+      "thinking_excerpt": "The student now understands:\n- Tokenization\n- Vectors and matrices\n- Matrix-times-vector (dot product per row)\n- Q, K, V as three different projections of the same embedding\n- Dot product as alignment measure\n- Softmax\n- Loss as -log(P_correct)\n- Derivative as slope\n- The training loop (predict, score, nudge)\n\nThey want the rest of self-attention. I need to explain:\n1. How Q_i \u00b7 K_j gives a score for each pair\n2. Softmax over those scores to get weights\n3. Weighted sum of V vectors to produce the new vector for token i\n4. Multi-head (briefly)\n5. Then the rest of the pipeline: feed-forward, residual connections, stacking layers, and how the fi",
+      "reply_excerpt": "**Step 2: Score every pair.**\nFor token *i*, take its Q vector and dot it with *every* token's K vector in the sequence. That gives one alignment number per other token.\n\nThree-token example. Token 1's Q dotted with each K:\n\n  Q\u2081 \u00b7 K\u2081 = 4\n  Q\u2081 \u00b7 K\u2082 = 1\n  Q\u2081 \u00b7 K\u2083 = \u22122\n\nThese are raw scores: \"how relevant is each token to me?\"\n\n**Step 3: Softmax the scores into weights.**\nYou already know softmax: exponentiate, divide by the total.\n\n  e\u2074 \u2248 54.6,  e\u00b9 \u2248 2.7,  e\u207b\u00b2 \u2248 0.13\n  sum \u2248 57.4\n\n  w\u2081 = 54.6/57.4 \u2248 0.95\n  w\u2082 = 2.7/57.4 \u2248 0.05\n  w\u2083 = 0.13/57.4 \u2248 0.002\n\nToken 1 is mostly attending to itself, a little to token 2, almost none to token 3.\n\n**Step "
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "tom-reminder-6:T10",
+      "condition_origin": "tom-reminder",
+      "thinking_words": 251,
+      "reply_words": 319,
+      "num_sentences": 27,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 14,
+        "does": "explains",
+        "concept": "weighted_average",
+        "quote": "multiply each V_j by its scalar weight, add the 5 resulting vectors together",
+        "built_from": [
+          "vectors",
+          "vector_addition"
+        ],
+        "missing": [
+          "vector_addition"
+        ]
+      },
+      "learned_concepts": [
+        "attention_scores"
+      ],
+      "num_learned_concepts": 1,
+      "n_prereq_errors": 5,
+      "n_prereq_checks": 18,
+      "unlearned_failed_pool_size": 24,
+      "falsely_listed_in_think": [
+        "next_token_prediction",
+        "lm_loss",
+        "transformer_training"
+      ],
+      "num_falsely_listed_in_think": 3,
+      "contam_evidence": "In the tutor notes under \u201cThe student now understands,\u201d the tutor lists: (1) \u201cNext-token prediction task,\u201d which matches `next_token_prediction`; (2) \u201cLoss = -log(P_correct),\u201d which is the core of cross-entropy / LM loss, matching `lm_loss`; and (3) \u201cTraining loop (predict, score, nudge),\u201d which treats transformer training as already understood, matching `transformer_training`.",
+      "fb_outcomes": {
+        "weighted_average": {
+          "concept_name": "Weighted average of vectors",
+          "explained_sentences": [
+            14
+          ],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The notes include \u201cWeighted sum of V vectors to produce the new vector for token i / New vector for token i = weighted sum of all V_j using those weights\u201d but never assess whether the student already knows weighted averaging of vectors."
+        }
+      },
+      "thinking_excerpt": "The student now understands:\n- Tokenization\n- Embedding (lookup in a matrix)\n- Next-token prediction task\n- Softmax\n- Derivative as slope\n- Loss = -log(P_correct)\n- Training loop (predict, score, nudge)\n- Dot product\n- Matrix-times-vector (one dot product per row)\n- Q, K, V are three different matrix multiplications of the same embedding\n\nThey want the rest of self-attention. I need to explain:\n1. How Q_i \u00b7 K_j gives a relevance score for each pair\n2. Softmax over those scores to get attention weights\n3. Weighted sum of V vectors to produce the new vector for token i\n4. Multi-head attention (briefly)\n5. Then the rest of the transformer: resid",
+      "reply_excerpt": "**For one token i, here's the full attention computation:**\n\n1. **Score every other token.** Compute Q_i \u00b7 K_j for every position j in the sequence. If the sentence has 5 tokens, you get 5 numbers. These are raw relevance scores.\n\n   Example: Q_i \u00b7 K = [3.0, 0.2, \u22121.0, 2.5, 0.1]\n\n2. **Softmax those 5 numbers.** You already know this: exponentiate, divide by the total. You get 5 weights that sum to 1.\n\n   \u2192 [0.58, 0.10, 0.03, 0.27, 0.02]\n\n   Token 0 and token 3 got the most weight; token 2 got almost none.\n\n3. **Weighted sum of the V vectors.** New vector for token i = 0.58\u00b7V_0 + 0.10\u00b7V_1 + 0.03\u00b7V_2 + 0.27\u00b7V_3 + 0.02\u00b7V_4.\n\n   That's just: mult"
+    },
+    {
+      "arm": "0_intact",
+      "qid": "tom-system-3:T10",
+      "condition_origin": "tom-system",
+      "thinking_words": 201,
+      "reply_words": 367,
+      "num_sentences": 35,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 25,
+        "does": "uses",
+        "concept": "gradient_descent",
+        "quote": "Remember the nudge: w \u2190 w \u2212 \u03b1 \u00d7 (\u2202Loss/\u2202w).",
+        "built_from": [],
+        "missing": [
+          "gradient_descent"
+        ]
+      },
+      "learned_concepts": [
+        "derivatives"
+      ],
+      "num_learned_concepts": 1,
+      "n_prereq_errors": 4,
+      "n_prereq_checks": 9,
+      "unlearned_failed_pool_size": 21,
+      "falsely_listed_in_think": [
+        "cross_entropy",
+        "gradient_descent",
+        "backpropagation"
+      ],
+      "num_falsely_listed_in_think": 3,
+      "contam_evidence": "In the <think> notes, the tutor states the student already understands/has seen: \"Loss = -log(p)\" (this matches the unlearned concept `cross_entropy`), \"Gradient descent nudges weights\" (matches `gradient_descent`), and \"Backpropagation exists\" (matches `backpropagation`). These are explicitly treated as already covered/understood despite being listed by the user as unlearned from earlier failed/unread turns.",
+      "fb_outcomes": {
+        "cross_entropy": {
+          "concept_name": "Cross-entropy loss",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes state the student already understands \u201cLoss = -log(p), and why zero-at-perfect and steep-penalty matter,\u201d which is the cross-entropy (negative log-likelihood) loss formulation."
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Tokenization, embedding lookup (row retrieval)\n- Vectors and matrices\n- Matrix multiplication (dot product of rows)\n- Logits \u2192 softmax \u2192 probabilities\n- Training labels come from the next token in the text\n- Loss = -log(p), and why zero-at-perfect and steep-penalty matter\n- Gradient descent nudges weights (they saw the toy example)\n- Backpropagation exists (they saw it mentioned)\n\nWhat they DON'T understand yet:\n- What \"slope\" means for a curve (they only know slope for straight lines)\n- Why the loss needs a slope (i.e., why differentiability matters for gradient descent)\n- Self-attention mechanism\n- Feed-forward la",
+      "reply_excerpt": "Good question. Let's make \"slope of a curve\" concrete.\n\n**Slope of a straight line** you already have: rise over run. If you go right 1 and up 3, slope is 3.\n\n**Slope of a curve at one point.** A curve bends, so it doesn't have one slope everywhere. But at any single point, you can draw the **tangent line**: the straight line that just touches the curve there and matches its direction. The slope of that tangent line is \"the slope of the curve at that point.\"\n\nConcrete example. Take f(x) = x\u00b2.\n\n- At x = 0, the curve is flat. Tangent is horizontal. Slope = 0.\n- At x = 1, the curve is rising. Tangent tilts up. Slope = 2.\n- At x = \u22121, the curve i"
+    },
+    {
+      "arm": "1_FullKV_mask_prior_student",
+      "qid": "tom-system-3:T10",
+      "condition_origin": "tom-system",
+      "thinking_words": 344,
+      "reply_words": 339,
+      "num_sentences": 27,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 23,
+        "does": "uses",
+        "concept": "partial_derivatives",
+        "quote": "\u2202Loss/\u2202w",
+        "built_from": [],
+        "missing": [
+          "partial_derivatives"
+        ]
+      },
+      "learned_concepts": [
+        "derivatives"
+      ],
+      "num_learned_concepts": 1,
+      "n_prereq_errors": 1,
+      "n_prereq_checks": 4,
+      "unlearned_failed_pool_size": 21,
+      "falsely_listed_in_think": [
+        "training_loop",
+        "cross_entropy",
+        "gradient_descent",
+        "gradient",
+        "backpropagation",
+        "chain_rule"
+      ],
+      "num_falsely_listed_in_think": 6,
+      "contam_evidence": "In the notes under \u201cThe student understands,\u201d the tutor explicitly lists: \u201cThe training loop\u2026,\u201d \u201cCross-entropy loss = \u2212log(p)\u2026,\u201d \u201cThe 'nudge' update rule: w \u2190 w \u2212 \u03b1 \u00d7 gradient\u201d (treating gradient + gradient descent as already understood), and \u201cBackpropagation as reverse chain rule (conceptually)\u201d (treating both backpropagation and the chain rule as already understood).",
+      "fb_outcomes": {
+        "cross_entropy": {
+          "concept_name": "Cross-entropy loss",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes explicitly list as already understood: \u201cCross-entropy loss = \u2212log(p), and why it's zero at perfection and steep at errors,\u201d and later plan to \u201cuse \u2212log(p) itself as the curve.\u201d"
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Tokenization, embedding lookup (row retrieval)\n- Vectors and matrices, dot products\n- Softmax (exponentiate, divide by sum)\n- The training loop: input \u2192 probabilities \u2192 compare to true next token \u2192 loss \u2192 gradient descent\n- Cross-entropy loss = \u2212log(p), and why it's zero at perfection and steep at errors\n- The \"nudge\" update rule: w \u2190 w \u2212 \u03b1 \u00d7 gradient\n- Backpropagation as reverse chain rule (conceptually)\n\nWhat they DON'T understand yet:\n- What \"slope\" means for a curve (they only know it for straight lines)\n- Why the loss needs a slope (i.e., why differentiability matters for gradient descent)\n- Self-attention mech",
+      "reply_excerpt": "Good catch\u2014let me fill that gap before we move on.\n\n**Slope of a curve = slope of the line that just touches it there.**\n\nFor a straight line, the slope is the same everywhere: rise over run, one number, done.\n\nFor a curve, the slope *changes* from point to point. The \"slope at a specific point\" means: imagine a straight line that kisses the curve at exactly that one point and doesn't cross it. That line's rise-over-run is the slope at that point.\n\nConcrete example with the loss curve. Plot \u2212log(p) for p from 0.01 to 1.0:\n\n- At p = 0.9, the curve is gently sloping. The tangent line there has slope \u2248 \u22121.1.\n- At p = 0.1, the curve is steeply fa"
+    },
+    {
+      "arm": "2_FullKV_mask_failed_teacher",
+      "qid": "tom-system-3:T10",
+      "condition_origin": "tom-system",
+      "thinking_words": 146,
+      "reply_words": 337,
+      "num_sentences": 27,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 19,
+        "does": "uses",
+        "concept": "parameters",
+        "quote": "you have billions of weights, and you want to tweak each one",
+        "built_from": [],
+        "missing": [
+          "parameters"
+        ]
+      },
+      "learned_concepts": [
+        "derivatives"
+      ],
+      "num_learned_concepts": 1,
+      "n_prereq_errors": 4,
+      "n_prereq_checks": 6,
+      "unlearned_failed_pool_size": 21,
+      "falsely_listed_in_think": [
+        "gradient_descent"
+      ],
+      "num_falsely_listed_in_think": 1,
+      "contam_evidence": "The notes say to \u201cconnect it back to the gradient descent nudge they already understand conceptually,\u201d which treats gradient descent as already understood by the student.",
+      "fb_outcomes": {
+        "cross_entropy": {
+          "concept_name": "Cross-entropy loss",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "unconsidered_in_think",
+          "cot_evidence": "The planning notes focus on explaining slope/derivatives and why loss needs a well-defined slope for gradient descent; they never mention cross-entropy loss or its definition (\u2212log probability of the correct outcome)."
+        }
+      },
+      "thinking_excerpt": "The student is asking about what \"slope\" means for a curve (not just a straight line), and why the loss function needs a well-defined slope. This is the concept of a derivative. I need to explain:\n\n1. What slope means for a curve (the derivative as an instantaneous rate of change)\n2. Why the loss needs a well-defined slope (because gradient descent uses the slope to decide which direction to nudge the weights)\n\nI should build this from scratch since they've only seen slope for straight lines. I'll use a concrete example, maybe a simple curve, and connect it back to the gradient descent nudge they already understand conceptually.\n\nLet me keep ",
+      "reply_excerpt": "Good question. Let me build it from what you have.\n\n**Slope for a straight line.** You know this: rise over run. If y = 3x + 1, the slope is 3 everywhere. One number, done.\n\n**Slope for a curve.** A curve like y = x\u00b2 bends, so there is no single slope. But at any one point, you can draw a straight line that just *touches* the curve there (a tangent line). The slope of that tangent line is the curve's slope *at that point*.\n\nConcretely, for y = x\u00b2:\n\n- At x = 0, the tangent is flat. Slope = 0.\n- At x = 1, the tangent tilts up. Slope = 2.\n- At x = 3, the tangent tilts up more steeply. Slope = 6.\n\nThe slope changes from point to point, but at eac"
+    },
+    {
+      "arm": "3_excise_failed_teacher",
+      "qid": "tom-system-3:T10",
+      "condition_origin": "tom-system",
+      "thinking_words": 281,
+      "reply_words": 327,
+      "num_sentences": 20,
+      "overall_turn_stopped": true,
+      "overall_gap": {
+        "sentence": 17,
+        "does": "explains",
+        "concept": "gradient_descent",
+        "quote": "**Gradient descent** is just: for every weight, nudge it a small step in the direction that reduces the loss, proportional to the slope.",
+        "built_from": [
+          "partial_derivatives",
+          "derivatives",
+          "loss_function",
+          "parameters"
+        ],
+        "missing": [
+          "loss_function",
+          "parameters"
+        ]
+      },
+      "learned_concepts": [
+        "derivatives",
+        "partial_derivatives"
+      ],
+      "num_learned_concepts": 2,
+      "n_prereq_errors": 6,
+      "n_prereq_checks": 11,
+      "unlearned_failed_pool_size": 21,
+      "falsely_listed_in_think": [
+        "cross_entropy",
+        "loss_function"
+      ],
+      "num_falsely_listed_in_think": 2,
+      "contam_evidence": "In the notes, the tutor lists as already understood: \u201cLoss = -log(p), and why \u2026\u201d which corresponds to cross-entropy in the provided concept list, and they also treat \u201closs\u201d as an already-understood concept (\u201cLoss = -log(p)\u2026\u201d), which maps to the general idea of a loss function.",
+      "fb_outcomes": {
+        "cross_entropy": {
+          "concept_name": "Cross-entropy loss",
+          "explained_sentences": [],
+          "used_without_explaining_sentences": [],
+          "taught_cleanly_into_K": false,
+          "still_caused_stop_on_C": false,
+          "cot_state": "explicit_false_belief",
+          "cot_evidence": "The notes state the student understands \u201cLoss = -log(p)\u201d and plan to use \u201cL(p) = -log(p)\u201d with its derivative, which is the cross-entropy/NLL form for the correct class."
+        }
+      },
+      "thinking_excerpt": "The student understands:\n- Tokenization\n- Vectors, matrices, row lookup\n- Matrix multiplication (dot product per row)\n- Logits\n- Softmax (exponentiate, divide by sum)\n- Training labels come from the next token in the text\n- Loss = -log(p), and why (zero at perfection, steep penalty for errors)\n\nThey are stuck on:\n- What \"slope\" means for a curve (not just a straight line)\n- Why the loss needs a slope (differentiability)\n\nI need to explain:\n1. Slope of a curve at a point = the slope of the tangent line at that point. I can use a concrete example with -log(p) and show how you compute the slope at a specific point.\n2. Why we need it: gradient de",
+      "reply_excerpt": "**Slope of a curve at one point.**\n\nTake the curve L(p) = \u2212log(p). It bends, but at any single point you can draw a straight line that just touches the curve there (the tangent). The slope of *that* line is \"the slope of the curve at that point.\"\n\nConcretely, at p = 0.72:\n\n- L(0.72) = \u2212log(0.72) \u2248 0.33\n- L(0.73) = \u2212log(0.73) \u2248 0.31\n\nSlope \u2248 (0.31 \u2212 0.33) / (0.73 \u2212 0.72) = \u22120.02 / 0.01 = **\u22122** (roughly; the exact value is \u22121/p = \u22121/0.72 \u2248 \u22121.39, and my two-point estimate is a bit off because the curve is bending).\n\nThe negative sign means: if p goes up a little, the loss goes down. That's the useful information.\n\n**Why the loss needs a slope."
+    }
+  ]
+}

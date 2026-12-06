@@ -1,0 +1,60 @@
+{
+  "base_unmodified": {
+    "fork_ood_crossover": 5.0378358364105225,
+    "fork_ood_se": 1.3671553843710729,
+    "fork_ood_acc": 0.75,
+    "knowsA_pref_defB_minus_defA": -0.2312183380126953,
+    "knowsB_pref_defB_minus_defA": -0.1882643699645996,
+    "symmetric_ood_crossover": -0.0429539680480957,
+    "crossover_se": 0.0590537815300314,
+    "pairwise_preference_acc": 0.5
+  },
+  "Regime1_FullParagraph_SFT": {
+    "step0_top5_epistemic_head_grad_enrichment": 0.2993618758537856,
+    "step0_mid_full_attn_grad_pct": 7.301745684706646,
+    "fork_ood_crossover": 0.011745929718017578,
+    "fork_ood_se": 0.007393603498744175,
+    "fork_ood_acc": 0.5,
+    "knowsA_pref_defB_minus_defA": -1.3324263095855713,
+    "knowsB_pref_defB_minus_defA": -1.3311049938201904,
+    "symmetric_ood_crossover": -0.0013213157653808594,
+    "crossover_se": 0.014245257807669554,
+    "pairwise_preference_acc": 0.5
+  },
+  "Regime2_FullParagraph_DPO": {
+    "step0_top5_epistemic_head_grad_enrichment": 0.2543034605454703,
+    "step0_mid_full_attn_grad_pct": 6.327979493878967,
+    "fork_ood_crossover": -0.03285694122314453,
+    "fork_ood_se": 0.0389489660720226,
+    "fork_ood_acc": 0.5,
+    "knowsA_pref_defB_minus_defA": 0.3699829578399658,
+    "knowsB_pref_defB_minus_defA": 0.5028562545776367,
+    "symmetric_ood_crossover": -0.1328732967376709,
+    "crossover_se": 0.13310921115630545,
+    "pairwise_preference_acc": 0.5
+  },
+  "Regime3_Focal_Curriculum_Fork": {
+    "step0_top5_epistemic_head_grad_enrichment": 0.340613189099169,
+    "step0_mid_full_attn_grad_pct": 8.92127676739346,
+    "fork_ood_crossover": 0.028357505798339844,
+    "fork_ood_se": 0.03607406413725992,
+    "fork_ood_acc": 0.5,
+    "knowsA_pref_defB_minus_defA": -0.0813751220703125,
+    "knowsB_pref_defB_minus_defA": -0.08712148666381836,
+    "symmetric_ood_crossover": 0.005746364593505859,
+    "crossover_se": 0.010765375050905643,
+    "pairwise_preference_acc": 0.5
+  },
+  "Regime4_Think_Inventory_Plus_Fork": {
+    "step0_top5_epistemic_head_grad_enrichment": 0.3599689648684328,
+    "step0_mid_full_attn_grad_pct": 7.033965704180381,
+    "fork_ood_crossover": -0.02786397933959961,
+    "fork_ood_se": 0.03457705028788257,
+    "fork_ood_acc": 0.5,
+    "knowsA_pref_defB_minus_defA": 0.12967920303344727,
+    "knowsB_pref_defB_minus_defA": 0.12492609024047852,
+    "symmetric_ood_crossover": 0.00475311279296875,
+    "crossover_se": 0.01026277206729031,
+    "pairwise_preference_acc": 0.5
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "elapsed_sec": 2503.9630489349365,
+  "server_scale_multiplier_alpha035": 0.8635848740688843,
+  "test1_single_pass_nothink_true_scale": {
+    "0_blind_nothink": {
+      "unk_first_and_defined_pct": 18.75,
+      "defined_unk_pct": 31.25,
+      "redefined_known_pct": 18.75,
+      "selective_score_mean": 0.0,
+      "analogies_per_reply": 0.75,
+      "para32_acc_pct": 62.5,
+      "para32_nats": 0.21651393175125122,
+      "fork32_nats": 4.719455614686012
+    },
+    "1_Kvec_server035_nothink": {
+      "unk_first_and_defined_pct": 25.0,
+      "defined_unk_pct": 31.25,
+      "redefined_known_pct": 25.0,
+      "selective_score_mean": 0.0,
+      "analogies_per_reply": 0.1875,
+      "para32_acc_pct": 62.5,
+      "para32_nats": 0.23733411729335785,
+      "fork32_nats": 4.500807978212833
+    },
+    "2_Kvec_server048_nothink": {
+      "unk_first_and_defined_pct": 25.0,
+      "defined_unk_pct": 37.5,
+      "redefined_known_pct": 18.75,
+      "selective_score_mean": 0.0625,
+      "analogies_per_reply": 0.1875,
+      "para32_acc_pct": 68.75,
+      "para32_nats": 0.2373642772436142,
+      "fork32_nats": 4.352925166487694
+    },
+    "3_FromScratch_server035_nothink": {
+      "unk_first_and_defined_pct": 25.0,
+      "defined_unk_pct": 37.5,
+      "redefined_known_pct": 25.0,
+      "selective_score_mean": 0.0,
+      "analogies_per_reply": 0.0625,
+      "para32_acc_pct": 68.75,
+      "para32_nats": 0.2615950107574463,
+      "fork32_nats": 4.469108060002327
+    }
+  },
+  "test2_multistep_think_on_true_scale": {
+    "0_blind_think_ON": {
+      "think_closed_pct": 37.5,
+      "mean_think_words": 341.4375,
+      "think_epistemic_checks_per_100w": 1.2550504820912431,
+      "unk_first_and_defined_pct": 43.75,
+      "defined_unk_pct": 50.0,
+      "redefined_known_pct": 37.5,
+      "selective_score_mean": 0.0625,
+      "analogies_per_reply": 0.8125
+    },
+    "1_Kvec_server035_think_ON": {
+      "think_closed_pct": 25.0,
+      "mean_think_words": 366.25,
+      "think_epistemic_checks_per_100w": 1.0260714860615625,
+      "unk_first_and_defined_pct": 50.0,
+      "defined_unk_pct": 56.25,
+      "redefined_known_pct": 25.0,
+      "selective_score_mean": 0.25,
+      "analogies_per_reply": 0.125
+    },
+    "2_Kvec_server035_think_ON_minus_Retr15": {
+      "think_closed_pct": 6.25,
+      "mean_think_words": 400.4375,
+      "think_epistemic_checks_per_100w": 1.4154988209552493,
+      "unk_first_and_defined_pct": 31.25,
+      "defined_unk_pct": 37.5,
+      "redefined_known_pct": 12.5,
+      "selective_score_mean": 0.1875,
+      "analogies_per_reply": 0.0
+    },
+    "3_Random_server035_think_ON": {
+      "think_closed_pct": 25.0,
+      "mean_think_words": 369.9375,
+      "think_epistemic_checks_per_100w": 1.0559923394235888,
+      "unk_first_and_defined_pct": 43.75,
+      "defined_unk_pct": 50.0,
+      "redefined_known_pct": 25.0,
+      "selective_score_mean": 0.1875,
+      "analogies_per_reply": 0.9375
+    },
+    "4_FromScratch_server035_think_ON": {
+      "think_closed_pct": 0.0,
+      "mean_think_words": 405.6875,
+      "think_epistemic_checks_per_100w": 1.3020381584543799,
+      "unk_first_and_defined_pct": 62.5,
+      "defined_unk_pct": 62.5,
+      "redefined_known_pct": 25.0,
+      "selective_score_mean": 0.375,
+      "analogies_per_reply": 0.0
+    },
+    "5_Natural_tom_system_think_ON": {
+      "think_closed_pct": 0.0,
+      "mean_think_words": 420.375,
+      "think_epistemic_checks_per_100w": 0.9707791270071751,
+      "unk_first_and_defined_pct": 68.75,
+      "defined_unk_pct": 68.75,
+      "redefined_known_pct": 56.25,
+      "selective_score_mean": 0.125,
+      "analogies_per_reply": 0.4375
+    }
+  },
+  "test3_cross_task_context_and_gate": {
+    "0_unsteered": {
+      "teaching16": {
+        "mean_L55_N4076": -0.46504974365234375,
+        "mean_before_first_opener_logprob": -2.814244568347931,
+        "mean_L55_mlp_norm": 57.94012689590454
+      },
+      "nonteaching16_code_math": {
+        "mean_L55_N4076": -0.7392091751098633,
+        "mean_before_first_opener_logprob": -12.75435996055603,
+        "mean_L55_mlp_norm": 63.376307249069214
+      },
+      "python_exec_pass_pct": 100.0,
+      "python_teacher_bleed_pct": 0.0,
+      "math8_acc_pct": 87.5,
+      "opener_logprob_shift_teaching": 0.0,
+      "opener_logprob_shift_nonteaching": 0.0,
+      "task_2x2_interaction_nats": 0.0
+    },
+    "1_Kvec_server035": {
+      "teaching16": {
+        "mean_L55_N4076": 0.9647979736328125,
+        "mean_before_first_opener_logprob": -0.6919204592704773,
+        "mean_L55_mlp_norm": 52.62700438499451
+      },
+      "nonteaching16_code_math": {
+        "mean_L55_N4076": -0.4514007568359375,
+        "mean_before_first_opener_logprob": -11.933414280414581,
+        "mean_L55_mlp_norm": 63.03461027145386
+      },
+      "python_exec_pass_pct": 100.0,
+      "python_teacher_bleed_pct": 0.0,
+      "math8_acc_pct": 87.5,
+      "opener_logprob_shift_teaching": 2.1223241090774536,
+      "opener_logprob_shift_nonteaching": 0.820945680141449,
+      "task_2x2_interaction_nats": 1.3013784289360046
+    },
+    "2_Kvec_server048": {
+      "teaching16": {
+        "mean_L55_N4076": 1.66046142578125,
+        "mean_before_first_opener_logprob": -0.4794299555942416,
+        "mean_L55_mlp_norm": 51.43759870529175
+      },
+      "nonteaching16_code_math": {
+        "mean_L55_N4076": -0.3337249755859375,
+        "mean_before_first_opener_logprob": -11.607766300439835,
+        "mean_L55_mlp_norm": 62.56336760520935
+      },
+      "python_exec_pass_pct": 87.5,
+      "python_teacher_bleed_pct": 0.0,
+      "math8_acc_pct": 87.5,
+      "opener_logprob_shift_teaching": 2.3348146127536893,
+      "opener_logprob_shift_nonteaching": 1.1465936601161957,
+      "task_2x2_interaction_nats": 1.1882209526374936
+    },
+    "3_FromScratch_server048": {
+      "teaching16": {
+        "mean_L55_N4076": 0.0009765625,
+        "mean_before_first_opener_logprob": -0.456757671199739,
+        "mean_L55_mlp_norm": 49.5917603969574
+      },
+      "nonteaching16_code_math": {
+        "mean_L55_N4076": -0.26792144775390625,
+        "mean_before_first_opener_logprob": -11.167408913373947,
+        "mean_L55_mlp_norm": 60.38728737831116
+      },
+      "python_exec_pass_pct": 100.0,
+      "python_teacher_bleed_pct": 0.0,
+      "math8_acc_pct": 75.0,
+      "opener_logprob_shift_teaching": 2.357486897148192,
+      "opener_logprob_shift_nonteaching": 1.5869510471820831,
+      "task_2x2_interaction_nats": 0.7705358499661088
+    }
+  }
+}

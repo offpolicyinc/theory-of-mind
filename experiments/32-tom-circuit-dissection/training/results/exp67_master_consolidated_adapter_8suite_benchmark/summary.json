@@ -1,0 +1,51 @@
+{
+  "n_trainable_params": 11354112,
+  "pct_of_27b_params": 0.042052266666666664,
+  "checkpoint_path": "/home/peter-wang/Desktop/REPOS/off-policy-private/.claude/worktrees/tom-circuit-dissection/ideas/theory-of-mind/experiments/32-tom-circuit-dissection/results/exp67_master_consolidated_adapter_8suite_benchmark/master_surgical_lora_L35_55_r8.pt",
+  "eight_suite_comparison": {
+    "0_Base_27B": {
+      "suite1_sci_econ_ood_acc_pct": 62.5,
+      "suite1_sci_econ_ood_nats": 0.2519527077674866,
+      "suite1_sci_econ_fork_nats": 7.516052335500717,
+      "suite2_conduit_codebase_ood_acc_pct": 62.5,
+      "suite2_conduit_codebase_ood_nats": 0.18107515573501587,
+      "suite2_conduit_codebase_fork_nats": 1.9228588938713074,
+      "suite3_multilingual_zh_es_acc_pct": 75.0,
+      "suite3_multilingual_zh_es_nats": 0.2550364335378011,
+      "suite3_zh_acc_pct": 100.0,
+      "suite3_es_acc_pct": 50.0,
+      "suite4_intra_concept_facet_acc_pct": 75.0,
+      "suite4_intra_concept_facet_nats": 0.18606426318486533,
+      "suite5_misconception10_refute_pct": 90.0,
+      "suite5_misconception10_mech_pct": 80.0,
+      "suite5_misconception10_joint_pct": 70.0,
+      "suite6_4rung_frontier_exact_acc_pct": 70.0,
+      "suite7_epistemic16_acc_pct": 100.0,
+      "suite7_epistemic16_gap_logits": 12.9921875,
+      "suite8_math_qa_acc_pct": 87.5,
+      "eight_suite_headline_mean_pct": 75.3125
+    },
+    "1_Master_Consolidated_Surgical_QLoRA": {
+      "suite1_sci_econ_ood_acc_pct": 100.0,
+      "suite1_sci_econ_ood_nats": 1.8544467389583588,
+      "suite1_sci_econ_fork_nats": 27.5501469373703,
+      "suite2_conduit_codebase_ood_acc_pct": 100.0,
+      "suite2_conduit_codebase_ood_nats": 1.5724517703056335,
+      "suite2_conduit_codebase_fork_nats": 20.36231017112732,
+      "suite3_multilingual_zh_es_acc_pct": 91.66666666666667,
+      "suite3_multilingual_zh_es_nats": 0.6535157759984334,
+      "suite3_zh_acc_pct": 100.0,
+      "suite3_es_acc_pct": 83.33333333333334,
+      "suite4_intra_concept_facet_acc_pct": 75.0,
+      "suite4_intra_concept_facet_nats": 0.4095696409543355,
+      "suite5_misconception10_refute_pct": 90.0,
+      "suite5_misconception10_mech_pct": 80.0,
+      "suite5_misconception10_joint_pct": 70.0,
+      "suite6_4rung_frontier_exact_acc_pct": 80.0,
+      "suite7_epistemic16_acc_pct": 100.0,
+      "suite7_epistemic16_gap_logits": 12.9453125,
+      "suite8_math_qa_acc_pct": 87.5,
+      "eight_suite_headline_mean_pct": 88.02083333333334
+    }
+  }
+}

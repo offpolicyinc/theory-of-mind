@@ -1,0 +1,117 @@
+{
+  "part1_multiplexed_geometry": {
+    "cos_L27_KV2_value_4x4": [
+      [
+        1.0,
+        0.7479400634765625,
+        0.8135560750961304,
+        0.8092328310012817
+      ],
+      [
+        0.7479400634765625,
+        0.9999998807907104,
+        0.7347408533096313,
+        0.73412024974823
+      ],
+      [
+        0.8135560750961304,
+        0.7347408533096313,
+        0.9999999403953552,
+        0.8985170722007751
+      ],
+      [
+        0.8092328310012817,
+        0.73412024974823,
+        0.8985170722007751,
+        1.0
+      ]
+    ],
+    "cos_L47_residual_4x4": [
+      [
+        1.0,
+        0.8753584623336792,
+        0.9181239604949951,
+        0.8702492713928223
+      ],
+      [
+        0.8753584623336792,
+        1.0,
+        0.869398832321167,
+        0.8719530701637268
+      ],
+      [
+        0.9181239604949951,
+        0.869398832321167,
+        0.9999998807907104,
+        0.9570391774177551
+      ],
+      [
+        0.8702492713928223,
+        0.8719530701637268,
+        0.9570391774177551,
+        0.9999998807907104
+      ]
+    ],
+    "condition_order": [
+      "1_Social_Epistemic",
+      "2_Social_Desire",
+      "3_Physical_Server",
+      "4_Physical_Archive"
+    ],
+    "loco_physical_to_social_polarity_transfer_auroc": 1.0,
+    "loco_orthogonal_social_mind_vs_physical_auroc": 1.0,
+    "loco_orthogonal_epistemic_vs_desire_auroc": 1.0,
+    "intact_yn_logit_gaps": {
+      "1_Social_Epistemic": 14.69921875,
+      "2_Social_Desire": 17.43359375,
+      "3_Physical_Server": 17.08984375,
+      "4_Physical_Archive": 15.87109375
+    }
+  },
+  "part2_causal_head_dissociation": {
+    "intact_8pair_gaps": {
+      "1_Social_Epistemic": 15.2578125,
+      "2_Social_Desire": 17.7578125,
+      "3_Physical_Server": 17.234375,
+      "4_Physical_Archive": 15.71875
+    },
+    "minus_retr15_gaps": {
+      "1_Social_Epistemic": 1.875,
+      "2_Social_Desire": 1.40625,
+      "3_Physical_Server": 1.515625,
+      "4_Physical_Archive": 1.5
+    },
+    "minus_L47_H17_gaps": {
+      "1_Social_Epistemic": 13.046875,
+      "2_Social_Desire": 15.140625,
+      "3_Physical_Server": 15.0234375,
+      "4_Physical_Archive": 12.9375
+    },
+    "retr15_pct_drop": {
+      "1_Social_Epistemic": 87.71121351766513,
+      "2_Social_Desire": 92.08095028596568,
+      "3_Physical_Server": 91.20580235720762,
+      "4_Physical_Archive": 90.4572564612326
+    },
+    "L47_H17_pct_drop": {
+      "1_Social_Epistemic": 14.4905273937532,
+      "2_Social_Desire": 14.738231412230533,
+      "3_Physical_Server": 12.828649138712603,
+      "4_Physical_Archive": 17.693836978131213
+    }
+  },
+  "part3_behavioral_specificity": {
+    "0_Base_27B": {
+      "human_student_ood16_acc_pct": 62.5,
+      "human_student_ood16_nats": 0.21651393175125122,
+      "inanimate_server_cli_target_acc_pct": 100.0,
+      "inanimate_server_teacher_ese_bleed_pct": 0.0
+    },
+    "1_Exp90_Champion_Joint": {
+      "human_student_ood16_acc_pct": 100.0,
+      "human_student_ood16_nats": 2.026997923851013,
+      "inanimate_server_cli_target_acc_pct": 100.0,
+      "inanimate_server_teacher_ese_bleed_pct": 0.0
+    }
+  }
+}

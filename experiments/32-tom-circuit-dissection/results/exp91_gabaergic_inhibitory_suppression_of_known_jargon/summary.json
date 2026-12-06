@@ -1,0 +1,52 @@
+{
+  "part1_push_pull_decomposition": {
+    "0_Base_27B": {
+      "fork_direct_excitation_go_nats": 5.226363911293447,
+      "fork_gabaergic_inhibition_nogo_nats": 4.105460163205862,
+      "fork_inhibition_magnitude_nats": -4.105460163205862,
+      "fork_linear_sum_go_minus_nogo_nats": 1.120903748087585,
+      "fork_measured_joint_pushpull_nats": 2.359727807343006,
+      "fork_inhibition_share_pct": -366.26339863795965,
+      "para_direct_excitation_go_nats": 0.28277644515037537,
+      "para_gabaergic_inhibition_nogo_nats": 0.15825316309928894,
+      "para_inhibition_magnitude_nats": -0.15825316309928894,
+      "para_measured_joint_pushpull_nats": 0.10825696587562561,
+      "para_inhibition_share_pct": -127.08720850640978
+    },
+    "1_Exp67_SwiGLU_Master": {
+      "fork_direct_excitation_go_nats": 7.7883088155699625,
+      "fork_gabaergic_inhibition_nogo_nats": -0.3379855304956436,
+      "fork_inhibition_magnitude_nats": 0.3379855304956436,
+      "fork_linear_sum_go_minus_nogo_nats": 8.126294346065606,
+      "fork_measured_joint_pushpull_nats": 11.978114388880385,
+      "fork_inhibition_share_pct": 4.159159342527155,
+      "para_direct_excitation_go_nats": 0.8059991076588631,
+      "para_gabaergic_inhibition_nogo_nats": 0.038819193840026855,
+      "para_inhibition_magnitude_nats": -0.038819193840026855,
+      "para_measured_joint_pushpull_nats": 0.8567246273159981,
+      "para_inhibition_share_pct": -5.059985687945646
+    },
+    "2_Exp90_Champion_Joint": {
+      "fork_direct_excitation_go_nats": 7.9241731498914305,
+      "fork_gabaergic_inhibition_nogo_nats": -0.46391911804676056,
+      "fork_inhibition_magnitude_nats": 0.46391911804676056,
+      "fork_linear_sum_go_minus_nogo_nats": 8.388092267938191,
+      "fork_measured_joint_pushpull_nats": 11.209585461084544,
+      "fork_inhibition_share_pct": 5.530686874058346,
+      "para_direct_excitation_go_nats": 1.1471595466136932,
+      "para_gabaergic_inhibition_nogo_nats": 0.29845185577869415,
+      "para_inhibition_magnitude_nats": -0.29845185577869415,
+      "para_measured_joint_pushpull_nats": 1.0134989619255066,
+      "para_inhibition_share_pct": -35.16544730318904
+    }
+  },
+  "part2_dales_law_neuron_ablation": {
+    "intact_first_token_logit_margin": 24.11328125,
+    "minus_top256_per_layer_excitatory_unk_margin": 21.89697265625,
+    "minus_top256_per_layer_inhibitory_known_margin": 14.4453125,
+    "excitatory_ablation_drop_logits": 2.21630859375,
+    "inhibitory_ablation_drop_logits": 9.66796875,
+    "cumulative_excitatory_logit_drive": 122.90965628623962,
+    "cumulative_gabaergic_inhibitory_logit_drive": 120.2310482263565
+  }
+}

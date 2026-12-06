@@ -1,0 +1,848 @@
+{
+  "top_by_selectivity": [
+    {
+      "layer": 11,
+      "head": 16,
+      "target_attn": 0.9476974010467529,
+      "selectivity": 0.9460117816925049,
+      "loqo_belief_d": 1.1743355989456177,
+      "combined_score": 1.1109353122634786
+    },
+    {
+      "layer": 27,
+      "head": 14,
+      "target_attn": 0.900446891784668,
+      "selectivity": 0.8952656984329224,
+      "loqo_belief_d": 4.71997594833374,
+      "combined_score": 4.225632563971601
+    },
+    {
+      "layer": 23,
+      "head": 4,
+      "target_attn": 0.8119485378265381,
+      "selectivity": 0.8112958073616028,
+      "loqo_belief_d": 2.8616437911987305,
+      "combined_score": 2.321639609961892
+    },
+    {
+      "layer": 7,
+      "head": 9,
+      "target_attn": 0.8082138299942017,
+      "selectivity": 0.8074046969413757,
+      "loqo_belief_d": 0.5771322250366211,
+      "combined_score": 0.4659792692507949
+    },
+    {
+      "layer": 19,
+      "head": 22,
+      "target_attn": 0.8063649535179138,
+      "selectivity": 0.8019415140151978,
+      "loqo_belief_d": 2.2929811477661133,
+      "combined_score": 1.8388367732478628
+    },
+    {
+      "layer": 11,
+      "head": 17,
+      "target_attn": 0.7794568538665771,
+      "selectivity": 0.7761117219924927,
+      "loqo_belief_d": 0.37336260080337524,
+      "combined_score": 0.2897710910371032
+    },
+    {
+      "layer": 7,
+      "head": 8,
+      "target_attn": 0.7572298049926758,
+      "selectivity": 0.7572111487388611,
+      "loqo_belief_d": -0.10104677826166153,
+      "combined_score": 0.0
+    },
+    {
+      "layer": 35,
+      "head": 22,
+      "target_attn": 0.7359788417816162,
+      "selectivity": 0.7330090403556824,
+      "loqo_belief_d": 6.015128135681152,
+      "combined_score": 4.409143302352106
+    },
+    {
+      "layer": 7,
+      "head": 5,
+      "target_attn": 0.7328066229820251,
+      "selectivity": 0.7257469892501831,
+      "loqo_belief_d": 1.2643920183181763,
+      "combined_score": 0.9176287005263788
+    },
+    {
+      "layer": 15,
+      "head": 1,
+      "target_attn": 0.7215323448181152,
+      "selectivity": 0.7194768190383911,
+      "loqo_belief_d": 1.8082841634750366,
+      "combined_score": 1.3010185378545174
+    },
+    {
+      "layer": 43,
+      "head": 16,
+      "target_attn": 0.7009947896003723,
+      "selectivity": 0.6949479579925537,
+      "loqo_belief_d": 3.3985037803649902,
+      "combined_score": 2.361783262394624
+    },
+    {
+      "layer": 19,
+      "head": 18,
+      "target_attn": 0.7024329900741577,
+      "selectivity": 0.6932213306427002,
+      "loqo_belief_d": 2.1501615047454834,
+      "combined_score": 1.4905378194163745
+    },
+    {
+      "layer": 7,
+      "head": 11,
+      "target_attn": 0.6941663026809692,
+      "selectivity": 0.6907855868339539,
+      "loqo_belief_d": -0.24998633563518524,
+      "combined_score": 0.0
+    },
+    {
+      "layer": 11,
+      "head": 22,
+      "target_attn": 0.686565637588501,
+      "selectivity": 0.681411862373352,
+      "loqo_belief_d": 0.9563788175582886,
+      "combined_score": 0.6516878712068177
+    },
+    {
+      "layer": 31,
+      "head": 21,
+      "target_attn": 0.6765804290771484,
+      "selectivity": 0.664563775062561,
+      "loqo_belief_d": 5.576423645019531,
+      "combined_score": 3.7058891488823065
+    },
+    {
+      "layer": 11,
+      "head": 20,
+      "target_attn": 0.6650657653808594,
+      "selectivity": 0.6541703343391418,
+      "loqo_belief_d": 1.0062545537948608,
+      "combined_score": 0.6582618778862681
+    },
+    {
+      "layer": 15,
+      "head": 3,
+      "target_attn": 0.6444511413574219,
+      "selectivity": 0.6411552429199219,
+      "loqo_belief_d": 2.772104263305664,
+      "combined_score": 1.7773491823390941
+    },
+    {
+      "layer": 27,
+      "head": 12,
+      "target_attn": 0.6447954177856445,
+      "selectivity": 0.64021897315979,
+      "loqo_belief_d": 1.8876502513885498,
+      "combined_score": 1.2085095056287969
+    },
+    {
+      "layer": 31,
+      "head": 1,
+      "target_attn": 0.6126956939697266,
+      "selectivity": 0.6045121550559998,
+      "loqo_belief_d": 3.8894052505493164,
+      "combined_score": 2.351192749895688
+    },
+    {
+      "layer": 7,
+      "head": 6,
+      "target_attn": 0.5801236629486084,
+      "selectivity": 0.5785967707633972,
+      "loqo_belief_d": -0.5364354848861694,
+      "combined_score": 0.0
+    },
+    {
+      "layer": 27,
+      "head": 16,
+      "target_attn": 0.5774192810058594,
+      "selectivity": 0.5680698752403259,
+      "loqo_belief_d": 4.833280563354492,
+      "combined_score": 2.7456410866262786
+    },
+    {
+      "layer": 23,
+      "head": 23,
+      "target_attn": 0.5581283569335938,
+      "selectivity": 0.5500736236572266,
+      "loqo_belief_d": 1.6065315008163452,
+      "combined_score": 0.8837106041735296
+    },
+    {
+      "layer": 43,
+      "head": 14,
+      "target_attn": 0.5535488128662109,
+      "selectivity": 0.5436966419219971,
+      "loqo_belief_d": 5.308178424835205,
+      "combined_score": 2.886038784305697
+    },
+    {
+      "layer": 23,
+      "head": 2,
+      "target_attn": 0.5406614542007446,
+      "selectivity": 0.537683367729187,
+      "loqo_belief_d": 0.03188396990299225,
+      "combined_score": 0.017143480314016912
+    },
+    {
+      "layer": 3,
+      "head": 23,
+      "target_attn": 0.5435842871665955,
+      "selectivity": 0.5354862213134766,
+      "loqo_belief_d": -0.34378692507743835,
+      "combined_score": 0.0
+    },
+    {
+      "layer": 23,
+      "head": 15,
+      "target_attn": 0.5274734497070312,
+      "selectivity": 0.5261415839195251,
+      "loqo_belief_d": -0.631734311580658,
+      "combined_score": 0.0
+    },
+    {
+      "layer": 31,
+      "head": 3,
+      "target_attn": 0.5381760597229004,
+      "selectivity": 0.5250005125999451,
+      "loqo_belief_d": 2.7201592922210693,
+      "combined_score": 1.4280850227695652
+    },
+    {
+      "layer": 27,
+      "head": 3,
+      "target_attn": 0.5313234329223633,
+      "selectivity": 0.5143675208091736,
+      "loqo_belief_d": 0.4128732979297638,
+      "combined_score": 0.2123686146644399
+    },
+    {
+      "layer": 47,
+      "head": 1,
+      "target_attn": 0.5075054168701172,
+      "selectivity": 0.4885622560977936,
+      "loqo_belief_d": 3.3609020709991455,
+      "combined_score": 1.6420098983310893
+    },
+    {
+      "layer": 11,
+      "head": 9,
+      "target_attn": 0.4910746216773987,
+      "selectivity": 0.48826485872268677,
+      "loqo_belief_d": 0.6826518177986145,
+      "combined_score": 0.3333148933742258
+    }
+  ],
+  "top_by_combined": [
+    {
+      "layer": 35,
+      "head": 22,
+      "target_attn": 0.7359788417816162,
+      "selectivity": 0.7330090403556824,
+      "loqo_belief_d": 6.015128135681152,
+      "combined_score": 4.409143302352106
+    },
+    {
+      "layer": 27,
+      "head": 14,
+      "target_attn": 0.900446891784668,
+      "selectivity": 0.8952656984329224,
+      "loqo_belief_d": 4.71997594833374,
+      "combined_score": 4.225632563971601
+    },
+    {
+      "layer": 31,
+      "head": 21,
+      "target_attn": 0.6765804290771484,
+      "selectivity": 0.664563775062561,
+      "loqo_belief_d": 5.576423645019531,
+      "combined_score": 3.7058891488823065
+    },
+    {
+      "layer": 43,
+      "head": 14,
+      "target_attn": 0.5535488128662109,
+      "selectivity": 0.5436966419219971,
+      "loqo_belief_d": 5.308178424835205,
+      "combined_score": 2.886038784305697
+    },
+    {
+      "layer": 27,
+      "head": 16,
+      "target_attn": 0.5774192810058594,
+      "selectivity": 0.5680698752403259,
+      "loqo_belief_d": 4.833280563354492,
+      "combined_score": 2.7456410866262786
+    },
+    {
+      "layer": 43,
+      "head": 16,
+      "target_attn": 0.7009947896003723,
+      "selectivity": 0.6949479579925537,
+      "loqo_belief_d": 3.3985037803649902,
+      "combined_score": 2.361783262394624
+    },
+    {
+      "layer": 31,
+      "head": 1,
+      "target_attn": 0.6126956939697266,
+      "selectivity": 0.6045121550559998,
+      "loqo_belief_d": 3.8894052505493164,
+      "combined_score": 2.351192749895688
+    },
+    {
+      "layer": 23,
+      "head": 4,
+      "target_attn": 0.8119485378265381,
+      "selectivity": 0.8112958073616028,
+      "loqo_belief_d": 2.8616437911987305,
+      "combined_score": 2.321639609961892
+    },
+    {
+      "layer": 19,
+      "head": 22,
+      "target_attn": 0.8063649535179138,
+      "selectivity": 0.8019415140151978,
+      "loqo_belief_d": 2.2929811477661133,
+      "combined_score": 1.8388367732478628
+    },
+    {
+      "layer": 15,
+      "head": 3,
+      "target_attn": 0.6444511413574219,
+      "selectivity": 0.6411552429199219,
+      "loqo_belief_d": 2.772104263305664,
+      "combined_score": 1.7773491823390941
+    },
+    {
+      "layer": 47,
+      "head": 1,
+      "target_attn": 0.5075054168701172,
+      "selectivity": 0.4885622560977936,
+      "loqo_belief_d": 3.3609020709991455,
+      "combined_score": 1.6420098983310893
+    },
+    {
+      "layer": 43,
+      "head": 12,
+      "target_attn": 0.4585433006286621,
+      "selectivity": 0.4077749252319336,
+      "loqo_belief_d": 3.709768295288086,
+      "combined_score": 1.512750489238897
+    },
+    {
+      "layer": 27,
+      "head": 22,
+      "target_attn": 0.3836565613746643,
+      "selectivity": 0.3784645199775696,
+      "loqo_belief_d": 3.979005813598633,
+      "combined_score": 1.5059125252315653
+    },
+    {
+      "layer": 19,
+      "head": 18,
+      "target_attn": 0.7024329900741577,
+      "selectivity": 0.6932213306427002,
+      "loqo_belief_d": 2.1501615047454834,
+      "combined_score": 1.4905378194163745
+    },
+    {
+      "layer": 31,
+      "head": 3,
+      "target_attn": 0.5381760597229004,
+      "selectivity": 0.5250005125999451,
+      "loqo_belief_d": 2.7201592922210693,
+      "combined_score": 1.4280850227695652
+    },
+    {
+      "layer": 15,
+      "head": 1,
+      "target_attn": 0.7215323448181152,
+      "selectivity": 0.7194768190383911,
+      "loqo_belief_d": 1.8082841634750366,
+      "combined_score": 1.3010185378545174
+    },
+    {
+      "layer": 43,
+      "head": 15,
+      "target_attn": 0.25269031524658203,
+      "selectivity": 0.17600584030151367,
+      "loqo_belief_d": 7.236379623413086,
+      "combined_score": 1.2736450763595712
+    },
+    {
+      "layer": 43,
+      "head": 13,
+      "target_attn": 0.22256851196289062,
+      "selectivity": 0.19497108459472656,
+      "loqo_belief_d": 6.513352394104004,
+      "combined_score": 1.2699153806261165
+    },
+    {
+      "layer": 39,
+      "head": 15,
+      "target_attn": 0.3861593008041382,
+      "selectivity": 0.3822830319404602,
+      "loqo_belief_d": 3.2175469398498535,
+      "combined_score": 1.2300135995765515
+    },
+    {
+      "layer": 35,
+      "head": 20,
+      "target_attn": 0.25852537155151367,
+      "selectivity": 0.24997162818908691,
+      "loqo_belief_d": 4.900466442108154,
+      "combined_score": 1.2249775754197572
+    },
+    {
+      "layer": 27,
+      "head": 12,
+      "target_attn": 0.6447954177856445,
+      "selectivity": 0.64021897315979,
+      "loqo_belief_d": 1.8876502513885498,
+      "combined_score": 1.2085095056287969
+    },
+    {
+      "layer": 47,
+      "head": 5,
+      "target_attn": 0.20936012268066406,
+      "selectivity": 0.19293823838233948,
+      "loqo_belief_d": 6.134039402008057,
+      "combined_score": 1.1834907563912935
+    },
+    {
+      "layer": 27,
+      "head": 17,
+      "target_attn": 0.45865917205810547,
+      "selectivity": 0.44819802045822144,
+      "loqo_belief_d": 2.5032548904418945,
+      "combined_score": 1.121953886598419
+    },
+    {
+      "layer": 11,
+      "head": 16,
+      "target_attn": 0.9476974010467529,
+      "selectivity": 0.9460117816925049,
+      "loqo_belief_d": 1.1743355989456177,
+      "combined_score": 1.1109353122634786
+    },
+    {
+      "layer": 31,
+      "head": 5,
+      "target_attn": 0.3129844665527344,
+      "selectivity": 0.2884092926979065,
+      "loqo_belief_d": 3.81072735786438,
+      "combined_score": 1.0990491819462278
+    },
+    {
+      "layer": 31,
+      "head": 9,
+      "target_attn": 0.3037269115447998,
+      "selectivity": 0.28901243209838867,
+      "loqo_belief_d": 3.6317083835601807,
+      "combined_score": 1.0496088726048356
+    },
+    {
+      "layer": 39,
+      "head": 4,
+      "target_attn": 0.4594913721084595,
+      "selectivity": 0.45363256335258484,
+      "loqo_belief_d": 2.2944836616516113,
+      "combined_score": 1.0408525050056454
+    },
+    {
+      "layer": 31,
+      "head": 14,
+      "target_attn": 0.42355626821517944,
+      "selectivity": 0.4155111312866211,
+      "loqo_belief_d": 2.4983229637145996,
+      "combined_score": 1.0380810009723973
+    },
+    {
+      "layer": 31,
+      "head": 20,
+      "target_attn": 0.1993224322795868,
+      "selectivity": 0.18439552187919617,
+      "loqo_belief_d": 5.363958835601807,
+      "combined_score": 0.9890899888293205
+    },
+    {
+      "layer": 35,
+      "head": 23,
+      "target_attn": 0.21940326690673828,
+      "selectivity": 0.20706939697265625,
+      "loqo_belief_d": 4.517496109008789,
+      "combined_score": 0.9354351951187709
+    }
+  ],
+  "top_by_belief_d": [
+    {
+      "layer": 43,
+      "head": 15,
+      "target_attn": 0.25269031524658203,
+      "selectivity": 0.17600584030151367,
+      "loqo_belief_d": 7.236379623413086,
+      "combined_score": 1.2736450763595712
+    },
+    {
+      "layer": 43,
+      "head": 13,
+      "target_attn": 0.22256851196289062,
+      "selectivity": 0.19497108459472656,
+      "loqo_belief_d": 6.513352394104004,
+      "combined_score": 1.2699153806261165
+    },
+    {
+      "layer": 47,
+      "head": 5,
+      "target_attn": 0.20936012268066406,
+      "selectivity": 0.19293823838233948,
+      "loqo_belief_d": 6.134039402008057,
+      "combined_score": 1.1834907563912935
+    },
+    {
+      "layer": 43,
+      "head": 0,
+      "target_attn": 0.03740663081407547,
+      "selectivity": 0.032580431550741196,
+      "loqo_belief_d": 6.040192604064941,
+      "combined_score": 0.19679208169003104
+    },
+    {
+      "layer": 35,
+      "head": 22,
+      "target_attn": 0.7359788417816162,
+      "selectivity": 0.7330090403556824,
+      "loqo_belief_d": 6.015128135681152,
+      "combined_score": 4.409143302352106
+    },
+    {
+      "layer": 47,
+      "head": 11,
+      "target_attn": 0.05391120910644531,
+      "selectivity": 0.030736327171325684,
+      "loqo_belief_d": 5.785915374755859,
+      "combined_score": 0.17783778794409955
+    },
+    {
+      "layer": 15,
+      "head": 18,
+      "target_attn": 0.03119063749909401,
+      "selectivity": 0.018273472785949707,
+      "loqo_belief_d": 5.778766632080078,
+      "combined_score": 0.10559813478766955
+    },
+    {
+      "layer": 47,
+      "head": 23,
+      "target_attn": 0.054500579833984375,
+      "selectivity": -0.03396240994334221,
+      "loqo_belief_d": 5.740592002868652,
+      "combined_score": -0.19496433891889708
+    },
+    {
+      "layer": 43,
+      "head": 18,
+      "target_attn": 0.11975622177124023,
+      "selectivity": 0.11354690790176392,
+      "loqo_belief_d": 5.602547645568848,
+      "combined_score": 0.6361519615266502
+    },
+    {
+      "layer": 31,
+      "head": 21,
+      "target_attn": 0.6765804290771484,
+      "selectivity": 0.664563775062561,
+      "loqo_belief_d": 5.576423645019531,
+      "combined_score": 3.7058891488823065
+    },
+    {
+      "layer": 43,
+      "head": 20,
+      "target_attn": 0.08548545837402344,
+      "selectivity": 0.07167265564203262,
+      "loqo_belief_d": 5.568133354187012,
+      "combined_score": 0.39908290446356176
+    },
+    {
+      "layer": 31,
+      "head": 20,
+      "target_attn": 0.1993224322795868,
+      "selectivity": 0.18439552187919617,
+      "loqo_belief_d": 5.363958835601807,
+      "combined_score": 0.9890899888293205
+    },
+    {
+      "layer": 43,
+      "head": 14,
+      "target_attn": 0.5535488128662109,
+      "selectivity": 0.5436966419219971,
+      "loqo_belief_d": 5.308178424835205,
+      "combined_score": 2.886038784305697
+    },
+    {
+      "layer": 51,
+      "head": 14,
+      "target_attn": 0.029494524002075195,
+      "selectivity": 0.013933062553405762,
+      "loqo_belief_d": 5.148379802703857,
+      "combined_score": 0.07173269783976366
+    },
+    {
+      "layer": 51,
+      "head": 15,
+      "target_attn": 0.029252678155899048,
+      "selectivity": -0.005812991410493851,
+      "loqo_belief_d": 5.079183101654053,
+      "combined_score": -0.029525247742240524
+    },
+    {
+      "layer": 39,
+      "head": 16,
+      "target_attn": 0.171234130859375,
+      "selectivity": 0.15125638246536255,
+      "loqo_belief_d": 5.0491719245910645,
+      "combined_score": 0.7637194797593168
+    },
+    {
+      "layer": 63,
+      "head": 20,
+      "target_attn": 0.004049509763717651,
+      "selectivity": 0.003118703840300441,
+      "loqo_belief_d": 4.9327239990234375,
+      "combined_score": 0.015383705278896542
+    },
+    {
+      "layer": 35,
+      "head": 20,
+      "target_attn": 0.25852537155151367,
+      "selectivity": 0.24997162818908691,
+      "loqo_belief_d": 4.900466442108154,
+      "combined_score": 1.2249775754197572
+    },
+    {
+      "layer": 47,
+      "head": 7,
+      "target_attn": 0.04195547103881836,
+      "selectivity": 0.02487913705408573,
+      "loqo_belief_d": 4.871302604675293,
+      "combined_score": 0.12119380513364142
+    },
+    {
+      "layer": 27,
+      "head": 16,
+      "target_attn": 0.5774192810058594,
+      "selectivity": 0.5680698752403259,
+      "loqo_belief_d": 4.833280563354492,
+      "combined_score": 2.7456410866262786
+    },
+    {
+      "layer": 55,
+      "head": 1,
+      "target_attn": 0.0035573169589042664,
+      "selectivity": 0.0021485225297510624,
+      "loqo_belief_d": 4.786635875701904,
+      "combined_score": 0.010284195020660247
+    },
+    {
+      "layer": 27,
+      "head": 14,
+      "target_attn": 0.900446891784668,
+      "selectivity": 0.8952656984329224,
+      "loqo_belief_d": 4.71997594833374,
+      "combined_score": 4.225632563971601
+    },
+    {
+      "layer": 31,
+      "head": 0,
+      "target_attn": 0.11410236358642578,
+      "selectivity": 0.1127399206161499,
+      "loqo_belief_d": 4.647273540496826,
+      "combined_score": 0.5239332500371461
+    },
+    {
+      "layer": 47,
+      "head": 21,
+      "target_attn": 0.034229278564453125,
+      "selectivity": -0.006927369628101587,
+      "loqo_belief_d": 4.60351037979126,
+      "combined_score": -0.031890217987616376
+    },
+    {
+      "layer": 39,
+      "head": 9,
+      "target_attn": 0.05871449038386345,
+      "selectivity": 0.051600996404886246,
+      "loqo_belief_d": 4.5224175453186035,
+      "combined_score": 0.23336125149737974
+    },
+    {
+      "layer": 35,
+      "head": 23,
+      "target_attn": 0.21940326690673828,
+      "selectivity": 0.20706939697265625,
+      "loqo_belief_d": 4.517496109008789,
+      "combined_score": 0.9354351951187709
+    },
+    {
+      "layer": 43,
+      "head": 9,
+      "target_attn": 0.19713270664215088,
+      "selectivity": 0.18774276971817017,
+      "loqo_belief_d": 4.433823108673096,
+      "combined_score": 0.8324182308627144
+    },
+    {
+      "layer": 51,
+      "head": 13,
+      "target_attn": 0.013043135404586792,
+      "selectivity": -0.03073081187903881,
+      "loqo_belief_d": 4.3031005859375,
+      "combined_score": -0.132237774603027
+    },
+    {
+      "layer": 15,
+      "head": 23,
+      "target_attn": 0.024418823421001434,
+      "selectivity": -0.007614653557538986,
+      "loqo_belief_d": 4.211312294006348,
+      "combined_score": -0.032067684141463104
+    },
+    {
+      "layer": 43,
+      "head": 8,
+      "target_attn": 0.0862501859664917,
+      "selectivity": 0.075107142329216,
+      "loqo_belief_d": 4.177200794219971,
+      "combined_score": 0.31373761458919347
+    }
+  ],
+  "end_to_end_lesion": {
+    "baseline": {
+      "query_gap": 15.921875,
+      "query_acc": 1.0,
+      "n51_diff_unk_minus_known": -0.10137939453125,
+      "n55_diff_unk_minus_known": 21.97998046875
+    },
+    "top_k": {
+      "5": {
+        "heads": [
+          "L35.H22",
+          "L27.H14",
+          "L31.H21",
+          "L43.H14",
+          "L27.H16"
+        ],
+        "query_gap": 9.046875,
+        "query_acc": 0.9375,
+        "n51_diff_unk_minus_known": -0.18402099609375,
+        "n55_diff_unk_minus_known": 23.06256103515625
+      },
+      "10": {
+        "heads": [
+          "L35.H22",
+          "L27.H14",
+          "L31.H21",
+          "L43.H14",
+          "L27.H16",
+          "L43.H16",
+          "L31.H1",
+          "L23.H4",
+          "L19.H22",
+          "L15.H3"
+        ],
+        "query_gap": 3.1875,
+        "query_acc": 0.6875,
+        "n51_diff_unk_minus_known": -0.3019256591796875,
+        "n55_diff_unk_minus_known": 11.29833984375
+      },
+      "15": {
+        "heads": [
+          "L35.H22",
+          "L27.H14",
+          "L31.H21",
+          "L43.H14",
+          "L27.H16",
+          "L43.H16",
+          "L31.H1",
+          "L23.H4",
+          "L19.H22",
+          "L15.H3",
+          "L43.H12",
+          "L27.H22",
+          "L19.H18",
+          "L31.H3",
+          "L15.H1"
+        ],
+        "query_gap": 1.953125,
+        "query_acc": 0.5625,
+        "n51_diff_unk_minus_known": -0.3714599609375,
+        "n55_diff_unk_minus_known": 7.283203125
+      }
+    },
+    "rand_k": {
+      "5": {
+        "heads": [
+          "L35.H21",
+          "L27.H13",
+          "L31.H16",
+          "L43.H22",
+          "L27.H11"
+        ],
+        "query_gap": 18.109375,
+        "query_acc": 1.0,
+        "n51_diff_unk_minus_known": -0.276519775390625,
+        "n55_diff_unk_minus_known": 20.857177734375
+      },
+      "10": {
+        "heads": [
+          "L35.H17",
+          "L27.H19",
+          "L31.H6",
+          "L43.H1",
+          "L27.H6",
+          "L43.H5",
+          "L31.H20",
+          "L23.H21",
+          "L19.H0",
+          "L15.H12"
+        ],
+        "query_gap": 16.7421875,
+        "query_acc": 1.0,
+        "n51_diff_unk_minus_known": -0.08282279968261719,
+        "n55_diff_unk_minus_known": 20.8544921875
+      },
+      "15": {
+        "heads": [
+          "L35.H18",
+          "L27.H2",
+          "L31.H18",
+          "L43.H2",
+          "L27.H9",
+          "L43.H20",
+          "L31.H8",
+          "L23.H8",
+          "L19.H6",
+          "L15.H17",
+          "L43.H4",
+          "L27.H23",
+          "L19.H9",
+          "L31.H12",
+          "L15.H13"
+        ],
+        "query_gap": 15.046875,
+        "query_acc": 1.0,
+        "n51_diff_unk_minus_known": -0.3907470703125,
+        "n55_diff_unk_minus_known": 22.697509765625
+      }
+    }
+  }
+}

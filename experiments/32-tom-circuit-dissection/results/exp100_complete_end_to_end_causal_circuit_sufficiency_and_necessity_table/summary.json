@@ -1,0 +1,77 @@
+{
+  "sensory_stages_1_to_3_table": {
+    "intact": {
+      "acc_pct": 100.0,
+      "logit_gap": 15.2109375
+    },
+    "stage1_wipe_L00_02_packer": {
+      "acc_pct": 100.0,
+      "logit_gap": 14.640625
+    },
+    "stage2_swap_K_only": {
+      "acc_pct": 81.25,
+      "logit_gap": 4.21875
+    },
+    "stage2_swap_V_only": {
+      "acc_pct": 75.0,
+      "logit_gap": 4.203125
+    },
+    "stage2_swap_both_KV": {
+      "acc_pct": 100.0,
+      "logit_gap": 15.140625
+    },
+    "stage3_minus_Retr15": {
+      "acc_pct": 75.0,
+      "logit_gap": 1.78125
+    },
+    "stage3_minus_L47_H17": {
+      "acc_pct": 100.0,
+      "logit_gap": 13.2578125
+    },
+    "negctrl_minus_SallyAnne_KV1_15": {
+      "acc_pct": 100.0,
+      "logit_gap": 15.015625
+    }
+  },
+  "motor_stages_3_and_5_table": {
+    "0_Base_27B_Intact": {
+      "sci_para_acc_pct": 62.5,
+      "sci_para_nats": 0.2519527077674866,
+      "sci_fork_nats": 7.516052335500717
+    },
+    "1_Champion_Intact": {
+      "sci_para_acc_pct": 100.0,
+      "sci_para_nats": 2.2364052832126617,
+      "sci_fork_nats": 25.714353561401367
+    },
+    "2_Champion_minus_Retr15": {
+      "sci_para_acc_pct": 100.0,
+      "sci_para_nats": 1.5963670015335083,
+      "sci_fork_nats": 25.259557247161865
+    },
+    "3_Champion_minus_L47_H17": {
+      "sci_para_acc_pct": 100.0,
+      "sci_para_nats": 2.2670633494853973,
+      "sci_fork_nats": 25.717148065567017
+    },
+    "4_Champion_negctrl_minus_SallyAnne_KV1": {
+      "sci_para_acc_pct": 100.0,
+      "sci_para_nats": 1.8473159968852997,
+      "sci_fork_nats": 24.334153056144714
+    }
+  },
+  "think_stage_4_unnamed_table": {
+    "0_Champion_NoThink_Unnamed8": {
+      "unnamed_discovered_pct": 12.5,
+      "unnamed_defined_from_scratch_pct": 12.5
+    },
+    "1_Champion_UnseededThink_Intact": {
+      "unnamed_discovered_pct": 37.5,
+      "unnamed_defined_from_scratch_pct": 12.5
+    },
+    "2_Champion_UnseededThink_minus_PlanReader15": {
+      "unnamed_discovered_pct": 25.0,
+      "unnamed_defined_from_scratch_pct": 25.0
+    }
+  }
+}

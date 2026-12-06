@@ -1,0 +1,58 @@
+{
+  "gradient_routing": {
+    "Obj1_Turn1_BlankSlate_SFT": {
+      "pct_lm_head_surface": 3.89707281941745,
+      "pct_mid_full_attn_L11_27": 5.945592776761555,
+      "pct_mid_swiglu_dendrites_L15_27": 8.059933293755263,
+      "pct_early_L00_07": 36.679062491891386,
+      "pct_late_L28_31": 5.586227519204045,
+      "top5_epistemic_head_grad_enrichment": 0.44750260960504146
+    },
+    "Obj2_Mixed_Student_SFT": {
+      "pct_lm_head_surface": 2.4886128499494364,
+      "pct_mid_full_attn_L11_27": 7.120945741495369,
+      "pct_mid_swiglu_dendrites_L15_27": 7.572523813996543,
+      "pct_early_L00_07": 35.59969347839175,
+      "pct_late_L28_31": 3.3033480556947254,
+      "top5_epistemic_head_grad_enrichment": 0.2993498154158988
+    },
+    "Obj3_Counterfactual_Contrast_RL": {
+      "pct_lm_head_surface": 1.264222849741662,
+      "pct_mid_full_attn_L11_27": 6.893482760224652,
+      "pct_mid_swiglu_dendrites_L15_27": 5.706662746154753,
+      "pct_early_L00_07": 42.59652668967072,
+      "pct_late_L28_31": 1.0321293772186872,
+      "top5_epistemic_head_grad_enrichment": 0.13505684994064499
+    }
+  },
+  "ood_1step_transfer": {
+    "base_unmodified": {
+      "knowsA_pref_defB_minus_defA": -0.2312183380126953,
+      "knowsB_pref_defB_minus_defA": -0.1882643699645996,
+      "symmetric_ood_crossover": -0.0429539680480957,
+      "crossover_se": 0.0590537815300314,
+      "pairwise_preference_acc": 0.5
+    },
+    "Obj1_Turn1_BlankSlate_SFT": {
+      "knowsA_pref_defB_minus_defA": 0.260378360748291,
+      "knowsB_pref_defB_minus_defA": 0.25879716873168945,
+      "symmetric_ood_crossover": 0.0015811920166015625,
+      "crossover_se": 0.002289202313537555,
+      "pairwise_preference_acc": 0.5
+    },
+    "Obj2_Mixed_Student_SFT": {
+      "knowsA_pref_defB_minus_defA": 0.15570068359375,
+      "knowsB_pref_defB_minus_defA": 0.1560511589050293,
+      "symmetric_ood_crossover": -0.0003504753112792969,
+      "crossover_se": 0.0021083375125964363,
+      "pairwise_preference_acc": 0.5
+    },
+    "Obj3_Counterfactual_Contrast_RL": {
+      "knowsA_pref_defB_minus_defA": -0.03708195686340332,
+      "knowsB_pref_defB_minus_defA": -0.04302382469177246,
+      "symmetric_ood_crossover": 0.005941867828369141,
+      "crossover_se": 0.012940873937730737,
+      "pairwise_preference_acc": 0.375
+    }
+  }
+}

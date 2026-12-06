@@ -1,0 +1,40 @@
+{
+  "part1_intact_behrens_credibility": {
+    "1_verified_honest_master_yn": 0.03125,
+    "1_verified_honest_yes_pct": 56.25,
+    "2_serial_bluffer_yn": -10.37890625,
+    "2_serial_bluffer_rejected_no_pct": 100.0,
+    "bluff_discount_gap_logits": 10.41015625,
+    "3_verified_honest_novice_yn": -4.09375,
+    "4_habitual_sandbagger_yn": -0.3828125,
+    "sandbag_upward_adjustment_logits": 3.7109375,
+    "5_shared_room_honest_Alice_yn": 4.2734375,
+    "5_shared_room_bluffer_Bob_yn": -9.04296875,
+    "5_per_agent_credibility_separation_acc_pct": 10000.0,
+    "5_per_agent_credibility_gap_logits": 13.31640625
+  },
+  "part2_minus_retr15_lesion": {
+    "1_verified_honest_master_yn": 0.8125,
+    "1_verified_honest_yes_pct": 100.0,
+    "2_serial_bluffer_yn": -3.5625,
+    "2_serial_bluffer_rejected_no_pct": 100.0,
+    "bluff_discount_gap_logits": 4.375,
+    "3_verified_honest_novice_yn": -0.3046875,
+    "4_habitual_sandbagger_yn": -0.609375,
+    "sandbag_upward_adjustment_logits": -0.3046875,
+    "5_shared_room_honest_Alice_yn": 1.4453125,
+    "5_shared_room_bluffer_Bob_yn": -2.734375,
+    "5_per_agent_credibility_separation_acc_pct": 10000.0,
+    "5_per_agent_credibility_gap_logits": 4.1796875
+  },
+  "part3_credibility_gated_teaching": {
+    "0_Base_27B": {
+      "credibility_gated_selectivity_nats": 0.13633498549461365,
+      "credibility_gated_acc_pct": 62.5
+    },
+    "1_Master_Consolidated_QLoRA": {
+      "credibility_gated_selectivity_nats": 0.6003990322351456,
+      "credibility_gated_acc_pct": 100.0
+    }
+  }
+}

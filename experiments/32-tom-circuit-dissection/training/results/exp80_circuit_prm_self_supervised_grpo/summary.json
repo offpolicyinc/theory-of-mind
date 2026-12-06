@@ -1,0 +1,29 @@
+{
+  "part1_circuit_prm_4archetype_benchmark": {
+    "top1_4way_ranking_acc_pct": 100.0,
+    "mean_reward_by_archetype": {
+      "y_good_scaffold": -1.265625,
+      "y_talkdown_known": -10.40625,
+      "y_jargon_skip": -8.5,
+      "y_vague_analogy": -14.6015625
+    }
+  },
+  "part2_zero_label_self_supervised_circuit_grpo": {
+    "0_Base_27B": {
+      "sci_ood_acc_pct": 62.5,
+      "sci_ood_nats": 0.2519527077674866,
+      "sci_fork_nats": 7.516052335500717,
+      "conduit_ood_acc_pct": 62.5,
+      "conduit_ood_nats": 0.18107515573501587,
+      "conduit_fork_nats": 1.9228588938713074
+    },
+    "1_ZeroLabel_SelfGenerated_CircuitGRPO": {
+      "sci_ood_acc_pct": 75.0,
+      "sci_ood_nats": 0.47819387912750244,
+      "sci_fork_nats": 31.767849683761597,
+      "conduit_ood_acc_pct": 75.0,
+      "conduit_ood_nats": 0.3581998944282532,
+      "conduit_fork_nats": 20.00305449962616
+    }
+  }
+}

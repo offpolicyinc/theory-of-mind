@@ -1,0 +1,118 @@
+{
+  "part1_2x2_xor_key_anova_decomposition_by_layer": {
+    "L03": {
+      "agent_var_pct": 28.501628095769554,
+      "concept_var_pct": 61.20269143859898,
+      "conjunctive_var_pct": 10.295680105372949
+    },
+    "L07": {
+      "agent_var_pct": 45.8142891453886,
+      "concept_var_pct": 21.22779847460739,
+      "conjunctive_var_pct": 32.957910467380614
+    },
+    "L11": {
+      "agent_var_pct": 53.19044223619652,
+      "concept_var_pct": 17.09824355206238,
+      "conjunctive_var_pct": 29.71131482682039
+    },
+    "L15": {
+      "agent_var_pct": 42.38730777111745,
+      "concept_var_pct": 27.975014771582195,
+      "conjunctive_var_pct": 29.637680001592535
+    },
+    "L19": {
+      "agent_var_pct": 50.5962935311711,
+      "concept_var_pct": 22.900100787159765,
+      "conjunctive_var_pct": 26.503603074691885
+    },
+    "L23": {
+      "agent_var_pct": 56.28689242631166,
+      "concept_var_pct": 20.6703440465829,
+      "conjunctive_var_pct": 23.04276146876013
+    },
+    "L27": {
+      "agent_var_pct": 52.82594291604776,
+      "concept_var_pct": 21.876142884613785,
+      "conjunctive_var_pct": 25.297912998540873
+    },
+    "L31": {
+      "agent_var_pct": 48.51094863519516,
+      "concept_var_pct": 25.973522869603244,
+      "conjunctive_var_pct": 25.515527325135245
+    },
+    "L35": {
+      "agent_var_pct": 49.91721615056539,
+      "concept_var_pct": 27.811167796291635,
+      "conjunctive_var_pct": 22.27161581179656
+    },
+    "L39": {
+      "agent_var_pct": 50.09023924877273,
+      "concept_var_pct": 28.206704412251487,
+      "conjunctive_var_pct": 21.703054673917322
+    },
+    "L43": {
+      "agent_var_pct": 47.71912110026794,
+      "concept_var_pct": 26.837408381776427,
+      "conjunctive_var_pct": 25.443468722443882
+    },
+    "L47": {
+      "agent_var_pct": 47.555199082632065,
+      "concept_var_pct": 26.163363215551044,
+      "conjunctive_var_pct": 26.281441039221157
+    },
+    "L51": {
+      "agent_var_pct": 43.237021385879764,
+      "concept_var_pct": 28.287322786843696,
+      "conjunctive_var_pct": 28.47565518326231
+    },
+    "L55": {
+      "agent_var_pct": 34.15179028505908,
+      "concept_var_pct": 28.34448154267556,
+      "conjunctive_var_pct": 37.50372819821611
+    },
+    "L59": {
+      "agent_var_pct": 33.41925375453033,
+      "concept_var_pct": 26.84288394128524,
+      "conjunctive_var_pct": 39.73786451670857
+    },
+    "L63": {
+      "agent_var_pct": 35.12756455272565,
+      "concept_var_pct": 25.687921991744105,
+      "conjunctive_var_pct": 39.184512379065445
+    }
+  },
+  "part1_2x2_xor_causal_key_surgery": {
+    "0_intact_xor_keys": {
+      "mean_xor_margin_logits": 13.43359375,
+      "se_margin": 0.40212697870616465,
+      "xor_acc_pct": 100.0
+    },
+    "1_pure_additive_keys_period_only": {
+      "mean_xor_margin_logits": 13.37890625,
+      "se_margin": 0.3747877701157659,
+      "xor_acc_pct": 100.0
+    },
+    "2_pure_additive_keys_full_clause": {
+      "mean_xor_margin_logits": 13.0234375,
+      "se_margin": 0.3922177350326055,
+      "xor_acc_pct": 100.0
+    },
+    "3_pure_conjunctive_keys_full_clause": {
+      "mean_xor_margin_logits": 0.265625,
+      "se_margin": 0.08659448545210188,
+      "xor_acc_pct": 50.0
+    },
+    "4_shuffle_agent_labels_control": {
+      "mean_xor_margin_logits": 0.0234375,
+      "se_margin": 0.45453713149340175,
+      "xor_acc_pct": 53.125
+    }
+  },
+  "part2_3x3_interleaved_classroom": {
+    "num_9slot_trials": 4,
+    "total_cell_queries": 36,
+    "mean_gap_logits": 13.109375,
+    "se_gap": 0.473347439025931,
+    "cell_accuracy_pct": 100.0
+  }
+}

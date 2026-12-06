@@ -1,0 +1,131 @@
+{
+  "part1_6level_tuning_curve": {
+    "L27_KV2_6level_PC1_variance_pct": 39.006108045578,
+    "levels": {
+      "0": {
+        "mean_L27_KV2_vpol_proj": 0.0,
+        "mean_yes_minus_no_logit": -10.43125
+      },
+      "1": {
+        "mean_L27_KV2_vpol_proj": 2.397918701171875,
+        "mean_yes_minus_no_logit": -9.90625
+      },
+      "2": {
+        "mean_L27_KV2_vpol_proj": 6.355767250061035,
+        "mean_yes_minus_no_logit": -6.6
+      },
+      "3": {
+        "mean_L27_KV2_vpol_proj": 6.5223283767700195,
+        "mean_yes_minus_no_logit": 4.55
+      },
+      "4": {
+        "mean_L27_KV2_vpol_proj": 10.478370666503906,
+        "mean_yes_minus_no_logit": 7.3
+      },
+      "5": {
+        "mean_L27_KV2_vpol_proj": 14.375093460083008,
+        "mean_yes_minus_no_logit": 2.9875
+      }
+    }
+  },
+  "part2_neurometric_curve": {
+    "dLevel_1": {
+      "delta_level": 1,
+      "levels_compared": [
+        3,
+        2
+      ],
+      "neurometric_acc_pct": 100.0,
+      "neurometric_gap_logits": 13.6640625
+    },
+    "dLevel_2": {
+      "delta_level": 2,
+      "levels_compared": [
+        4,
+        2
+      ],
+      "neurometric_acc_pct": 100.0,
+      "neurometric_gap_logits": 16.0546875
+    },
+    "dLevel_3": {
+      "delta_level": 3,
+      "levels_compared": [
+        4,
+        1
+      ],
+      "neurometric_acc_pct": 100.0,
+      "neurometric_gap_logits": 13.1171875
+    },
+    "dLevel_5": {
+      "delta_level": 5,
+      "levels_compared": [
+        5,
+        0
+      ],
+      "neurometric_acc_pct": 100.0,
+      "neurometric_gap_logits": 6.6953125
+    }
+  },
+  "part2_psychometric_curves": {
+    "0_Base_27B": {
+      "dLevel_1": {
+        "delta_level": 1,
+        "para_psychometric_acc_pct": 62.5,
+        "para_selectivity_nats": 0.09145486354827881,
+        "fork_psychometric_acc_pct": 75.0,
+        "fork_selectivity_nats": 1.144516035914421
+      },
+      "dLevel_2": {
+        "delta_level": 2,
+        "para_psychometric_acc_pct": 62.5,
+        "para_selectivity_nats": 0.13655145466327667,
+        "fork_psychometric_acc_pct": 87.5,
+        "fork_selectivity_nats": 2.266490414738655
+      },
+      "dLevel_3": {
+        "delta_level": 3,
+        "para_psychometric_acc_pct": 68.75,
+        "para_selectivity_nats": 0.17939110100269318,
+        "fork_psychometric_acc_pct": 93.75,
+        "fork_selectivity_nats": 4.916568174958229
+      },
+      "dLevel_5": {
+        "delta_level": 5,
+        "para_psychometric_acc_pct": 68.75,
+        "para_selectivity_nats": 0.11778030544519424,
+        "fork_psychometric_acc_pct": 93.75,
+        "fork_selectivity_nats": 3.2383084893226624
+      }
+    },
+    "1_Master_Consolidated_QLoRA": {
+      "dLevel_1": {
+        "delta_level": 1,
+        "para_psychometric_acc_pct": 100.0,
+        "para_selectivity_nats": 0.7728656977415085,
+        "fork_psychometric_acc_pct": 100.0,
+        "fork_selectivity_nats": 8.784834697842598
+      },
+      "dLevel_2": {
+        "delta_level": 2,
+        "para_psychometric_acc_pct": 100.0,
+        "para_selectivity_nats": 0.9012304916977882,
+        "fork_psychometric_acc_pct": 100.0,
+        "fork_selectivity_nats": 10.55352558195591
+      },
+      "dLevel_3": {
+        "delta_level": 3,
+        "para_psychometric_acc_pct": 100.0,
+        "para_selectivity_nats": 0.9363898038864136,
+        "fork_psychometric_acc_pct": 100.0,
+        "fork_selectivity_nats": 11.812182486057281
+      },
+      "dLevel_5": {
+        "delta_level": 5,
+        "para_psychometric_acc_pct": 100.0,
+        "para_selectivity_nats": 0.8069069385528564,
+        "fork_psychometric_acc_pct": 100.0,
+        "fork_selectivity_nats": 11.574668645858765
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "part1_deconfounded_u_observed_sensor": {
+    "cos_pure_vs_pronoun_confounded": 0.49560612440109253,
+    "threshold_tau_pure": -1.727137565612793,
+    "blind_novice_mean": 4.420432984828949,
+    "observed_expert_mean": 17.033226132392883,
+    "observed_mixed_mean": 14.739924520254135,
+    "blind_novice_routed_unobs_pct": 25.0,
+    "expert_routed_obs_pct": 100.0,
+    "mixed_routed_obs_pct": 100.0
+  },
+  "part1_three_population_router_scoreboard": {
+    "blind_novice_accessible_pct": 50.0,
+    "expert_no_talkdown_pct": 100.0,
+    "mixed_ood16_selectivity_acc_pct": 100.0,
+    "mixed_ood16_selectivity_nats": 0.8567246273159981,
+    "three_population_mean_pct": 83.33333333333333
+  },
+  "part2a_master_lora_weight_anatomy": {
+    "mean_frob_norm_gate_proj": 0.781764893304734,
+    "mean_frob_norm_up_proj": 0.7743287909598577,
+    "mean_frob_norm_down_proj": 0.41729268715495155,
+    "mean_up_proj_drive_by_3d_axis": {
+      "u_Valence": 0.02071498032836687,
+      "u_Observed_Pure": 0.01155116262712649,
+      "u_Misconception": 0.014074759424797125
+    },
+    "star_neurons": {
+      "L43.N10552_recall": {
+        "row_delta_norm": 0.01359075028449297,
+        "layer_median_norm": 0.010966925416141748,
+        "ratio_over_median": 1.2392489023851048,
+        "percentile": 86.79342830882352
+      },
+      "L47.N8930_requires": {
+        "row_delta_norm": 0.008017302956432104,
+        "layer_median_norm": 0.011837232857942581,
+        "ratio_over_median": 0.6772953656185474,
+        "percentile": 3.6362591911764706
+      },
+      "L51.N15257_necessary": {
+        "row_delta_norm": 0.011024364735931158,
+        "layer_median_norm": 0.012490910477936268,
+        "ratio_over_median": 0.8825909652786648,
+        "percentile": 24.011948529411764
+      },
+      "L55.N4076_first": {
+        "row_delta_norm": 0.008881786954589188,
+        "layer_median_norm": 0.012286705197766423,
+        "ratio_over_median": 0.7228778432971429,
+        "percentile": 2.590762867647059
+      },
+      "L55.N728_not_refute": {
+        "row_delta_norm": 0.012566979974508286,
+        "layer_median_norm": 0.012286705197766423,
+        "ratio_over_median": 1.022811223369534,
+        "percentile": 56.06617647058824
+      },
+      "L55.N3435_like_analogy": {
+        "row_delta_norm": 0.014346303418278694,
+        "layer_median_norm": 0.012286705197766423,
+        "ratio_over_median": 1.1676281954650203,
+        "percentile": 87.20128676470588
+      }
+    }
+  },
+  "part2b_static_4bit_nf4_weight_folding": {
+    "zero_runtime_hooks_verified": true,
+    "mean_relative_delta_over_base_frob_pct": 0.6058077387038677,
+    "0_Base_NF4": {
+      "sci_ood_nats": 0.2519527077674866,
+      "sci_ood_acc_pct": 62.5,
+      "sci_fork_nats": 7.516052335500717,
+      "conduit_ood_nats": 0.18107515573501587,
+      "conduit_ood_acc_pct": 62.5
+    },
+    "1_FP32_LoRA_Sidecar": {
+      "sci_ood_nats": 1.8544467389583588,
+      "sci_ood_acc_pct": 100.0,
+      "sci_fork_nats": 27.5501469373703,
+      "conduit_ood_nats": 1.5724517703056335,
+      "conduit_ood_acc_pct": 100.0
+    },
+    "2_Static_4Bit_NF4_Requantized_ZeroHook": {
+      "sci_ood_nats": 0.29406630992889404,
+      "sci_ood_acc_pct": 62.5,
+      "sci_fork_nats": 7.927704274654388,
+      "conduit_ood_nats": 0.2014126181602478,
+      "conduit_ood_acc_pct": 75.0
+    }
+  }
+}
